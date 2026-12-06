@@ -303,14 +303,14 @@ onBeforeUnmount(() => {
                 />
                 <button
                   type="button"
-                  class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 px-3 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  class="flex h-9 w-full items-center gap-2 rounded-lg px-2.5 text-sm text-slate-500 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   @click="
                     sidebarOpen = false;
                     commandPaletteOpen = true;
                   "
                 >
                   <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
-                  <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
+                  <span class="min-w-0 flex-1 truncate text-left">Hledat…</span>
                 </button>
                 <LayoutSidebarFavorites :items="quickAccess" @navigate="sidebarOpen = false" />
                 <LayoutSidebarNav
@@ -352,21 +352,23 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-          :class="isSidebarExpanded ? 'px-3' : 'justify-center'"
-          :title="isSidebarExpanded ? undefined : 'Hledat nebo přejít'"
+          class="flex h-9 w-full items-center gap-2 rounded-lg text-sm text-slate-500 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="isSidebarExpanded ? 'pl-2.5 pr-1.5' : 'justify-center'"
+          :title="
+            isSidebarExpanded ? undefined : 'Hledat a přejít (' + (isMac ? '⌘' : 'Ctrl') + ' K)'
+          "
           :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'"
           @click="commandPaletteOpen = true"
         >
           <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
           <template v-if="isSidebarExpanded">
-            <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
+            <span class="min-w-0 flex-1 truncate text-left">Hledat…</span>
             <kbd
-              class="rounded bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-600 ring-1 ring-slate-200"
-              >{{ isMac ? '⌘' : 'Ctrl' }} K</kbd
+              class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] font-medium leading-4 text-slate-600"
+              >{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd
             >
           </template>
-          <span v-else class="sr-only">Hledat nebo přejít</span>
+          <span v-else class="sr-only">Hledat a přejít</span>
         </button>
 
         <LayoutSidebarFavorites v-if="isSidebarExpanded" :items="quickAccess" />
