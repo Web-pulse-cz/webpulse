@@ -319,17 +319,16 @@ definePageMeta({
       :title="pageTitle"
       :breadcrumbs="breadcrumbs"
       :actions="[{ type: 'add', text: 'Přidat kontakt' }]"
-      :filters="[
-        { title: 'Podle fáze', data: phases, multiple: true, type: 'badge', slug: 'phase' },
-        { title: 'Podle zdroje', data: sources, multiple: true, type: 'badge', slug: 'source' },
-        { title: 'Podle seznamu', data: lists, multiple: true, type: 'badge', slug: 'list' },
-      ]"
-      :filters-query="tableQuery"
       slug="contacts"
-      @update-filters="updateFilters"
     />
     <BaseTable
       searchable
+      :filters="[
+        { title: 'Fáze', data: phases, multiple: true, type: 'badge', slug: 'phase' },
+        { title: 'Zdroj', data: sources, multiple: true, type: 'badge', slug: 'source' },
+        { title: 'Seznam', data: lists, multiple: true, type: 'badge', slug: 'list' },
+      ]"
+      :filters-query="tableQuery"
       add-link="/kontakty/pridat"
       add-label="Přidat kontakt"
       :items="items"
@@ -374,6 +373,7 @@ definePageMeta({
       slug="contacts"
       selectable
       :filtered="isFiltered"
+      @update-filters="updateFilters"
       @delete-item="deleteItem"
       @retry="loadItems"
       @clear-filters="clearFilters"

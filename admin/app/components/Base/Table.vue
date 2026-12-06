@@ -116,6 +116,22 @@ const props = defineProps({
     required: false,
     default: false,
   },
+  // Filtry v liště nad tabulkou (stejný formát jako dřív v LayoutHeader)
+  filters: {
+    type: Array,
+    required: false,
+    default: () => [],
+  },
+  filtersQuery: {
+    type: Object,
+    required: false,
+    default: null,
+  },
+  inlineFilters: {
+    type: Array,
+    required: false,
+    default: () => [],
+  },
   // Hledací pole nad tabulkou (napojené na searchString z layoutu).
   // Zapínat jen na stránkách, které searchString sledují.
   searchable: {
@@ -128,6 +144,14 @@ const props = defineProps({
 // Hledaný výraz drží layout; stránky ho sledují a posílají do API.
 const searchString = inject<Ref<string | null | undefined> | null>('searchString', null);
 const showSearch = computed(() => props.searchable && !!searchString && !props.compact);
+const hasToolbarFilters = computed(
+  () => !props.compact && (props.filters?.length || props.inlineFilters?.length),
+);
+const hasToolbar = computed(() => !!props.slug || showSearch.value || !!hasToolbarFilters.value);
+// Odkaz na detail z prvního sloupce (typ 'person') – stejná akce jako ikona „Zobrazit detail“.
+const editAction = computed(() =>
+  (props.actions as any[] | undefined)?.find((a) => a?.type === 'edit'),
+);
 
 const emit = defineEmits([
   'delete-item',
@@ -140,6 +164,8 @@ const emit = defineEmits([
   'retry',
   'clear-filters',
   'bulk-delete',
+  'update-filters',
+  'apply-filters',
 ]);
 
 function hasListener(name: string): boolean {
@@ -449,13 +475,25 @@ const actionButtonClass =
 </script>
 
 <template>
-  <div :class="compact ? 'w-full' : 'w-full px-4 sm:px-0'">
+  <div :class="compact ? 'w-full' : 'w-full rounded-xl bg-white ring-1 ring-slate-200'">
     <div
-      v-if="slug || showSearch"
-      class="relative mt-2 flex flex-wrap items-center justify-between gap-3"
+      v-if="hasToolbar"
+      :class="
+        compact
+          ? 'relative mt-2 flex flex-wrap items-center justify-end gap-2'
+          : 'relative flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3'
+      "
     >
-      <BaseSearchInput v-if="showSearch && searchString" v-model="searchString" />
-      <span v-else />
+      <BaseSearchInput v-if="showSearch" v-model="searchString" />
+      <LayoutListFilters
+        v-if="hasToolbarFilters"
+        :filters="filters as any[]"
+        :filters-query="filtersQuery"
+        :inline-filters="inlineFilters as any[]"
+        @update-filters="emit('update-filters', $event)"
+        @apply-filters="emit('apply-filters', $event)"
+      />
+      <span class="flex-1" aria-hidden="true" />
       <Popover v-if="slug" v-slot="{ open }" class="relative">
         <PopoverButton
           :class="[
@@ -546,7 +584,11 @@ const actionButtonClass =
 
     <div
       v-if="selectable && selectedIds.length"
-      class="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 ring-1 ring-primary-100"
+      :class="
+        compact
+          ? 'mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 ring-1 ring-primary-100'
+          : 'flex flex-wrap items-center justify-between gap-3 border-b border-primary-100 bg-primary-50 px-4 py-2.5'
+      "
       role="region"
       aria-label="Hromadné akce"
     >
@@ -563,17 +605,21 @@ const actionButtonClass =
     </div>
 
     <div class="flow-root">
-      <div :class="compact ? 'overflow-x-auto' : '-mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8'">
+      <div :class="compact || hasToolbar ? 'overflow-x-auto' : 'overflow-x-auto rounded-t-xl'">
         <div
           :class="
             compact
               ? 'inline-block min-w-full align-middle'
-              : 'inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8'
+              : 'inline-block min-w-full align-middle'
           "
         >
           <div
             :class="
-              compact ? 'overflow-clip' : 'overflow-clip rounded-xl bg-white ring-1 ring-slate-200'
+              compact
+                ? 'overflow-clip'
+                : hasToolbar
+                  ? 'overflow-clip rounded-b-xl'
+                  : 'overflow-clip rounded-xl'
             "
           >
             <table
@@ -655,7 +701,7 @@ const actionButtonClass =
                     :key="item.id ?? key"
                     :class="[
                       selectable && isSelected(item.id) ? 'bg-primary-50/40' : '',
-                      'transition-colors hover:bg-slate-50/50',
+                      'group/row transition-colors hover:bg-slate-50',
                     ]"
                   >
                     <td
@@ -687,7 +733,18 @@ const actionButtonClass =
                           >{{ personInitials(item, column) }}</span
                         >
                         <span class="flex min-w-0 flex-col">
-                          <span class="truncate font-medium text-slate-900">{{
+                          <button
+                            v-if="
+                              editAction &&
+                              ((canEditOrDeleteBySite(slug) && canEdit(slug)) || slug === '')
+                            "
+                            type="button"
+                            class="truncate rounded text-left font-medium text-slate-900 hover:text-primary-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                            @click.stop="redirect(item.id, editAction)"
+                          >
+                            {{ personName(item, column) }}
+                          </button>
+                          <span v-else class="truncate font-medium text-slate-900">{{
                             personName(item, column)
                           }}</span>
                           <span
@@ -801,7 +858,9 @@ const actionButtonClass =
                       class="relative w-[150px] whitespace-nowrap py-3.5 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"
                       @click.stop
                     >
-                      <div class="flex items-center justify-end gap-x-3">
+                      <div
+                        class="flex items-center justify-end gap-x-3 transition-opacity lg:opacity-0 lg:focus-within:opacity-100 lg:group-hover/row:opacity-100"
+                      >
                         <template v-for="(action, index) in actions" :key="index">
                           <button
                             v-if="
@@ -980,7 +1039,7 @@ const actionButtonClass =
               </tbody>
             </table>
 
-            <div class="border-t border-slate-200 bg-slate-50">
+            <div class="border-t border-slate-200">
               <BasePagination
                 v-if="!error && hasRows && query"
                 :page="items.currentPage"

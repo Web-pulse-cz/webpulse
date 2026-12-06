@@ -1,22 +1,15 @@
 <script setup lang="ts">
 import { ref, provide, computed, watch, watchEffect, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
-import {
-  Dialog,
-  DialogPanel,
-  Menu,
-  MenuButton,
-  MenuItem,
-  TransitionChild,
-  TransitionRoot,
-} from '@headlessui/vue';
+import { Dialog, DialogPanel, TransitionChild, TransitionRoot } from '@headlessui/vue';
 import {
   Bars3Icon,
   XMarkIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
+  ArrowTopRightOnSquareIcon,
 } from '@heroicons/vue/24/outline';
-import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/24/solid';
+import { MagnifyingGlassIcon } from '@heroicons/vue/24/solid';
 import { menuSections } from '~/components/Layout/navigation';
 import { applyMenuOrder, useMenuOrder } from '~/composables/useMenuOrder';
 import { useActivityStore } from '~/../stores/activityStore';
@@ -52,6 +45,12 @@ function toggleSidebarCollapsed() {
 }
 
 const searchString = ref('');
+
+// Drobečkovou navigaci nastavuje LayoutHeader aktuální stránky (zobrazuje se v horní liště).
+const pageBreadcrumbs = useState<{ name: string; link: string; current?: boolean }[]>(
+  'pageBreadcrumbs',
+  () => [],
+);
 provide('searchString', searchString);
 
 // Header search filters the current list page only — reset it when leaving the page.
@@ -80,12 +79,6 @@ async function reloadMenuOrder() {
 }
 
 watch(selectedSiteHash, reloadMenuOrder, { immediate: true });
-
-const userNavigation = [
-  { name: 'Profil', link: '/profil' },
-  { name: 'Rychlý přístup', link: '/profil/rychly-pristup' },
-  { name: 'Odhlásit se', link: null, action: 'handleLogout' },
-];
 
 const quickAccess = ref([{ name: '', link: '/', target: null }]);
 
@@ -308,12 +301,27 @@ onBeforeUnmount(() => {
                   :site-url="selectedSiteUrl"
                   @select="selectSite"
                 />
+                <button
+                  type="button"
+                  class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 px-3 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  @click="
+                    sidebarOpen = false;
+                    commandPaletteOpen = true;
+                  "
+                >
+                  <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
+                  <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
+                </button>
                 <LayoutSidebarFavorites :items="quickAccess" @navigate="sidebarOpen = false" />
                 <LayoutSidebarNav
                   :sections="visibleNavigation"
+                  :show-filter="false"
                   id-prefix="sidebar-mobile"
                   @navigate="sidebarOpen = false"
                 />
+                <div class="shrink-0 border-t border-slate-200 pt-3">
+                  <LayoutSidebarUser @logout="handleLogout" @navigate="sidebarOpen = false" />
+                </div>
               </div>
             </DialogPanel>
           </TransitionChild>
@@ -342,15 +350,36 @@ onBeforeUnmount(() => {
           @select="selectSite"
         />
 
+        <button
+          type="button"
+          class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="isSidebarExpanded ? 'px-3' : 'justify-center'"
+          :title="isSidebarExpanded ? undefined : 'Hledat nebo přejít'"
+          :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'"
+          @click="commandPaletteOpen = true"
+        >
+          <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
+          <template v-if="isSidebarExpanded">
+            <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
+            <kbd
+              class="rounded bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-600 ring-1 ring-slate-200"
+              >{{ isMac ? '⌘' : 'Ctrl' }} K</kbd
+            >
+          </template>
+          <span v-else class="sr-only">Hledat nebo přejít</span>
+        </button>
+
         <LayoutSidebarFavorites v-if="isSidebarExpanded" :items="quickAccess" />
 
         <LayoutSidebarNav
           :sections="visibleNavigation"
           :collapsed="!isSidebarExpanded"
+          :show-filter="false"
           id-prefix="sidebar-desktop"
         />
 
-        <div class="shrink-0 border-t border-slate-200 pt-3">
+        <div class="shrink-0 space-y-1 border-t border-slate-200 pt-3">
+          <LayoutSidebarUser :collapsed="!isSidebarExpanded" @logout="handleLogout" />
           <button
             type="button"
             class="group flex w-full items-center rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
@@ -382,94 +411,52 @@ onBeforeUnmount(() => {
       class="flex min-h-screen flex-col transition-all duration-200"
       :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'"
     >
+      <main class="flex-1 pb-12 pt-6">
+        <div class="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+          <slot />
+        </div>
+      </main>
+
+      <!-- Horní lišta je v DOM až za obsahem (order-first ji vykreslí nahoře), aby při SSR
+           už měla drobečkovou navigaci, kterou nastaví LayoutHeader stránky. -->
       <header
-        class="no-print sticky top-0 z-40 flex h-14 shrink-0 items-center gap-x-4 border-b border-slate-200 bg-white px-4 sm:gap-x-6 sm:px-6 lg:px-8"
+        class="no-print sticky top-0 z-40 order-first flex h-14 shrink-0 items-center gap-x-3 border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8"
       >
         <button
           type="button"
-          class="-m-2.5 p-2.5 text-slate-700 hover:text-slate-900 lg:hidden"
+          class="-m-2 rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
           @click="sidebarOpen = true"
         >
           <span class="sr-only">Otevřít menu</span>
           <Bars3Icon class="size-6" aria-hidden="true" />
         </button>
 
-        <div class="h-6 w-px bg-slate-200 lg:hidden" aria-hidden="true" />
+        <LayoutBreadcrumbs
+          v-if="pageBreadcrumbs.length"
+          :pages="pageBreadcrumbs"
+          class="min-w-0 flex-1"
+        />
+        <span v-else class="flex-1" />
 
-        <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-          <div class="relative flex flex-1 items-center gap-x-3">
-            <button
-              type="button"
-              class="flex h-9 w-full max-w-md items-center gap-2 rounded-lg bg-slate-100 px-3 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-              :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'"
-              @click="commandPaletteOpen = true"
-            >
-              <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
-              <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
-              <kbd
-                class="hidden rounded-md bg-white px-1.5 py-0.5 font-sans text-xs font-medium text-slate-600 ring-1 ring-slate-200 sm:inline"
-                >{{ isMac ? '⌘' : 'Ctrl' }} K</kbd
-              >
-            </button>
-          </div>
-
-          <div class="flex items-center gap-x-4 lg:gap-x-6">
-            <Menu as="div" class="relative">
-              <MenuButton
-                class="-m-1.5 flex items-center rounded-full p-1.5 transition-colors hover:bg-slate-100"
-              >
-                <span class="sr-only">Otevřít uživatelské menu</span>
-                <span class="hidden px-2 lg:flex lg:items-center">
-                  <div
-                    class="mr-2 flex h-8 w-8 items-center justify-center rounded-full border border-primary-200 bg-primary-100 text-xs font-bold text-primary-600"
-                  >
-                    {{ user?.firstname?.charAt(0) }}{{ user?.lastname?.charAt(0) }}
-                  </div>
-                  <span class="text-sm font-semibold text-slate-700" aria-hidden="true">
-                    {{ user?.firstname }} {{ user?.lastname }}
-                  </span>
-                  <ChevronDownIcon class="ml-2 size-4 text-slate-400" aria-hidden="true" />
-                </span>
-                <div
-                  class="flex h-8 w-8 items-center justify-center rounded-full border border-primary-200 bg-primary-100 text-xs font-bold text-primary-600 lg:hidden"
-                >
-                  {{ user?.firstname?.charAt(0) || 'U' }}
-                </div>
-              </MenuButton>
-              <LayoutDropdownPanel width="w-48">
-                <MenuItem v-for="item in userNavigation" :key="item.name" v-slot="{ active }">
-                  <NuxtLink
-                    v-if="item.link != null"
-                    :to="item.link"
-                    :class="[
-                      active ? 'bg-slate-50 text-primary-600' : 'text-slate-700',
-                      'block rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-                    ]"
-                  >
-                    {{ item.name }}
-                  </NuxtLink>
-                  <button
-                    v-else
-                    :class="[
-                      active ? 'bg-red-50 text-red-600' : 'text-slate-700',
-                      'block w-full rounded-xl px-3 py-2 text-left text-sm font-medium transition-colors',
-                    ]"
-                    @click="handleLogout"
-                  >
-                    {{ item.name }}
-                  </button>
-                </MenuItem>
-              </LayoutDropdownPanel>
-            </Menu>
-          </div>
-        </div>
+        <button
+          type="button"
+          class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+          @click="commandPaletteOpen = true"
+        >
+          <MagnifyingGlassIcon class="size-5" aria-hidden="true" />
+          <span class="sr-only">Hledat nebo přejít</span>
+        </button>
+        <a
+          :href="selectedSiteUrl"
+          target="_blank"
+          rel="noopener"
+          class="hidden shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:flex"
+        >
+          Zobrazit web
+          <ArrowTopRightOnSquareIcon class="size-4" aria-hidden="true" />
+          <span class="sr-only">(otevře se v novém okně)</span>
+        </a>
       </header>
-
-      <main class="flex-1 py-8">
-        <div class="mx-auto px-4 sm:px-6 lg:px-8">
-          <slot />
-        </div>
-      </main>
     </div>
 
     <LayoutCommandPalette

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import {
   StarIcon,
@@ -24,6 +24,9 @@ function stripQuery(link: string): string {
 }
 
 const router = useRouter();
+
+// Drobečková navigace se zobrazuje v horní liště layoutu (useState 'pageBreadcrumbs').
+const pageBreadcrumbs = useState<unknown[]>('pageBreadcrumbs', () => []);
 const quickAccessDialogShow = ref(false);
 
 const props = defineProps({
@@ -77,6 +80,18 @@ const props = defineProps({
     required: false,
     default: false,
   },
+});
+
+pageBreadcrumbs.value = props.breadcrumbs as unknown[];
+watch(
+  () => props.breadcrumbs,
+  (value) => {
+    pageBreadcrumbs.value = value as unknown[];
+  },
+  { deep: true },
+);
+onBeforeUnmount(() => {
+  if (pageBreadcrumbs.value === props.breadcrumbs) pageBreadcrumbs.value = [];
 });
 
 const emit = defineEmits([
@@ -288,15 +303,8 @@ const emitUpdateFilters = (query: Record<string, any>) => {
 </script>
 
 <template>
-  <div
-    :class="[
-      modifyBottom ? 'rounded-xl' : 'rounded-t-xl',
-      'no-print bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all duration-300 sm:p-8',
-    ]"
-  >
-    <LayoutBreadcrumbs :pages="breadcrumbs" class="mb-6" />
-
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+  <div class="no-print mb-5">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div class="min-w-0 flex-1">
         <h1 class="font-display text-2xl font-semibold text-slate-900 lg:text-3xl">
           {{ title }}
@@ -306,7 +314,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
         </p>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
         <button
           type="button"
           :aria-label="
@@ -317,21 +325,21 @@ const emitUpdateFilters = (query: Record<string, any>) => {
           :class="[
             isInQuickAccess
               ? 'bg-amber-50 ring-amber-200'
-              : 'bg-white ring-slate-200 hover:bg-slate-50',
-            'inline-flex items-center justify-center rounded-full p-2.5 shadow-sm ring-1 ring-inset transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600',
+              : 'bg-white ring-slate-300 hover:bg-slate-50',
+            'inline-flex size-10 items-center justify-center rounded-lg ring-1 ring-inset transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600',
           ]"
           @click="openQuickAccessDialog(isInQuickAccess)"
         >
           <StarIcon
             :class="[
-              isInQuickAccess ? 'fill-amber-400 text-amber-400' : 'text-slate-400',
-              'size-5 lg:size-6',
+              isInQuickAccess ? 'fill-amber-400 text-amber-400' : 'text-slate-500',
+              'size-5',
             ]"
             aria-hidden="true"
           />
         </button>
 
-        <div class="hidden lg:flex lg:items-center lg:gap-3">
+        <div class="hidden lg:flex lg:items-center lg:gap-2">
           <BaseButton
             v-for="item in resolvedActions"
             :key="item.key"
@@ -352,7 +360,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
       </div>
     </div>
 
-    <div v-if="resolvedActions.length" class="mt-6 flex flex-wrap items-center gap-3 lg:hidden">
+    <div v-if="resolvedActions.length" class="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
       <Menu v-if="mobileOverflowActions.length" v-slot="{ open }" as="div" class="relative">
         <MenuButton
           aria-label="Další akce"
@@ -418,11 +426,10 @@ const emitUpdateFilters = (query: Record<string, any>) => {
       </BaseButton>
     </div>
 
-    <div v-if="inlineFilters && inlineFilters.length" class="mt-8">
-      <div class="h-px w-full bg-slate-100" />
-      <div class="mt-6 flex flex-wrap items-end gap-3">
+    <div v-if="inlineFilters && inlineFilters.length" class="mt-5">
+      <div class="flex flex-wrap items-end gap-3">
         <div v-for="(filter, key) in inlineFilters" :key="key">
-          <label v-if="filter.label" class="label-caps mb-1 block text-slate-400">{{
+          <label v-if="filter.label" class="mb-1 block text-sm font-medium text-slate-700">{{
             filter.label
           }}</label>
           <input
@@ -468,9 +475,8 @@ const emitUpdateFilters = (query: Record<string, any>) => {
       </div>
     </div>
 
-    <div v-if="filters && filters.length" class="mt-8">
-      <div class="h-px w-full bg-slate-100" />
-      <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+    <div v-if="filters && filters.length" class="mt-5">
+      <div class="flex flex-wrap items-center gap-2">
         <ContactFilterDropdown
           v-for="(filter, key) in filters"
           :key="key"

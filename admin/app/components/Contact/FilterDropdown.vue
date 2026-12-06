@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
 import { ChevronDownIcon } from '@heroicons/vue/20/solid';
 
@@ -37,6 +38,8 @@ const props = defineProps({
 
 const emit = defineEmits(['update-filters']);
 
+const activeCount = computed(() => props.filtersQuery?.filters?.[props.slug]?.length ?? 0);
+
 function addRemoveToFiltersQuery(slug: string, value: number) {
   const next: Record<string, any> = JSON.parse(JSON.stringify(props.filtersQuery ?? {}));
 
@@ -67,21 +70,28 @@ function addRemoveToFiltersQuery(slug: string, value: number) {
 </script>
 
 <template>
-  <div class="w-full">
+  <div>
     <Popover v-slot="{ open }" class="relative">
       <PopoverButton
         :class="[
-          open
-            ? 'text-slate-900 ring-primary-500'
-            : 'text-slate-700 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',
-          'group inline-flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-medium shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500',
+          activeCount
+            ? 'bg-primary-50 text-primary-700 ring-primary-300'
+            : open
+              ? 'bg-slate-50 text-slate-900 ring-slate-400'
+              : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',
+          'group inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium ring-1 ring-inset transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
         ]"
       >
         <span>{{ title }}</span>
+        <span
+          v-if="activeCount"
+          class="inline-flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 text-xs font-semibold leading-5 text-white"
+          >{{ activeCount }}<span class="sr-only"> vybráno</span></span
+        >
         <ChevronDownIcon
           :class="[
-            open ? 'rotate-180 text-primary-600' : 'text-slate-400 group-hover:text-slate-500',
-            'ml-2 h-5 w-5 shrink-0 transition-transform duration-200',
+            open ? 'rotate-180' : '',
+            'size-4 shrink-0 text-current opacity-70 transition-transform duration-200',
           ]"
           aria-hidden="true"
         />
@@ -98,10 +108,8 @@ function addRemoveToFiltersQuery(slug: string, value: number) {
         <PopoverPanel
           class="absolute left-0 z-50 mt-2 w-screen max-w-[calc(100vw-2rem)] transform sm:max-w-sm lg:max-w-3xl"
         >
-          <div
-            class="overflow-hidden rounded-xl bg-white shadow-xl shadow-slate-200/50 ring-1 ring-slate-200"
-          >
-            <div class="relative grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
+          <div class="overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-slate-200">
+            <div class="relative grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
               <div v-for="(filterItem, key) in data" :key="key">
                 <BaseFormCheckbox
                   v-if="multiple === true"

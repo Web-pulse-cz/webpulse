@@ -180,13 +180,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
       :title="pageTitle"
       :breadcrumbs="breadcrumbs"
       :actions="[{ type: 'add', text: 'Nová rezervace' }]"
-      :inline-filters="inlineFilters"
       slug="reservations"
-      @apply-filters="onApplyFilters"
     />
 
     <BaseTable
       searchable
+      :inline-filters="inlineFilters"
       add-link="/restaurace/rezervace/pridat"
       add-label="Nová rezervace"
       :items="items"
@@ -265,6 +264,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       :query="tableQuery"
       slug="reservations"
       :filtered="isFiltered"
+      @apply-filters="onApplyFilters"
       @delete-item="deleteItem"
       @retry="loadItems"
       @clear-filters="clearFilters"
