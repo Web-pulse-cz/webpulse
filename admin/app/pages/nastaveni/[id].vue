@@ -373,13 +373,13 @@ const addGroup = () => {
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -426,7 +426,7 @@ const addGroup = () => {
               </div>
 
               <div
-                class="flex flex-col justify-between rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200"
+                class="flex flex-col justify-between rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200"
               >
                 <label class="mb-2 block text-sm font-medium text-slate-700">Stav</label>
                 <div class="flex items-center justify-between gap-3">
@@ -454,7 +454,7 @@ const addGroup = () => {
             <div class="mb-8 flex items-center justify-between border-b border-slate-100 pb-5">
               <div class="flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <Bars3Icon class="size-5" />
                 </div>
@@ -472,11 +472,11 @@ const addGroup = () => {
               <div
                 v-for="(group, index) in item.translations[selectedLocale]?.value?.groups"
                 :key="index"
-                class="group relative rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50"
+                class="group relative rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50"
               >
                 <div class="grid grid-cols-12 items-end gap-4">
                   <div class="col-span-12 mb-2 flex items-center gap-2 lg:col-span-full">
-                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-400"
+                    <span class="text-[10px] font-bold text-slate-400"
                       >Hlavní úroveň #{{ index + 1 }}</span
                     >
                   </div>
@@ -501,11 +501,11 @@ const addGroup = () => {
                       type="button"
                       variant="secondary"
                       size="md"
-                      class="bg-white shadow-none ring-slate-200 hover:ring-indigo-500"
+                      class="bg-white shadow-none ring-slate-200 hover:ring-primary-500"
                       title="Přidat podmenu"
                       @click="addSubmenu(item.translations[selectedLocale].value.groups, index)"
                     >
-                      <PlusIcon class="size-4 text-indigo-600" />
+                      <PlusIcon class="size-4 text-primary-600" />
                     </BaseButton>
                     <BaseButton
                       type="button"
@@ -522,14 +522,14 @@ const addGroup = () => {
 
                 <div
                   v-if="group.submenu && group.submenu.length > 0"
-                  class="ml-4 mt-6 space-y-4 border-l-2 border-indigo-100 pl-8 lg:ml-8"
+                  class="ml-4 mt-6 space-y-4 border-l-2 border-primary-100 pl-8 lg:ml-8"
                 >
                   <div
                     v-for="(submenu, key) in group.submenu"
                     :key="key"
-                    class="relative grid grid-cols-12 items-end gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-100"
+                    class="relative grid grid-cols-12 items-end gap-4 rounded-xl bg-white p-4 ring-1 ring-slate-100"
                   >
-                    <div class="absolute -left-[34px] top-1/2 h-0.5 w-8 bg-indigo-100" />
+                    <div class="absolute -left-[34px] top-1/2 h-0.5 w-8 bg-primary-100" />
 
                     <BaseFormInput
                       v-model="submenu.name"
@@ -559,7 +559,7 @@ const addGroup = () => {
 
             <div
               v-if="!item.translations[selectedLocale]?.value?.groups?.length"
-              class="mt-8 flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 py-12 text-center"
+              class="mt-8 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 py-12 text-center"
             >
               <div class="mb-4 rounded-full bg-slate-50 p-4">
                 <LinkIcon class="size-8 text-slate-300" />
@@ -580,7 +580,7 @@ const addGroup = () => {
           <LayoutContainer v-if="item.type === 'popup'">
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <ChatBubbleBottomCenterTextIcon class="size-5" />
               </div>
@@ -604,10 +604,8 @@ const addGroup = () => {
                 name="popupContent"
               />
 
-              <div class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-                <p class="mb-4 text-xs font-black uppercase tracking-widest text-slate-400">
-                  Volitelné tlačítko (CTA)
-                </p>
+              <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
+                <p class="mb-4 text-xs font-bold text-slate-400">Volitelné tlačítko (CTA)</p>
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <BaseFormInput
                     v-model="item.translations[selectedLocale].value.buttonText"
@@ -632,7 +630,7 @@ const addGroup = () => {
           <LayoutContainer v-if="item.type === 'bar'">
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <MegaphoneIcon class="size-5" />
               </div>
@@ -643,16 +641,14 @@ const addGroup = () => {
 
             <div v-if="item.translations[selectedLocale]?.value" class="space-y-6">
               <div
-                class="rounded-2xl p-5 ring-1 ring-slate-200"
+                class="rounded-xl p-5 ring-1 ring-slate-200"
                 :style="{
                   backgroundColor:
                     item.translations[selectedLocale].value.backgroundColor || '#1e293b',
                   color: item.translations[selectedLocale].value.textColor || '#ffffff',
                 }"
               >
-                <p class="mb-2 text-[10px] font-black uppercase tracking-widest opacity-60">
-                  Náhled
-                </p>
+                <p class="mb-2 text-[10px] font-bold opacity-60">Náhled</p>
                 <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium">
                   <span>{{
                     item.translations[selectedLocale].value.text || 'Text proužku se zobrazí zde'
@@ -677,10 +673,8 @@ const addGroup = () => {
                 rules="required"
               />
 
-              <div class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-                <p class="mb-4 text-xs font-black uppercase tracking-widest text-slate-400">
-                  Volitelné tlačítko (CTA)
-                </p>
+              <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
+                <p class="mb-4 text-xs font-bold text-slate-400">Volitelné tlačítko (CTA)</p>
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <BaseFormInput
                     v-model="item.translations[selectedLocale].value.buttonText"
@@ -700,10 +694,8 @@ const addGroup = () => {
                 </p>
               </div>
 
-              <div class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-                <p class="mb-4 text-xs font-black uppercase tracking-widest text-slate-400">
-                  Barvy
-                </p>
+              <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
+                <p class="mb-4 text-xs font-bold text-slate-400">Barvy</p>
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <BaseFormInput
                     v-model="item.translations[selectedLocale].value.backgroundColor"
@@ -725,7 +717,7 @@ const addGroup = () => {
           <LayoutContainer v-if="item.type === 'contacts'">
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <BuildingOffice2Icon class="size-5" />
               </div>
@@ -775,8 +767,8 @@ const addGroup = () => {
                 />
               </div>
 
-              <div class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-                <p class="mb-3 text-xs font-black uppercase tracking-widest text-slate-400">Mapa</p>
+              <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
+                <p class="mb-3 text-xs font-bold text-slate-400">Mapa</p>
                 <BaseFormInput
                   v-model="item.translations[selectedLocale].value.mapEmbed"
                   label="Embed kód mapy nebo URL"
@@ -788,12 +780,10 @@ const addGroup = () => {
                 </p>
               </div>
 
-              <div class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
+              <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200">
                 <div class="mb-4 flex items-center gap-2">
-                  <GlobeAltIcon class="size-4 text-indigo-600" />
-                  <p class="text-xs font-black uppercase tracking-widest text-slate-400">
-                    Sociální sítě
-                  </p>
+                  <GlobeAltIcon class="size-4 text-primary-600" />
+                  <p class="text-xs font-bold text-slate-400">Sociální sítě</p>
                 </div>
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <BaseFormInput
@@ -815,7 +805,7 @@ const addGroup = () => {
           <LayoutContainer v-if="item.type === 'openingHours'">
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <ClockIcon class="size-5" />
               </div>
@@ -828,12 +818,12 @@ const addGroup = () => {
               <div
                 v-for="day in WEEK_DAYS"
                 :key="day.key"
-                class="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200"
+                class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200"
               >
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-3">
                     <span
-                      class="flex size-9 items-center justify-center rounded-lg bg-white text-xs font-black uppercase tracking-wider text-slate-700 ring-1 ring-slate-200"
+                      class="flex size-9 items-center justify-center rounded-lg bg-white text-xs font-bold text-slate-700 ring-1 ring-slate-200"
                       >{{ day.short }}</span
                     >
                     <span class="text-sm font-semibold text-slate-700">{{ day.label }}</span>
@@ -861,11 +851,11 @@ const addGroup = () => {
                       type="button"
                       variant="secondary"
                       size="md"
-                      class="bg-white shadow-none ring-slate-200 hover:ring-indigo-500"
+                      class="bg-white shadow-none ring-slate-200 hover:ring-primary-500"
                       title="Přidat interval"
                       @click="addInterval(day.key)"
                     >
-                      <PlusIcon class="size-4 text-indigo-600" />
+                      <PlusIcon class="size-4 text-primary-600" />
                     </BaseButton>
                   </div>
                 </div>
@@ -932,7 +922,7 @@ const addGroup = () => {
                 <div
                   v-for="(exception, exIndex) in item.translations[selectedLocale].value.exceptions"
                   :key="exIndex"
-                  class="rounded-2xl bg-amber-50/40 p-5 ring-1 ring-amber-100"
+                  class="rounded-xl bg-amber-50/40 p-5 ring-1 ring-amber-100"
                 >
                   <div class="grid grid-cols-12 items-end gap-4">
                     <BaseFormInput
@@ -1007,10 +997,10 @@ const addGroup = () => {
                       type="button"
                       variant="secondary"
                       size="sm"
-                      class="bg-white shadow-none ring-slate-200 hover:ring-indigo-500"
+                      class="bg-white shadow-none ring-slate-200 hover:ring-primary-500"
                       @click="addExceptionInterval(exIndex)"
                     >
-                      <PlusIcon class="mr-1 size-3 text-indigo-600" />
+                      <PlusIcon class="mr-1 size-3 text-primary-600" />
                       Přidat interval
                     </BaseButton>
                   </div>
@@ -1019,7 +1009,7 @@ const addGroup = () => {
 
               <div
                 v-else
-                class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-200 py-10 text-center"
+                class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-amber-200 py-10 text-center"
               >
                 <div class="mb-3 rounded-full bg-amber-50 p-3">
                   <CalendarDaysIcon class="size-6 text-amber-400" />

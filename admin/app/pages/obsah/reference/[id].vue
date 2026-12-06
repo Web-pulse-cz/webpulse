@@ -205,13 +205,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -227,11 +227,9 @@ definePageMeta({
                 <LayoutTitle class="!mb-0">Text recenze</LayoutTitle>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                  >Jazyk:</span
-                >
+                <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
                 <span
-                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase tracking-tight text-white"
+                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-tight text-white"
                   >{{ selectedLocale }}</span
                 >
               </div>
@@ -274,7 +272,7 @@ definePageMeta({
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <PhotoIcon class="size-5" />
               </div>
@@ -282,7 +280,7 @@ definePageMeta({
             </div>
 
             <div
-              class="rounded-2xl border-2 border-dashed border-slate-200 p-6 transition-colors hover:border-indigo-300"
+              class="rounded-xl border-2 border-dashed border-slate-200 p-6 transition-colors hover:border-primary-300"
             >
               <BaseFormUploadImage
                 v-model="item.images"
@@ -307,7 +305,7 @@ definePageMeta({
             </div>
 
             <div
-              class="grid grid-cols-1 gap-6 rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200 lg:grid-cols-2"
+              class="grid grid-cols-1 gap-6 rounded-xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200 lg:grid-cols-2"
             >
               <BaseFormInput
                 v-if="item.translations?.[selectedLocale]?.meta_title !== undefined"

@@ -318,7 +318,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div
           v-for="gp in gamePlayers"
           :key="gp.id"
-          class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between"
+          class="flex flex-col gap-3 rounded-xl bg-white p-4 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between"
         >
           <div class="font-semibold text-slate-800">{{ gp.player_name }}</div>
           <div class="flex items-center gap-4">
@@ -327,7 +327,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <input
                 v-model.number="retroHandicaps[gp.id]"
                 type="number"
-                class="w-20 rounded-xl border-0 px-3 py-2 text-center text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                class="w-20 rounded-xl border-0 px-3 py-2 text-center text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
               />
             </div>
             <div class="flex items-center gap-2">
@@ -337,7 +337,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 type="number"
                 min="0"
                 placeholder="—"
-                class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
               />
             </div>
           </div>
@@ -356,7 +356,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               class="flex size-11 flex-col items-center justify-center rounded-xl text-sm font-bold transition-all"
               :class="
                 index === activeHoleIndex
-                  ? 'bg-indigo-600 text-white shadow'
+                  ? 'bg-primary-600 text-white shadow'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               "
               @click="goHole(index)"
@@ -395,9 +395,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <!-- live standings -->
         <LayoutContainer>
           <LayoutTitle>Průběžné pořadí</LayoutTitle>
-          <div class="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+          <div class="overflow-x-auto rounded-xl ring-1 ring-slate-200">
             <table class="w-full min-w-[500px] text-left text-sm">
-              <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead class="bg-slate-50 text-xs tracking-wide text-slate-500">
                 <tr>
                   <th class="px-4 py-3">Hráč</th>
                   <th class="px-4 py-3 text-center">Hody</th>

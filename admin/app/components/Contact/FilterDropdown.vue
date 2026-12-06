@@ -72,15 +72,15 @@ function addRemoveToFiltersQuery(slug: string, value: number) {
       <PopoverButton
         :class="[
           open
-            ? 'text-slate-900 ring-indigo-500'
+            ? 'text-slate-900 ring-primary-500'
             : 'text-slate-700 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',
-          'group inline-flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-medium shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500',
+          'group inline-flex w-full items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm font-medium shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500',
         ]"
       >
         <span>{{ title }}</span>
         <ChevronDownIcon
           :class="[
-            open ? 'rotate-180 text-indigo-600' : 'text-slate-400 group-hover:text-slate-500',
+            open ? 'rotate-180 text-primary-600' : 'text-slate-400 group-hover:text-slate-500',
             'ml-2 h-5 w-5 shrink-0 transition-transform duration-200',
           ]"
           aria-hidden="true"
@@ -99,7 +99,7 @@ function addRemoveToFiltersQuery(slug: string, value: number) {
           class="absolute left-0 z-50 mt-2 w-screen max-w-[calc(100vw-2rem)] transform sm:max-w-sm lg:max-w-3xl"
         >
           <div
-            class="overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200/50 ring-1 ring-slate-200"
+            class="overflow-hidden rounded-xl bg-white shadow-xl shadow-slate-200/50 ring-1 ring-slate-200"
           >
             <div class="relative grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
               <div v-for="(filterItem, key) in data" :key="key">

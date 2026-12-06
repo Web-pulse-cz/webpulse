@@ -370,7 +370,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     />
 
     <!-- New task -->
-    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+    <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
       <div class="flex flex-col gap-3 sm:flex-row">
         <BaseFormInput
           v-model="newTask.name"
@@ -403,7 +403,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           />
           <button
             type="button"
-            class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 sm:w-auto"
+            class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500 sm:w-auto"
             @click="createTask"
           >
             <PlusIcon class="mr-1 inline size-4" /> Přidat
@@ -421,7 +421,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <div
         v-for="board in boards"
         :key="board.id"
-        class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
+        class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200"
       >
         <!-- Board header -->
         <div
@@ -474,7 +474,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             >
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10px] font-bold text-indigo-500">{{
+                  <span class="font-mono text-[10px] font-bold text-primary-500">{{
                     task.code
                   }}</span>
                   <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
@@ -549,7 +549,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
-                <span class="font-mono text-xs font-bold text-indigo-500">{{
+                <span class="font-mono text-xs font-bold text-primary-500">{{
                   selectedTask.code
                 }}</span>
                 <h2 class="text-lg font-bold text-slate-900">{{ selectedTask.name }}</h2>
@@ -622,7 +622,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <input
                       type="checkbox"
                       :checked="selectedTask.assignees?.some((a) => (a.id || a) === user.value)"
-                      class="rounded text-indigo-600"
+                      class="rounded text-primary-600"
                       @change="
                         selectedTask.assignees?.some((a) => (a.id || a) === user.value)
                           ? (selectedTask.assignees = selectedTask.assignees.filter(
@@ -676,7 +676,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   />
                   <button
                     type="button"
-                    class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                    class="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-500"
                     @click="addComment"
                   >
                     Odeslat
@@ -727,7 +727,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </button>
               <button
                 type="button"
-                class="rounded-lg bg-indigo-600 px-6 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-6 py-2 text-sm font-medium text-white transition hover:bg-primary-500"
                 @click="saveTask"
               >
                 <CheckCircleIcon class="mr-1 inline size-4" /> Uložit

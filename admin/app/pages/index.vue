@@ -223,11 +223,11 @@ definePageMeta({
       </div>
     </div>
 
-    <div v-else class="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center">
+    <div v-else class="rounded-xl border border-dashed border-slate-200 bg-white p-12 text-center">
       <p class="text-sm text-slate-500">
         Na dashboardu nejsou žádné widgety. Klikněte na
         <button
-          class="font-semibold text-indigo-600 hover:underline"
+          class="font-semibold text-primary-600 hover:underline"
           @click="settingsDialogShow = true"
         >
           Nastavit widgety

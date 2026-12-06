@@ -399,13 +399,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
         :key="tab.link"
         type="button"
         class="relative px-4 py-3 text-sm font-semibold transition-colors"
-        :class="activeTab === tab.link ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'"
+        :class="activeTab === tab.link ? 'text-primary-600' : 'text-slate-500 hover:text-slate-900'"
         @click="switchTab(tab.link)"
       >
         {{ tab.name }}
         <span
           v-if="activeTab === tab.link"
-          class="absolute bottom-0 left-0 h-0.5 w-full bg-indigo-600"
+          class="absolute bottom-0 left-0 h-0.5 w-full bg-primary-600"
         />
       </button>
     </div>
@@ -415,13 +415,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form
       v-else
@@ -435,20 +435,17 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div class="mb-8 flex items-center justify-between border-b border-slate-100 pb-5">
               <div class="flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <HomeModernIcon class="size-5" />
                 </div>
                 <LayoutTitle class="!mb-0">Základní údaje</LayoutTitle>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                  >Jazyk:</span
-                >
-                <span
-                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase text-white"
-                  >{{ selectedLocale }}</span
-                >
+                <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
+                <span class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold text-white">{{
+                  selectedLocale
+                }}</span>
               </div>
             </div>
 
@@ -565,7 +562,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <div
                 v-for="amenity in amenities"
                 :key="amenity.id"
-                class="flex items-center rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200 transition-all hover:ring-indigo-300"
+                class="flex items-center rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200 transition-all hover:ring-primary-300"
               >
                 <BaseFormCheckbox
                   :label="amenity.name"
@@ -666,7 +663,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div class="flex items-center gap-2">
               <input
                 type="number"
-                class="w-32 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                class="w-32 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none"
                 :value="getSeasonPrice(season.id)"
                 @input="
                   setSeasonPrice(season.id, Number(($event.target as HTMLInputElement).value))
@@ -679,7 +676,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div class="mt-6 flex justify-end">
           <button
             type="button"
-            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
             @click="saveItem(false)"
           >
             Uložit ceny
@@ -711,7 +708,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             class="relative px-3 py-2 text-sm font-semibold transition-colors"
             :class="
               reservationSubTab === tab.key
-                ? 'text-indigo-600'
+                ? 'text-primary-600'
                 : 'text-slate-500 hover:text-slate-900'
             "
             @click="switchReservationSubTab(tab.key as 'upcoming' | 'current' | 'past')"
@@ -719,7 +716,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             {{ tab.label }}
             <span
               v-if="reservationSubTab === tab.key"
-              class="absolute bottom-0 left-0 h-0.5 w-full bg-indigo-600"
+              class="absolute bottom-0 left-0 h-0.5 w-full bg-primary-600"
             />
           </button>
         </div>
@@ -732,7 +729,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         </div>
         <div v-else class="overflow-hidden rounded-xl ring-1 ring-slate-200">
           <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead class="bg-slate-50 text-xs tracking-wide text-slate-500">
               <tr>
                 <th class="px-4 py-3">Kód</th>
                 <th class="px-4 py-3">Host</th>
@@ -754,7 +751,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <td class="px-4 py-3 text-right">
                   <NuxtLink
                     :to="'/ubytovani/rezervace/' + res.id"
-                    class="text-xs font-semibold text-indigo-600 hover:underline"
+                    class="text-xs font-semibold text-primary-600 hover:underline"
                   >
                     Detail
                   </NuxtLink>
@@ -775,7 +772,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutTitle class="!mb-0">Blokace</LayoutTitle>
         </div>
 
-        <div class="mb-6 rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
+        <div class="mb-6 rounded-xl bg-slate-50 p-6 ring-1 ring-slate-200">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
             <BaseFormInput
               v-model="newBlock.start_date"
@@ -797,7 +794,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div class="flex items-end">
               <button
                 type="button"
-                class="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
                 @click="saveBlock"
               >
                 <PlusIcon class="size-4" />

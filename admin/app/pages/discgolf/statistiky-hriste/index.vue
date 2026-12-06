@@ -77,7 +77,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <LayoutContainer v-for="course in courses" :key="course.course_name" class="space-y-6">
         <div class="flex items-center gap-3">
           <div
-            class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+            class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
           >
             <MapPinIcon class="size-5" />
           </div>

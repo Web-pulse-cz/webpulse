@@ -13,12 +13,10 @@ import {
 import {
   Bars3Icon,
   XMarkIcon,
-  ArrowTopRightOnSquareIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
-  GlobeAltIcon,
 } from '@heroicons/vue/24/outline';
-import { ChevronDownIcon, MagnifyingGlassIcon, StarIcon } from '@heroicons/vue/24/solid';
+import { ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/vue/24/solid';
 import { menuSections } from '~/components/Layout/navigation';
 import { applyMenuOrder, useMenuOrder } from '~/composables/useMenuOrder';
 import { useActivityStore } from '~/../stores/activityStore';
@@ -198,23 +196,6 @@ const sitesForSelect = computed<SiteOption[]>(() => {
   }));
 });
 
-const selectedSiteName = computed(() => {
-  const site = sitesForSelect.value.find((s) => s.value === selectedSiteHash.value);
-  return site?.name || 'Vyberte stránku';
-});
-
-const selectedSiteInitials = computed(() => {
-  const site = sitesForSelect.value.find((s) => s.value === selectedSiteHash.value);
-  if (!site?.name) return '?';
-  const words = String(site.name)
-    .replace(/^https?:\/\//, '')
-    .split(/[\s.\-_]+/)
-    .filter(Boolean);
-  const [first = '?', second] = words;
-  const initials = second ? `${first.charAt(0)}${second.charAt(0)}` : first.slice(0, 2);
-  return initials.toUpperCase();
-});
-
 function selectSite(hash: string) {
   selectedSiteHash.value = hash;
 }
@@ -283,7 +264,7 @@ onBeforeUnmount(() => {
           leave-from="opacity-100"
           leave-to="opacity-0"
         >
-          <div class="fixed inset-0 bg-zinc-900/80 backdrop-blur-sm" />
+          <div class="fixed inset-0 bg-slate-900/40" />
         </TransitionChild>
 
         <div class="fixed inset-0 flex">
@@ -319,18 +300,15 @@ onBeforeUnmount(() => {
               </TransitionChild>
 
               <div
-                class="flex grow flex-col gap-y-6 overflow-y-auto bg-zinc-950 px-6 pb-6 shadow-2xl"
+                class="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-4 pb-6 pt-4 shadow-xl"
               >
-                <div class="flex h-24 shrink-0 items-center justify-center border-b border-white/5">
-                  <NuxtLink
-                    :to="selectedSiteUrl"
-                    target="_blank"
-                    class="transition-transform hover:scale-105"
-                  >
-                    <img class="h-16 w-auto" src="/static/img/logo-gray-300.png" alt="Web Pulse" />
-                    <span class="sr-only">(otevře se v novém okně)</span>
-                  </NuxtLink>
-                </div>
+                <LayoutSiteSwitcher
+                  :sites="sitesForSelect"
+                  :selected-hash="selectedSiteHash"
+                  :site-url="selectedSiteUrl"
+                  @select="selectSite"
+                />
+                <LayoutSidebarFavorites :items="quickAccess" @navigate="sidebarOpen = false" />
                 <LayoutSidebarNav
                   :sections="visibleNavigation"
                   id-prefix="sidebar-mobile"
@@ -345,49 +323,37 @@ onBeforeUnmount(() => {
 
     <div
       class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col lg:transition-all lg:duration-200"
-      :class="isSidebarExpanded ? 'lg:w-72' : 'lg:w-20'"
+      :class="isSidebarExpanded ? 'lg:w-64' : 'lg:w-20'"
       @mouseenter="sidebarCollapsed && (sidebarHovered = true)"
       @mouseleave="sidebarHovered = false"
     >
       <div
-        class="flex grow flex-col gap-y-6 overflow-y-auto bg-zinc-950 pb-6 ring-1 ring-white/5 transition-shadow duration-200"
+        class="flex grow flex-col gap-y-5 overflow-y-auto border-r border-slate-200 bg-white pb-4 pt-4 transition-shadow duration-200"
         :class="[
-          isSidebarExpanded ? 'px-6' : 'px-3',
-          sidebarCollapsed && sidebarHovered
-            ? 'shadow-[8px_0_48px_-4px_rgba(0,0,0,0.55)]'
-            : 'shadow-2xl',
+          isSidebarExpanded ? 'px-4' : 'px-3',
+          sidebarCollapsed && sidebarHovered ? 'shadow-[8px_0_32px_-8px_rgba(16,24,40,0.18)]' : '',
         ]"
       >
-        <div
-          class="relative flex h-32 shrink-0 items-center justify-center border-b border-white/5"
-        >
-          <NuxtLink
-            :to="selectedSiteUrl"
-            target="_blank"
-            class="transition-transform hover:scale-105"
-          >
-            <img
-              v-if="isSidebarExpanded"
-              class="h-16 w-auto"
-              src="/static/img/logo-gray-300.png"
-              alt="Web Pulse"
-            />
-            <img v-else class="size-10" src="/static/img/icon/logo-gray-300.png" alt="Web Pulse" />
-            <span class="sr-only">(otevře se v novém okně)</span>
-          </NuxtLink>
-        </div>
+        <LayoutSiteSwitcher
+          :sites="sitesForSelect"
+          :selected-hash="selectedSiteHash"
+          :site-url="selectedSiteUrl"
+          :collapsed="!isSidebarExpanded"
+          @select="selectSite"
+        />
+
+        <LayoutSidebarFavorites v-if="isSidebarExpanded" :items="quickAccess" />
 
         <LayoutSidebarNav
-          class="mt-2"
           :sections="visibleNavigation"
           :collapsed="!isSidebarExpanded"
           id-prefix="sidebar-desktop"
         />
 
-        <div class="shrink-0 border-t border-white/5 pt-3">
+        <div class="shrink-0 border-t border-slate-200 pt-3">
           <button
             type="button"
-            class="group flex w-full items-center rounded-xl p-2.5 text-sm font-medium text-zinc-400 transition-all duration-200 hover:bg-zinc-800/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+            class="group flex w-full items-center rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             :class="isSidebarExpanded ? 'justify-start gap-x-3' : 'justify-center'"
             :title="sidebarCollapsed ? 'Rozbalit menu' : 'Sbalit menu'"
             :aria-pressed="sidebarCollapsed"
@@ -395,12 +361,12 @@ onBeforeUnmount(() => {
           >
             <ChevronDoubleRightIcon
               v-if="sidebarCollapsed"
-              class="size-5 shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-300"
+              class="size-5 shrink-0 text-slate-500 transition-colors group-hover:text-slate-700"
               aria-hidden="true"
             />
             <ChevronDoubleLeftIcon
               v-else
-              class="size-5 shrink-0 text-zinc-500 transition-colors group-hover:text-zinc-300"
+              class="size-5 shrink-0 text-slate-500 transition-colors group-hover:text-slate-700"
               aria-hidden="true"
             />
             <span v-if="isSidebarExpanded">{{
@@ -414,10 +380,10 @@ onBeforeUnmount(() => {
 
     <div
       class="flex min-h-screen flex-col transition-all duration-200"
-      :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-72'"
+      :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'"
     >
       <header
-        class="no-print sticky top-0 z-40 flex h-20 shrink-0 items-center gap-x-4 border-b border-slate-200 bg-white/80 px-4 shadow-sm backdrop-blur-md transition-all sm:gap-x-6 sm:px-6 lg:px-8"
+        class="no-print sticky top-0 z-40 flex h-14 shrink-0 items-center gap-x-4 border-b border-slate-200 bg-white px-4 sm:gap-x-6 sm:px-6 lg:px-8"
       >
         <button
           type="button"
@@ -441,7 +407,7 @@ onBeforeUnmount(() => {
               <input
                 id="search-field"
                 v-model="searchString"
-                class="block w-full rounded-full border-0 bg-slate-100 py-2 pl-10 pr-4 text-sm text-slate-900 shadow-inner transition-all placeholder:text-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
+                class="block w-full rounded-lg border-0 bg-slate-100 py-2 pl-10 pr-4 text-sm text-slate-900 transition-colors placeholder:text-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="Hledat v seznamu…"
                 type="search"
                 name="search"
@@ -451,7 +417,7 @@ onBeforeUnmount(() => {
 
             <button
               type="button"
-              class="hidden shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:flex"
+              class="hidden shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:flex"
               :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'"
               @click="commandPaletteOpen = true"
             >
@@ -464,109 +430,6 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="flex items-center gap-x-4 lg:gap-x-6">
-            <Menu v-if="sitesForSelect.length > 0" as="div" class="relative">
-              <MenuButton
-                class="-m-1.5 flex items-center rounded-full p-1.5 transition-colors hover:bg-slate-100"
-              >
-                <span class="sr-only">Vybrat stránku, aktuálně: </span>
-                <span class="flex items-center px-2">
-                  <GlobeAltIcon class="size-5 text-primary-500" aria-hidden="true" />
-                  <span
-                    class="ml-1.5 flex h-6 min-w-6 items-center justify-center rounded-md bg-primary-50 px-1 text-xs font-bold text-primary-700 ring-1 ring-primary-100 lg:hidden"
-                    :title="selectedSiteName"
-                    aria-hidden="true"
-                    >{{ selectedSiteInitials }}</span
-                  >
-                  <span class="sr-only lg:hidden">{{ selectedSiteName }}</span>
-                  <span
-                    class="ml-2 hidden max-w-[160px] truncate text-sm font-semibold text-slate-700 lg:block"
-                    >{{ selectedSiteName }}</span
-                  >
-                  <ChevronDownIcon
-                    class="ml-2 hidden size-4 text-slate-400 lg:block"
-                    aria-hidden="true"
-                  />
-                </span>
-              </MenuButton>
-              <LayoutDropdownPanel width="w-60">
-                <div class="label-caps px-3 py-2 text-slate-400">Vyberte stránku</div>
-                <MenuItem v-for="site in sitesForSelect" :key="site.value" v-slot="{ active }">
-                  <button
-                    :class="[
-                      active ? 'bg-slate-50 text-primary-600' : 'text-slate-700',
-                      selectedSiteHash === site.value
-                        ? 'bg-primary-50 font-semibold text-primary-600'
-                        : '',
-                      'group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-                    ]"
-                    :aria-current="selectedSiteHash === site.value ? 'true' : undefined"
-                    @click="selectSite(site.value)"
-                  >
-                    <span
-                      :class="[
-                        selectedSiteHash === site.value ? 'bg-primary-500' : 'bg-slate-300',
-                        'size-2 shrink-0 rounded-full',
-                      ]"
-                      aria-hidden="true"
-                    />
-                    <span class="truncate">{{ site.name }}</span>
-                  </button>
-                </MenuItem>
-              </LayoutDropdownPanel>
-            </Menu>
-
-            <div
-              v-if="sitesForSelect.length > 0"
-              class="h-6 w-px bg-slate-200"
-              aria-hidden="true"
-            />
-
-            <Menu v-if="quickAccess && quickAccess.length" as="div" class="relative">
-              <MenuButton
-                class="-m-1.5 flex items-center rounded-full p-1.5 transition-colors hover:bg-slate-100"
-              >
-                <span class="sr-only">Otevřít rychlý přístup</span>
-                <span class="flex items-center px-2">
-                  <span
-                    class="hidden text-sm font-semibold text-slate-700 lg:block"
-                    aria-hidden="true"
-                    >Rychlý přístup</span
-                  >
-                  <ChevronDownIcon
-                    class="ml-2 hidden size-4 text-slate-400 lg:block"
-                    aria-hidden="true"
-                  />
-                  <StarIcon
-                    class="size-5 text-amber-400 drop-shadow-sm lg:hidden"
-                    aria-hidden="true"
-                  />
-                </span>
-              </MenuButton>
-              <LayoutDropdownPanel width="w-56">
-                <MenuItem v-for="item in quickAccess" :key="item.name" v-slot="{ active }">
-                  <NuxtLink
-                    :to="item.link"
-                    :target="item.target"
-                    :class="[
-                      active ? 'bg-slate-50 text-primary-600' : 'text-slate-700',
-                      'group flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-                    ]"
-                  >
-                    <span>{{ item.name }}</span>
-                    <template v-if="item.target === '_blank'">
-                      <ArrowTopRightOnSquareIcon
-                        class="ml-4 size-4 text-amber-500"
-                        aria-hidden="true"
-                      />
-                      <span class="sr-only">(otevře se v novém okně)</span>
-                    </template>
-                  </NuxtLink>
-                </MenuItem>
-              </LayoutDropdownPanel>
-            </Menu>
-
-            <div class="h-6 w-px bg-slate-200" aria-hidden="true" />
-
             <Menu as="div" class="relative">
               <MenuButton
                 class="-m-1.5 flex items-center rounded-full p-1.5 transition-colors hover:bg-slate-100"

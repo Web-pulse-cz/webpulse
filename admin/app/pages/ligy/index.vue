@@ -73,7 +73,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <NuxtLink
           v-if="canEdit('leagues')"
           to="/ligy/nastaveni/pridat"
-          class="mt-4 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-500"
+          class="mt-4 inline-block text-sm font-medium text-primary-600 hover:text-primary-500"
         >
           Vytvořit ligu
         </NuxtLink>
@@ -85,17 +85,17 @@ definePageMeta({ middleware: 'sanctum:auth' });
         v-for="league in leagues"
         :key="league.id"
         :to="`/ligy/${league.id}`"
-        class="group flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-indigo-300"
+        class="group flex flex-col rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-primary-300"
       >
         <div class="mb-4 flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
             <div
-              class="flex size-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600"
+              class="flex size-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600"
             >
               <TrophyIcon class="size-6" />
             </div>
             <div>
-              <div class="font-semibold text-slate-900 group-hover:text-indigo-600">
+              <div class="font-semibold text-slate-900 group-hover:text-primary-600">
                 {{ league.name }}
               </div>
               <div class="flex items-center gap-1 text-xs text-slate-500">

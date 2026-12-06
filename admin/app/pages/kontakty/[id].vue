@@ -615,13 +615,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -630,7 +630,7 @@ definePageMeta({
             <LayoutContainer>
               <div class="mb-8 flex items-center gap-3">
                 <div
-                  class="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-100"
+                  class="flex size-10 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-100"
                 >
                   <UserIcon class="size-6" />
                 </div>
@@ -757,8 +757,7 @@ definePageMeta({
                 />
 
                 <div v-if="lists && lists.length" class="col-span-full mt-6">
-                  <span
-                    class="mb-4 block text-xs font-bold uppercase tracking-widest text-slate-400"
+                  <span class="mb-4 block text-xs font-bold text-slate-400"
                     >Segmentace kontaktu</span
                   >
                   <div class="flex flex-wrap items-center gap-3">
@@ -788,8 +787,8 @@ definePageMeta({
       >
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div class="col-span-1 space-y-6 lg:col-span-4">
-            <LayoutContainer class="!border-l-4 !border-l-indigo-500">
-              <LayoutTitle class="text-indigo-600">Obchodní status</LayoutTitle>
+            <LayoutContainer class="!border-l-4 !border-l-primary-500">
+              <LayoutTitle class="text-primary-600">Obchodní status</LayoutTitle>
               <div class="space-y-6">
                 <BaseFormSelect
                   v-model="item.contact_phase_id"
@@ -798,7 +797,7 @@ definePageMeta({
                   name="contact_phase_id"
                   class="col-span-full"
                 />
-                <div class="space-y-4 rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200">
+                <div class="space-y-4 rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200">
                   <BaseFormInput
                     v-model="item.formatted_next_meeting"
                     type="datetime-local"
@@ -911,7 +910,7 @@ definePageMeta({
                 variant="primary"
                 size="xl"
                 type="button"
-                class="shadow-lg shadow-indigo-100"
+                class="shadow-lg shadow-primary-100"
                 @click="
                   historyDialog.item = {};
                   historyDialog.open = true;

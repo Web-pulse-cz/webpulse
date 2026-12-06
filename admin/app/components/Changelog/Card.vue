@@ -24,7 +24,7 @@ const priorityConfig = computed(() => {
 const typeConfig = computed(() => {
   switch (props.changelog.type) {
     case 'feature':
-      return { classes: 'bg-indigo-50 text-indigo-600', text: 'Nová funkce' };
+      return { classes: 'bg-primary-50 text-primary-600', text: 'Nová funkce' };
     case 'bugfix':
       return { classes: 'bg-rose-50 text-rose-600', text: 'Oprava chyby' };
     case 'design':
@@ -37,7 +37,7 @@ const typeConfig = computed(() => {
 
 <template>
   <div
-    class="rounded-xl p-3 ring-1 ring-slate-200 transition hover:shadow-md hover:ring-indigo-300"
+    class="rounded-xl p-3 ring-1 ring-slate-200 transition hover:shadow-md hover:ring-primary-300"
   >
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
@@ -54,10 +54,7 @@ const typeConfig = computed(() => {
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
-        <span
-          class="rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-          :class="typeConfig.classes"
-        >
+        <span class="rounded-md px-1.5 py-0.5 text-[10px] font-bold" :class="typeConfig.classes">
           {{ typeConfig.text }}
         </span>
         <span
@@ -71,7 +68,7 @@ const typeConfig = computed(() => {
     <div
       v-if="changelog.description"
       v-safe-html="changelog.description"
-      class="prose prose-sm prose-slate prose-p:my-1 prose-a:font-medium prose-a:text-indigo-600 prose-ul:my-1 prose-li:my-0 mt-2 max-w-none border-t border-slate-100 pt-2 text-xs text-slate-600"
+      class="prose prose-sm prose-slate prose-p:my-1 prose-a:font-medium prose-a:text-primary-600 prose-ul:my-1 prose-li:my-0 mt-2 max-w-none border-t border-slate-100 pt-2 text-xs text-slate-600"
     />
   </div>
 </template>

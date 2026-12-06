@@ -184,13 +184,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- Info -->
@@ -200,7 +200,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <BuildingOfficeIcon class="size-5" />
                 </div>
@@ -251,9 +251,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           </div>
           <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status"
@@ -295,7 +293,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div class="flex gap-2">
               <NuxtLink
                 :to="'/restaurace/rezervace/pridat?table_id=' + item.id"
-                class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-primary-500"
               >
                 Nová rezervace
               </NuxtLink>
@@ -310,7 +308,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 class="rounded-lg px-3 py-1.5 text-xs font-medium transition"
                 :class="
                   reservationFilter === f.key
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-primary-600 text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 "
                 @click="reservationFilter = f.key"
@@ -329,14 +327,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
               v-for="res in filteredReservations"
               :key="res.id"
               class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-              :class="res.is_registered_customer ? 'ring-1 ring-indigo-200' : ''"
+              :class="res.is_registered_customer ? 'ring-1 ring-primary-200' : ''"
             >
               <div class="flex items-center gap-4">
                 <div
                   class="flex size-10 items-center justify-center rounded-lg"
                   :class="
                     res.is_registered_customer
-                      ? 'bg-indigo-50 text-indigo-600'
+                      ? 'bg-primary-50 text-primary-600'
                       : 'bg-slate-100 text-slate-500'
                   "
                 >
@@ -349,7 +347,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     }}</span>
                     <span
                       v-if="res.is_registered_customer"
-                      class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-700"
+                      class="rounded-full bg-primary-100 px-2 py-0.5 text-[10px] font-bold text-primary-700"
                     >
                       Registrovaný zákazník
                     </span>
@@ -375,7 +373,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <NuxtLink
                 :to="'/restaurace/rezervace/' + res.id"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
               >
                 Detail
               </NuxtLink>

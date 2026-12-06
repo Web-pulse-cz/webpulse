@@ -441,13 +441,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -457,16 +457,14 @@ definePageMeta({
               <div class="mb-6 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <div
-                    class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                    class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                   >
                     <CalendarIcon class="size-5" />
                   </div>
                   <LayoutTitle class="!mb-0">Termín a místo konání</LayoutTitle>
                 </div>
                 <div class="text-right">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                    >Interní kód</span
-                  >
+                  <span class="text-[10px] font-bold text-slate-400">Interní kód</span>
                   <p class="font-mono text-sm font-bold text-slate-600">{{ item.code || '---' }}</p>
                 </div>
               </div>
@@ -494,7 +492,7 @@ definePageMeta({
                 />
 
                 <div
-                  class="col-span-full rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200"
+                  class="col-span-full rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200"
                 >
                   <BaseFormCheckbox
                     v-model="item.is_online"
@@ -517,7 +515,7 @@ definePageMeta({
               </div>
 
               <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-                <div class="space-y-4 rounded-2xl border border-slate-100 p-5">
+                <div class="space-y-4 rounded-xl border border-slate-100 p-5">
                   <BaseFormCheckbox
                     v-model="item.registration_required"
                     label="Vyžadovat registraci"
@@ -587,7 +585,7 @@ definePageMeta({
                   class="col-span-full"
                 />
 
-                <div class="space-y-6 rounded-2xl bg-slate-50 p-6">
+                <div class="space-y-6 rounded-xl bg-slate-50 p-6">
                   <BaseFormInput
                     v-if="item.translations?.[selectedLocale]"
                     v-model="item.translations[selectedLocale].meta_title"
@@ -655,7 +653,7 @@ definePageMeta({
                 <LayoutTitle class="!mb-1">Přihlášení účastníci</LayoutTitle>
                 <p class="text-sm font-medium text-slate-500">
                   Aktuálně registrováno:
-                  <span class="font-bold text-indigo-600">{{
+                  <span class="font-bold text-primary-600">{{
                     item.registrations.data.length
                   }}</span>
                   <span v-if="item.max_participants > 0"> / {{ item.max_participants }}</span>

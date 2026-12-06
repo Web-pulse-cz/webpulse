@@ -290,7 +290,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
 <template>
   <div
     :class="[
-      modifyBottom ? 'rounded-2xl' : 'rounded-t-2xl',
+      modifyBottom ? 'rounded-xl' : 'rounded-t-xl',
       'no-print bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all duration-300 sm:p-8',
     ]"
   >
@@ -298,7 +298,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
 
     <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div class="min-w-0 flex-1">
-        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 lg:text-3xl">
+        <h1 class="font-display text-2xl font-semibold text-slate-900 lg:text-3xl">
           {{ title }}
         </h1>
         <p v-if="description" class="mt-1 text-sm text-slate-500">
@@ -318,7 +318,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
             isInQuickAccess
               ? 'bg-amber-50 ring-amber-200'
               : 'bg-white ring-slate-200 hover:bg-slate-50',
-            'inline-flex items-center justify-center rounded-full p-2.5 shadow-sm ring-1 ring-inset transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600',
+            'inline-flex items-center justify-center rounded-full p-2.5 shadow-sm ring-1 ring-inset transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600',
           ]"
           @click="openQuickAccessDialog(isInQuickAccess)"
         >
@@ -358,13 +358,13 @@ const emitUpdateFilters = (query: Record<string, any>) => {
           aria-label="Další akce"
           :class="[
             open
-              ? 'bg-slate-50 ring-indigo-500'
+              ? 'bg-slate-50 ring-primary-500'
               : 'bg-white ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',
-            'inline-flex items-center justify-center rounded-xl px-3 py-2 shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+            'inline-flex items-center justify-center rounded-xl px-3 py-2 shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ]"
         >
           <EllipsisHorizontalIcon
-            :class="[open ? 'text-indigo-600' : 'text-slate-500', 'size-5 transition-colors']"
+            :class="[open ? 'text-primary-600' : 'text-slate-500', 'size-5 transition-colors']"
             aria-hidden="true"
           />
         </MenuButton>
@@ -377,20 +377,20 @@ const emitUpdateFilters = (query: Record<string, any>) => {
           leave-to-class="transform scale-95 opacity-0"
         >
           <MenuItems
-            class="absolute left-0 z-50 mt-2 w-60 origin-top-left overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
+            class="absolute left-0 z-50 mt-2 w-60 origin-top-left overflow-hidden rounded-xl bg-white p-1.5 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
           >
             <MenuItem v-for="item in mobileOverflowActions" :key="item.key" v-slot="{ active }">
               <button
                 type="button"
                 :class="[
-                  active ? 'bg-slate-50 text-indigo-600' : 'text-slate-700',
+                  active ? 'bg-slate-50 text-primary-600' : 'text-slate-700',
                   'group flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                 ]"
                 @click="runAction(item)"
               >
                 <component
                   :is="item.config.icon"
-                  :class="[active ? 'text-indigo-600' : 'text-slate-400', 'size-4']"
+                  :class="[active ? 'text-primary-600' : 'text-slate-400', 'size-4']"
                   aria-hidden="true"
                 />
                 {{ item.label }}
@@ -430,7 +430,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
             :type="filter.type"
             :value="filter.modelValue"
             :placeholder="filter.placeholder || ''"
-            class="block rounded-xl border-0 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            class="block rounded-xl border-0 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
             :class="filter.class || 'w-40'"
             @input="
               $emit('apply-filters', {
@@ -442,7 +442,7 @@ const emitUpdateFilters = (query: Record<string, any>) => {
           <select
             v-else-if="filter.type === 'select'"
             :value="filter.modelValue"
-            class="block rounded-xl border-0 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            class="block rounded-xl border-0 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
             :class="filter.class || 'w-40'"
             @change="
               $emit('apply-filters', {

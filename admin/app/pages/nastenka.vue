@@ -353,7 +353,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     >
       <template #item="{ element: section }">
         <div
-          class="flex w-80 shrink-0 flex-col rounded-2xl p-3"
+          class="flex w-80 shrink-0 flex-col rounded-xl p-3"
           :class="sectionColorClass(section.color, 'bg')"
         >
           <!-- Section header -->
@@ -449,7 +449,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showSectionDialog = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-4 text-lg font-bold text-slate-900">
               {{ editingSection.id ? 'Upravit sekci' : 'Nová sekce' }}
             </h3>
@@ -502,7 +502,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showReassignDialog = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-2 text-lg font-bold text-slate-900">
               Smazat sekci "{{ sectionToDelete?.name }}"
             </h3>

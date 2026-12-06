@@ -74,7 +74,7 @@ function step(delta: number) {
 
 <template>
   <div
-    class="flex flex-col gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between"
+    class="flex flex-col gap-3 rounded-xl bg-white p-4 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between"
   >
     <div class="min-w-0 flex-1">
       <div class="font-semibold text-slate-800">{{ playerName }}</div>
@@ -109,7 +109,7 @@ function step(delta: number) {
           type="number"
           min="0"
           inputmode="numeric"
-          class="w-16 rounded-xl border-0 px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+          class="w-16 rounded-xl border-0 px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
           :value="throws ?? ''"
           placeholder="—"
           @input="setThrows(($event.target as HTMLInputElement).value)"

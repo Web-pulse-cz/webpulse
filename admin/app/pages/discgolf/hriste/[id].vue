@@ -231,13 +231,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -245,7 +245,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <MapPinIcon class="size-5" />
               </div>
@@ -278,7 +278,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <button
                 type="button"
-                class="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+                class="flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
                 @click="addLayout"
               >
                 <PlusIcon class="size-4" />
@@ -288,7 +288,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
             <div
               v-if="item.layouts.length === 0"
-              class="rounded-2xl border-2 border-dashed border-slate-200 py-10 text-center text-sm italic text-slate-400"
+              class="rounded-xl border-2 border-dashed border-slate-200 py-10 text-center text-sm italic text-slate-400"
             >
               Zatím žádné layouty. Přidejte první layout.
             </div>
@@ -297,7 +297,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <div
                 v-for="(layout, layoutIndex) in item.layouts"
                 :key="layoutIndex"
-                class="overflow-hidden rounded-2xl ring-1 ring-slate-200"
+                class="overflow-hidden rounded-xl ring-1 ring-slate-200"
               >
                 <div class="flex flex-wrap items-end gap-4 bg-slate-50 px-5 py-4">
                   <div class="min-w-[200px] flex-1">
@@ -320,26 +320,20 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   </div>
                   <div class="flex items-center gap-4 pb-2">
                     <div class="text-center">
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                        Par
-                      </div>
-                      <div class="text-lg font-extrabold tabular-nums text-slate-900">
+                      <div class="text-[10px] font-bold text-slate-400">Par</div>
+                      <div class="text-lg font-bold tabular-nums text-slate-900">
                         {{ layoutPar(layout) }}
                       </div>
                     </div>
                     <div class="text-center">
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                        Jamek
-                      </div>
-                      <div class="text-lg font-extrabold tabular-nums text-slate-900">
+                      <div class="text-[10px] font-bold text-slate-400">Jamek</div>
+                      <div class="text-lg font-bold tabular-nums text-slate-900">
                         {{ layout.holes.length }}
                       </div>
                     </div>
                     <div class="text-center">
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                        Metrů
-                      </div>
-                      <div class="text-lg font-extrabold tabular-nums text-slate-900">
+                      <div class="text-[10px] font-bold text-slate-400">Metrů</div>
+                      <div class="text-lg font-bold tabular-nums text-slate-900">
                         {{ layoutMeters(layout) }}
                       </div>
                     </div>
@@ -357,7 +351,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <div class="p-5">
                   <div class="overflow-hidden rounded-xl ring-1 ring-slate-200">
                     <table class="w-full text-left text-sm">
-                      <thead class="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+                      <thead class="bg-slate-50 text-[11px] tracking-wide text-slate-500">
                         <tr>
                           <th class="w-20 px-4 py-3">Jamka</th>
                           <th class="px-4 py-3">Par</th>
@@ -369,7 +363,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                         <tr v-for="(hole, holeIndex) in layout.holes" :key="holeIndex">
                           <td class="px-4 py-2">
                             <span
-                              class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-sm font-bold text-indigo-600"
+                              class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-sm font-bold text-primary-600"
                             >
                               <FlagIcon class="mr-0.5 size-3.5" />{{ hole.number }}
                             </span>
@@ -379,7 +373,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                               v-model.number="hole.par"
                               type="number"
                               min="1"
-                              class="w-24 rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none"
+                              class="w-24 rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
                             />
                           </td>
                           <td class="px-4 py-2">
@@ -387,7 +381,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                               v-model.number="hole.meters"
                               type="number"
                               min="0"
-                              class="w-28 rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none"
+                              class="w-28 rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
                             />
                           </td>
                           <td class="px-4 py-2 text-right">
@@ -409,7 +403,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   </div>
                   <button
                     type="button"
-                    class="mt-3 flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-indigo-400 hover:text-indigo-600"
+                    class="mt-3 flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-primary-400 hover:text-primary-600"
                     @click="addHole(layout)"
                   >
                     <PlusIcon class="size-4" />

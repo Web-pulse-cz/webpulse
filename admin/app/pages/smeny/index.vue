@@ -260,7 +260,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         </div>
         <button
           type="button"
-          class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+          class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500"
           @click="openNewShift()"
         >
           Nová směna
@@ -274,7 +274,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div
           v-for="day in ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne']"
           :key="day"
-          class="border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-bold uppercase tracking-wider text-slate-400"
+          class="border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-bold text-slate-400"
         >
           {{ day }}
         </div>
@@ -287,7 +287,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           :class="{
             'bg-white': day.inMonth && day.dateStr !== todayStr,
             'bg-slate-50/50': !day.inMonth,
-            'bg-indigo-50/60': day.dateStr === todayStr,
+            'bg-primary-50/60': day.dateStr === todayStr,
           }"
           @click="openNewShift(day.dateStr)"
         >
@@ -297,7 +297,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           >
             <span
               v-if="day.dateStr === todayStr"
-              class="flex size-6 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-bold text-white"
+              class="flex size-6 items-center justify-center rounded-full bg-primary-600 text-[11px] font-bold text-white"
             >
               {{ day.date.getDate() }}
             </span>
@@ -342,7 +342,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showForm = false"
         >
-          <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-4 text-lg font-bold text-slate-900">
               {{ editingShift.id ? 'Upravit směnu' : 'Nová směna' }}
             </h3>
@@ -408,7 +408,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <input
                       type="checkbox"
                       :checked="editingShift.employees.includes(emp.value)"
-                      class="rounded text-indigo-600"
+                      class="rounded text-primary-600"
                       @change="
                         editingShift.employees.includes(emp.value)
                           ? (editingShift.employees = editingShift.employees.filter(
@@ -445,7 +445,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   </button>
                   <button
                     type="button"
-                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+                    class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500"
                     @click="saveShift"
                   >
                     Uložit

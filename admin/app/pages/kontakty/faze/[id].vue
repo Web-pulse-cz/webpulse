@@ -170,13 +170,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -212,7 +212,7 @@ definePageMeta({
               />
 
               <div
-                class="col-span-full mt-4 rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
+                class="col-span-full mt-4 rounded-xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
               >
                 <div class="flex items-center justify-between">
                   <div class="space-y-1">
@@ -229,7 +229,7 @@ definePageMeta({
                     :checked="item.show_in_statistics"
                     label="Zobrazovat ve statistikách"
                     name="show_in_statistics"
-                    class="flex-row-reverse gap-4 font-bold text-indigo-600"
+                    class="flex-row-reverse gap-4 font-bold text-primary-600"
                   />
                 </div>
               </div>
@@ -237,13 +237,11 @@ definePageMeta({
           </LayoutContainer>
 
           <div
-            class="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white/50 p-8"
+            class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white/50 p-8"
           >
-            <span class="mb-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400"
-              >Náhled vizuálního stylu</span
-            >
+            <span class="mb-4 text-[10px] font-bold text-slate-400">Náhled vizuálního stylu</span>
             <div
-              class="rounded-full px-6 py-2 text-sm font-black shadow-lg transition-all"
+              class="rounded-full px-6 py-2 text-sm font-bold shadow-lg transition-all"
               :style="{
                 backgroundColor: item.color + '20',
                 color: item.color,

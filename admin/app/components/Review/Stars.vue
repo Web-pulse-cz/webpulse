@@ -20,7 +20,7 @@ defineProps({
       v-for="star in maxStars"
       :key="star"
       type="button"
-      class="group relative flex items-center justify-center rounded-md p-1 transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95"
+      class="group relative flex items-center justify-center rounded-md p-1 transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95"
       @click="rating = star"
     >
       <StarIcon

@@ -247,13 +247,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -262,7 +262,7 @@ definePageMeta({
             <LayoutContainer>
               <div class="mb-8 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <InformationCircleIcon class="size-5" />
                 </div>
@@ -328,7 +328,7 @@ definePageMeta({
           <div
             v-for="(question, index) in item.questions"
             :key="index"
-            class="relative rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:shadow-md lg:p-8"
+            class="relative rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:shadow-md lg:p-8"
           >
             <div class="mb-8 flex items-start justify-between gap-4">
               <div class="flex items-center gap-3">
@@ -374,15 +374,14 @@ definePageMeta({
                 />
 
                 <div class="pt-4">
-                  <span
-                    class="mb-4 block text-[11px] font-bold uppercase tracking-widest text-slate-400"
+                  <span class="mb-4 block text-[11px] font-bold text-slate-400"
                     >Možnosti odpovědí</span
                   >
                   <div class="grid grid-cols-1 gap-4">
                     <div
                       v-for="(answer, answerIndex) in question.answers"
                       :key="answerIndex"
-                      class="group flex flex-col gap-3 rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200/60 transition-all hover:bg-slate-100/50"
+                      class="group flex flex-col gap-3 rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200/60 transition-all hover:bg-slate-100/50"
                     >
                       <div class="flex items-end gap-3">
                         <BaseFormInput
@@ -432,7 +431,7 @@ definePageMeta({
               </div>
 
               <div class="hidden lg:col-span-4 lg:block">
-                <div class="sticky top-4 rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200">
+                <div class="sticky top-4 rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200">
                   <BaseFormUploadImage
                     v-model="question.image"
                     :multiple="false"
@@ -456,7 +455,7 @@ definePageMeta({
               type="button"
               variant="primary"
               size="xl"
-              class="shadow-indigo-200 ring-4 ring-indigo-50"
+              class="shadow-primary-200 ring-4 ring-primary-50"
               @click="addQuestion"
             >
               <PlusIcon class="mr-2 size-5" />

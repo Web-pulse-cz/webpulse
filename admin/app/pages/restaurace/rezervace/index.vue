@@ -250,7 +250,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           sortable: true,
           map: {
             manual: { label: 'Manuální', class: 'bg-slate-100 text-slate-600' },
-            web: { label: 'Web', class: 'bg-indigo-100 text-indigo-700' },
+            web: { label: 'Web', class: 'bg-primary-100 text-primary-700' },
             phone: { label: 'Telefon', class: 'bg-emerald-100 text-emerald-700' },
             email: { label: 'E-mail', class: 'bg-blue-100 text-blue-700' },
           },

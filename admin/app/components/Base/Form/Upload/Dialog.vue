@@ -100,7 +100,7 @@ function removeStaged(index: number) {
               leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
               <DialogPanel
-                class="relative transform overflow-hidden rounded-2xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-4xl sm:p-8"
+                class="relative transform overflow-hidden rounded-xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-4xl sm:p-8"
                 @click.stop
               >
                 <Form @submit="emit('save-item', $event)">
@@ -126,9 +126,7 @@ function removeStaged(index: number) {
                         ]"
                       >
                         <div class="flex h-full w-full flex-col">
-                          <p
-                            class="mb-5 text-center text-xs font-bold uppercase tracking-wider text-slate-400"
-                          >
+                          <p class="mb-5 text-center text-xs font-bold text-slate-400">
                             Nahrát ze zařízení
                           </p>
 
@@ -145,7 +143,7 @@ function removeStaged(index: number) {
                             v-if="files && files.length"
                             :class="[
                               multiple ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1',
-                              'mb-6 grid w-full gap-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4',
+                              'mb-6 grid w-full gap-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4',
                             ]"
                           >
                             <draggable
@@ -216,9 +214,7 @@ function removeStaged(index: number) {
                         </div>
 
                         <div v-if="allowRemoteUrl" class="flex h-full w-full flex-col lg:pl-12">
-                          <p
-                            class="mb-5 text-center text-xs font-bold uppercase tracking-wider text-slate-400"
-                          >
+                          <p class="mb-5 text-center text-xs font-bold text-slate-400">
                             Nahrát z URL
                           </p>
 

@@ -123,7 +123,7 @@ async function submit() {
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
         @click.self="close"
       >
-        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
           <div class="mb-4 flex items-center justify-between">
             <h3 class="text-lg font-bold text-slate-900">Nová kartička na nástěnce</h3>
             <button
@@ -180,7 +180,7 @@ async function submit() {
               </button>
               <button
                 type="button"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:opacity-50"
+                class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500 disabled:opacity-50"
                 :disabled="saving"
                 @click="submit"
               >

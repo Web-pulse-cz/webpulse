@@ -298,13 +298,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- Osobní údaje -->
@@ -314,7 +314,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <UserIcon class="size-5" />
                 </div>
@@ -426,9 +426,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           </div>
           <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status"
@@ -439,9 +437,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer v-if="divisions.length > 0" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Divize</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Divize</LayoutTitle>
               <div class="mt-3 space-y-1">
                 <label
                   v-for="div in divisions"
@@ -451,7 +447,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <input
                     type="checkbox"
                     :checked="item.divisions?.includes(div.id)"
-                    class="rounded text-indigo-600"
+                    class="rounded text-primary-600"
                     @change="
                       item.divisions?.includes(div.id)
                         ? (item.divisions = item.divisions.filter((d) => d !== div.id))
@@ -464,9 +460,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Poznámka</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Poznámka</LayoutTitle>
               <BaseFormTextarea v-model="item.note" label="" name="note" rows="3" class="mt-2" />
             </LayoutContainer>
             <LayoutActionsDetailBlock
@@ -597,7 +591,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <template #actions>
               <NuxtLink
                 to="/smlouvy/pridat"
-                class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-500"
               >
                 Nová smlouva
               </NuxtLink>
@@ -644,7 +638,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             }}
                           </span>
                           <span
-                            class="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-600"
+                            class="rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-medium text-primary-600"
                           >
                             {{
                               {
@@ -668,7 +662,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <button
                       v-if="contract.files?.length"
                       type="button"
-                      class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                      class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                       @click="downloadContractFile(contract)"
                     >
                       Stáhnout

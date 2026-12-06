@@ -80,7 +80,7 @@ function onSelect(foodstuff: Foodstuff | null) {
           class="pointer-events-none absolute inset-y-0 left-4 my-auto size-5 text-slate-400"
         />
         <ComboboxInput
-          class="block w-full rounded-xl border-0 bg-white py-3 pl-12 pr-4 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 transition-all placeholder:text-slate-400 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+          class="block w-full rounded-xl border-0 bg-white py-3 pl-12 pr-4 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 transition-all placeholder:text-slate-400 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
           placeholder="Vyhledat potravinu (např. Kaiserka cereální)…"
           :display-value="() => query"
           @change="query = $event.target.value"
@@ -95,7 +95,7 @@ function onSelect(foodstuff: Foodstuff | null) {
       >
         <ComboboxOptions
           static
-          class="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-2xl bg-white p-1.5 text-sm shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
+          class="absolute z-50 mt-2 max-h-72 w-full overflow-auto rounded-xl bg-white p-1.5 text-sm shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
         >
           <div v-if="loading" class="px-4 py-3 text-center text-sm font-medium text-slate-400">
             Vyhledávám…
@@ -116,7 +116,7 @@ function onSelect(foodstuff: Foodstuff | null) {
           >
             <li
               :class="[
-                active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700',
+                active ? 'bg-primary-50 text-primary-700' : 'text-slate-700',
                 'relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-4 py-2.5 transition-colors',
               ]"
             >

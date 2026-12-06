@@ -257,7 +257,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <!-- Search -->
       <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
         <div
-          class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
         >
           <CalculatorIcon class="size-5" />
         </div>
@@ -270,9 +270,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <RestaurantFoodstuffAutocomplete class="mb-6" @select="addFoodstuff" />
 
       <!-- Table -->
-      <div class="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+      <div class="overflow-x-auto rounded-xl ring-1 ring-slate-200">
         <table class="w-full min-w-[720px] text-left text-sm">
-          <thead class="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+          <thead class="bg-slate-50 text-[11px] tracking-wide text-slate-500">
             <tr>
               <th class="px-4 py-3">Název</th>
               <th class="px-4 py-3 text-center">Množství (g/ml)</th>
@@ -301,7 +301,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   type="number"
                   min="0"
                   inputmode="numeric"
-                  class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                  class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
                 />
               </td>
               <td class="px-4 py-3 text-center font-semibold tabular-nums text-slate-900">
@@ -339,9 +339,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <tfoot v-if="rows.length" class="border-t-2 border-slate-200 bg-slate-50">
             <tr class="font-bold text-slate-900">
               <td class="px-4 py-3">
-                <span class="text-[11px] uppercase tracking-wide text-slate-500"
-                  >Celkem (1 porce)</span
-                >
+                <span class="text-[11px] tracking-wide text-slate-500">Celkem (1 porce)</span>
               </td>
               <td class="px-4 py-3"></td>
               <td class="px-4 py-3 text-center tabular-nums">{{ fmt(totals.calories, 0) }}</td>
@@ -363,21 +361,21 @@ definePageMeta({ middleware: 'sanctum:auth' });
             type="number"
             min="1"
             inputmode="numeric"
-            class="w-28 rounded-xl border-0 px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            class="w-28 rounded-xl border-0 px-3 py-2.5 text-center text-sm font-semibold tabular-nums text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
           />
           <p class="mt-1 text-xs text-slate-400">Vynásobí celkovou hodnotu tabulky.</p>
         </div>
 
-        <div class="rounded-2xl bg-indigo-50 px-5 py-4 ring-1 ring-inset ring-indigo-100">
-          <div class="mb-2 flex items-center gap-2 text-indigo-700">
+        <div class="rounded-xl bg-primary-50 px-5 py-4 ring-1 ring-inset ring-primary-100">
+          <div class="mb-2 flex items-center gap-2 text-primary-700">
             <FireIcon class="size-4" />
-            <span class="text-[11px] font-bold uppercase tracking-widest">
+            <span class="text-[11px] font-bold">
               Celkem × {{ Math.max(1, Number(portions) || 1) }} porcí
             </span>
           </div>
           <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
             <div>
-              <span class="font-extrabold tabular-nums text-slate-900">{{
+              <span class="font-bold tabular-nums text-slate-900">{{
                 fmt(grandTotals.calories, 0)
               }}</span>
               <span class="text-xs text-slate-500"> kcal</span>
@@ -412,13 +410,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
             v-model="name"
             type="text"
             placeholder="např. Snídaně – kaiserka s tvarohem"
-            class="w-full rounded-xl border-0 px-4 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            class="w-full rounded-xl border-0 px-4 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
           />
         </div>
         <button
           type="button"
           :disabled="saving"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:opacity-50"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-700 disabled:opacity-50"
           @click="save"
         >
           <StarIcon class="size-4" />

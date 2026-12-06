@@ -31,15 +31,13 @@ const emit = defineEmits<{
 <template>
   <div class="space-y-4">
     <div
-      class="flex items-center justify-between rounded-2xl bg-indigo-600 px-5 py-4 text-white shadow-sm"
+      class="flex items-center justify-between rounded-xl bg-primary-600 px-5 py-4 text-white shadow-sm"
     >
       <div>
-        <div class="text-xs font-semibold uppercase tracking-widest text-indigo-200">
-          Jamka {{ hole.number }}
-        </div>
-        <div class="text-2xl font-extrabold">Par {{ hole.par }}</div>
+        <div class="text-xs font-semibold text-primary-200">Jamka {{ hole.number }}</div>
+        <div class="text-2xl font-bold">Par {{ hole.par }}</div>
       </div>
-      <div v-if="hole.meters" class="text-right text-sm text-indigo-100">{{ hole.meters }} m</div>
+      <div v-if="hole.meters" class="text-right text-sm text-primary-100">{{ hole.meters }} m</div>
     </div>
 
     <div class="space-y-3">

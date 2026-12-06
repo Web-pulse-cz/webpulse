@@ -598,13 +598,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
@@ -650,7 +650,7 @@ definePageMeta({
                     :value="item.hash"
                     type="text"
                     readonly
-                    class="block w-full cursor-text rounded-xl border-0 bg-slate-50 px-4 py-2.5 font-mono text-xs text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-all duration-200 hover:ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                    class="block w-full cursor-text rounded-xl border-0 bg-slate-50 px-4 py-2.5 font-mono text-xs text-slate-700 shadow-sm ring-1 ring-inset ring-slate-200 transition-all duration-200 hover:ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
                     @focus="($event.target as HTMLInputElement).select()"
                   />
                   <button
@@ -671,12 +671,10 @@ definePageMeta({
               </div>
 
               <div
-                class="col-span-full grid grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200"
+                class="col-span-full grid grid-cols-2 gap-4 rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200"
               >
                 <div class="flex flex-col gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                    >Zabezpečení</span
-                  >
+                  <span class="text-[10px] font-bold text-slate-400">Zabezpečení</span>
                   <BaseFormSwitch
                     v-model:enabled="item.is_secure"
                     disabled-text="HTTP"
@@ -684,9 +682,7 @@ definePageMeta({
                   />
                 </div>
                 <div class="flex flex-col gap-2 border-l border-slate-200 pl-4">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                    >Stav webu</span
-                  >
+                  <span class="text-[10px] font-bold text-slate-400">Stav webu</span>
                   <BaseFormSwitch
                     v-model:enabled="item.is_active"
                     disabled-text="Neaktivní"
@@ -811,16 +807,14 @@ definePageMeta({
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <UsersIcon class="size-5" />
               </div>
               <LayoutTitle class="!mb-0">Správa přístupů</LayoutTitle>
             </div>
 
-            <div
-              class="flex items-end gap-3 rounded-2xl border border-slate-100 bg-slate-50/50 p-4"
-            >
+            <div class="flex items-end gap-3 rounded-xl border border-slate-100 bg-slate-50/50 p-4">
               <SiteUsersAutocomplete
                 v-model="assigenedUser"
                 label="Vyhledat uživatele podle e-mailu nebo jména"
@@ -841,7 +835,7 @@ definePageMeta({
               <div
                 v-for="(user, index) in item.users"
                 :key="index"
-                class="group flex items-center justify-between rounded-2xl bg-white p-4 ring-1 ring-slate-200 transition-all hover:shadow-md"
+                class="group flex items-center justify-between rounded-xl bg-white p-4 ring-1 ring-slate-200 transition-all hover:shadow-md"
               >
                 <div class="flex items-center gap-4">
                   <div
@@ -869,7 +863,7 @@ definePageMeta({
 
               <div
                 v-if="!item.users?.length"
-                class="rounded-3xl border-2 border-dashed border-slate-100 py-8 text-center"
+                class="rounded-2xl border-2 border-dashed border-slate-100 py-8 text-center"
               >
                 <p class="text-sm text-slate-400">
                   K tomuto webu nejsou přiřazeni žádní uživatelé.
@@ -906,12 +900,10 @@ definePageMeta({
             </div>
 
             <div class="space-y-8">
-              <div class="rounded-2xl border border-slate-100 p-6">
+              <div class="rounded-xl border border-slate-100 p-6">
                 <div class="mb-4 flex items-center gap-2 border-b border-slate-50 pb-2">
                   <LanguageIcon class="size-4 text-slate-400" />
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                    >Povolené jazyky</span
-                  >
+                  <span class="text-xs font-bold text-slate-500">Povolené jazyky</span>
                 </div>
                 <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   <BaseFormCheckbox
@@ -927,12 +919,10 @@ definePageMeta({
                 </div>
               </div>
 
-              <div class="rounded-2xl border border-slate-100 p-6">
+              <div class="rounded-xl border border-slate-100 p-6">
                 <div class="mb-4 flex items-center gap-2 border-b border-slate-50 pb-2">
                   <BanknotesIcon class="size-4 text-slate-400" />
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                    >Povolené měny</span
-                  >
+                  <span class="text-xs font-bold text-slate-500">Povolené měny</span>
                 </div>
                 <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   <BaseFormCheckbox
@@ -951,26 +941,22 @@ definePageMeta({
               <div class="space-y-4">
                 <div class="flex items-center gap-2">
                   <SquaresPlusIcon class="size-4 text-slate-400" />
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                    >Aktivní moduly systému</span
-                  >
+                  <span class="text-xs font-bold text-slate-500">Aktivní moduly systému</span>
                 </div>
 
                 <div
                   v-for="group in moduleGroups"
                   :key="group.title"
-                  class="overflow-hidden rounded-2xl ring-1 ring-slate-200"
+                  class="overflow-hidden rounded-xl ring-1 ring-slate-200"
                 >
                   <div class="flex items-center justify-between bg-slate-50 px-4 py-2.5">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-slate-500">{{
-                      group.title
-                    }}</span>
+                    <span class="text-[11px] font-bold text-slate-500">{{ group.title }}</span>
                     <button
                       type="button"
-                      class="text-[10px] font-bold uppercase tracking-widest transition"
+                      class="text-[10px] font-bold transition"
                       :class="
                         group.slugs.every((s) => item.settings.enabled_modules.includes(s))
-                          ? 'text-indigo-600'
+                          ? 'text-primary-600'
                           : 'text-slate-400 hover:text-slate-600'
                       "
                       @click="toggleGroupModules(group)"

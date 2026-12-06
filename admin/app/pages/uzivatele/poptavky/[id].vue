@@ -108,19 +108,15 @@ definePageMeta({
           <LayoutTitle>Kontakt</LayoutTitle>
           <div class="mt-4 space-y-6">
             <div class="flex flex-col gap-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400"
-                >Celé jméno</span
-              >
+              <span class="text-[11px] font-bold text-slate-400">Celé jméno</span>
               <p class="text-base font-semibold text-slate-900">{{ item.fullname }}</p>
             </div>
 
             <div class="flex flex-col gap-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400"
-                >E-mail</span
-              >
+              <span class="text-[11px] font-bold text-slate-400">E-mail</span>
               <a
                 :href="`mailto:${item.email}`"
-                class="group flex items-center gap-2 text-indigo-600 transition-colors hover:text-indigo-500"
+                class="group flex items-center gap-2 text-primary-600 transition-colors hover:text-primary-500"
               >
                 <EnvelopeIcon class="size-4" />
                 <span class="font-medium">{{ item.email }}</span>
@@ -128,28 +124,24 @@ definePageMeta({
             </div>
 
             <div class="flex flex-col gap-1">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400"
-                >Telefon</span
-              >
+              <span class="text-[11px] font-bold text-slate-400">Telefon</span>
               <a
                 :href="`tel:${item.phone}`"
-                class="group flex items-center gap-2 text-slate-700 transition-colors hover:text-indigo-600"
+                class="group flex items-center gap-2 text-slate-700 transition-colors hover:text-primary-600"
               >
-                <PhoneIcon class="size-4 text-slate-400 group-hover:text-indigo-600" />
+                <PhoneIcon class="size-4 text-slate-400 group-hover:text-primary-600" />
                 <span class="font-medium">{{ item.phone }}</span>
               </a>
             </div>
 
             <div v-if="item.url" class="flex flex-col gap-1 border-t border-slate-100 pt-4">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400"
-                >URL projektu</span
-              >
+              <span class="text-[11px] font-bold text-slate-400">URL projektu</span>
               <a
                 :href="item.url"
                 target="_blank"
-                class="group flex items-center gap-2 text-slate-600 transition-colors hover:text-indigo-600"
+                class="group flex items-center gap-2 text-slate-600 transition-colors hover:text-primary-600"
               >
-                <LinkIcon class="size-4 text-slate-400 group-hover:text-indigo-600" />
+                <LinkIcon class="size-4 text-slate-400 group-hover:text-primary-600" />
                 <span class="truncate font-medium">{{ item.url }}</span>
               </a>
             </div>
@@ -158,13 +150,13 @@ definePageMeta({
 
         <div
           v-if="item.offer_price"
-          class="rounded-3xl bg-indigo-600 p-6 text-white shadow-lg shadow-indigo-200"
+          class="rounded-2xl bg-primary-600 p-6 text-white shadow-lg shadow-primary-200"
         >
           <div class="flex items-center gap-3 opacity-80">
             <BanknotesIcon class="size-5" />
-            <span class="text-xs font-bold uppercase tracking-widest">Navrhovaná cena</span>
+            <span class="text-xs font-bold">Navrhovaná cena</span>
           </div>
-          <p class="mt-2 text-3xl font-black">{{ item.offer_price }}</p>
+          <p class="mt-2 text-3xl font-bold">{{ item.offer_price }}</p>
         </div>
       </div>
 
@@ -174,7 +166,7 @@ definePageMeta({
             <LayoutTitle class="!mb-0">Zpráva</LayoutTitle>
             <ChatBubbleLeftRightIcon class="size-5 text-slate-300" />
           </div>
-          <div class="rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-100">
+          <div class="rounded-xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-100">
             <p class="whitespace-pre-wrap text-base leading-relaxed text-slate-700">
               {{ item.text }}
             </p>
@@ -185,17 +177,15 @@ definePageMeta({
           <LayoutTitle>Poptávaná služba</LayoutTitle>
           <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div
-              class="flex items-start gap-4 rounded-2xl border border-slate-100 p-4 transition-colors hover:bg-slate-50"
+              class="flex items-start gap-4 rounded-xl border border-slate-100 p-4 transition-colors hover:bg-slate-50"
             >
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-lg font-bold text-indigo-600"
+                class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-lg font-bold text-primary-600"
               >
                 {{ item.service.name.charAt(0) }}
               </div>
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Název služby
-                </p>
+                <p class="text-[11px] font-bold text-slate-400">Název služby</p>
                 <p class="font-bold text-slate-900">{{ item.service.name }}</p>
                 <p class="mt-0.5 text-xs text-slate-500">
                   {{ item.service.type === 'product' ? 'Produkt' : 'Služba' }}
@@ -204,7 +194,7 @@ definePageMeta({
             </div>
 
             <div
-              class="flex items-start gap-4 rounded-2xl border border-slate-100 p-4 transition-colors hover:bg-slate-50"
+              class="flex items-start gap-4 rounded-xl border border-slate-100 p-4 transition-colors hover:bg-slate-50"
             >
               <div
                 class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 font-bold text-emerald-600"
@@ -212,9 +202,7 @@ definePageMeta({
                 <CurrencyDollarIcon class="size-6" />
               </div>
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Naše ceníková cena
-                </p>
+                <p class="text-[11px] font-bold text-slate-400">Naše ceníková cena</p>
                 <p class="font-bold text-slate-900">{{ item.service.price }}</p>
                 <p class="mt-0.5 text-xs text-slate-500">
                   Cena za

@@ -56,7 +56,7 @@ const emit = defineEmits(['save-item']);
               leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
               <DialogPanel
-                class="relative transform overflow-hidden rounded-2xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-xl sm:p-8"
+                class="relative transform overflow-hidden rounded-xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-xl sm:p-8"
               >
                 <Form @submit="emit('save-item', item)">
                   <div class="w-full text-left">

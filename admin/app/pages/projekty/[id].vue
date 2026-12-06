@@ -558,13 +558,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- ═══ Přehled ═══ -->
@@ -574,7 +574,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <DocumentIcon class="size-5" />
                 </div>
@@ -684,11 +684,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   </div>
                   <div class="text-xs text-amber-600">DPH ({{ item.vat_rate }}%)</div>
                 </div>
-                <div class="rounded-xl bg-indigo-50 p-4 text-center ring-1 ring-indigo-200">
-                  <div class="text-xl font-bold tabular-nums text-indigo-700">
+                <div class="rounded-xl bg-primary-50 p-4 text-center ring-1 ring-primary-200">
+                  <div class="text-xl font-bold tabular-nums text-primary-700">
                     {{ formatNumber(item.total_revenue_with_vat) }} {{ item.currency_symbol }}
                   </div>
-                  <div class="text-xs text-indigo-600">S DPH</div>
+                  <div class="text-xs text-primary-600">S DPH</div>
                 </div>
                 <div class="rounded-xl bg-red-50 p-4 text-center ring-1 ring-red-200">
                   <div class="text-xl font-bold tabular-nums text-red-700">
@@ -707,9 +707,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           </div>
           <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status_id"
@@ -727,9 +725,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer v-if="tags.length > 0" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Tagy</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Tagy</LayoutTitle>
               <div class="mt-3 flex flex-wrap gap-2">
                 <label
                   v-for="tag in tags"
@@ -737,7 +733,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   class="cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition"
                   :class="
                     item.tags?.some((t) => (t.id || t) === tag.id)
-                      ? 'bg-indigo-100 text-indigo-700 ring-1 ring-indigo-300'
+                      ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-300'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   "
                 >
@@ -768,7 +764,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <div v-show="tabs.find((t) => t.current && t.link === '#ukoly')" data-tab-panel="#ukoly">
         <div class="space-y-6">
           <!-- New task form -->
-          <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+          <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
             <div class="flex flex-col gap-3 sm:flex-row">
               <BaseFormInput
                 v-model="newTask.name"
@@ -794,7 +790,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 />
                 <button
                   type="button"
-                  class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 sm:w-auto"
+                  class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500 sm:w-auto"
                   @click="createTask"
                 >
                   Přidat
@@ -813,7 +809,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div
               v-for="board in boards"
               :key="board.id"
-              class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
+              class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200"
             >
               <!-- Board header -->
               <div
@@ -857,7 +853,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div class="flex flex-wrap items-center gap-3">
-                        <span class="font-mono text-xs font-bold text-indigo-500">{{
+                        <span class="font-mono text-xs font-bold text-primary-500">{{
                           task.code
                         }}</span>
                         <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
@@ -951,7 +947,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             />
             <button
               type="button"
-              class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 sm:w-auto"
+              class="w-full rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500 sm:w-auto"
               @click="saveCost"
             >
               Přidat
@@ -1012,7 +1008,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <template #actions>
               <NuxtLink
                 to="/smlouvy/pridat"
-                class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-500"
               >
                 Nová smlouva
               </NuxtLink>
@@ -1069,7 +1065,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <button
                       v-if="contract.files?.length"
                       type="button"
-                      class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                      class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                       @click="downloadProjectFile('contract', contract)"
                     >
                       Stáhnout
@@ -1131,7 +1127,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <button
                       v-if="offer.files?.length"
                       type="button"
-                      class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                      class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                       @click="downloadProjectFile('price-offer', offer)"
                     >
                       Stáhnout PDF
@@ -1167,7 +1163,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
-                <span class="font-mono text-xs font-bold text-indigo-500">{{
+                <span class="font-mono text-xs font-bold text-primary-500">{{
                   selectedTask.code
                 }}</span>
                 <h2 class="text-lg font-bold text-slate-900">{{ selectedTask.name }}</h2>
@@ -1233,7 +1229,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <input
                       type="checkbox"
                       :checked="selectedTask.assignees?.some((a) => (a.id || a) === user.value)"
-                      class="rounded text-indigo-600"
+                      class="rounded text-primary-600"
                       @change="
                         selectedTask.assignees?.some((a) => (a.id || a) === user.value)
                           ? (selectedTask.assignees = selectedTask.assignees.filter(
@@ -1283,7 +1279,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   />
                   <button
                     type="button"
-                    class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                    class="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-500"
                     @click="addComment"
                   >
                     Odeslat
@@ -1325,7 +1321,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </button>
               <button
                 type="button"
-                class="rounded-lg bg-indigo-600 px-6 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-6 py-2 text-sm font-medium text-white transition hover:bg-primary-500"
                 @click="saveTask"
               >
                 <CheckCircleIcon class="mr-1 inline size-4" /> Uložit

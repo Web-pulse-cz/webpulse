@@ -286,19 +286,19 @@ async function uploadFromRemoteUrl() {
     <div
       :class="[
         multiple ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4' : 'grid-cols-1',
-        'grid w-full gap-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 transition-colors hover:bg-slate-100/50',
+        'grid w-full gap-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 transition-colors hover:bg-slate-100/50',
       ]"
     >
       <div
         v-if="multiple || files.length === 0"
         :class="[
           !multiple ? 'col-span-full py-12' : 'col-span-1 aspect-square',
-          'order-last flex cursor-pointer flex-col items-center justify-center gap-y-3 rounded-xl border-2 border-dashed border-slate-200 bg-white/60 shadow-sm transition-all hover:border-indigo-300 hover:bg-indigo-50',
+          'order-last flex cursor-pointer flex-col items-center justify-center gap-y-3 rounded-xl border-2 border-dashed border-slate-200 bg-white/60 shadow-sm transition-all hover:border-primary-300 hover:bg-primary-50',
         ]"
         @click="isUploadDialogVisible = true"
       >
         <div
-          class="flex size-10 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 transition-transform hover:scale-105 md:size-12"
+          class="flex size-10 items-center justify-center rounded-full bg-primary-100 text-primary-600 transition-transform hover:scale-105 md:size-12"
         >
           <PlusIcon class="h-5 w-5 md:h-6 md:w-6" />
         </div>

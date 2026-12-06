@@ -142,7 +142,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           sortable: false,
           map: {
             fixed: { label: 'Pevná částka', class: 'bg-emerald-100 text-emerald-700' },
-            percentage: { label: 'Procenta', class: 'bg-indigo-100 text-indigo-700' },
+            percentage: { label: 'Procenta', class: 'bg-primary-100 text-primary-700' },
           },
         },
         {

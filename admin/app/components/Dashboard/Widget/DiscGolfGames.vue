@@ -176,37 +176,37 @@ watch(selectedSiteHash, () => loadRows());
           <tr class="bg-slate-50">
             <th
               rowspan="2"
-              class="sticky left-0 z-10 rounded-tl-lg border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="sticky left-0 z-10 rounded-tl-lg border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left text-[11px] font-bold text-slate-500"
             >
               Datum
             </th>
             <th
               rowspan="2"
-              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold text-slate-500"
             >
               Hřiště
             </th>
             <th
               rowspan="2"
-              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold text-slate-500"
             >
               Layout
             </th>
             <th
               rowspan="2"
-              class="border-b border-slate-200 px-3 py-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="border-b border-slate-200 px-3 py-2.5 text-center text-[11px] font-bold text-slate-500"
             >
               Par
             </th>
             <th
               rowspan="2"
-              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold text-slate-500"
             >
               Vítěz
             </th>
             <th
               rowspan="2"
-              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+              class="border-b border-slate-200 px-3 py-2.5 text-left text-[11px] font-bold text-slate-500"
             >
               Poznámka
             </th>
@@ -222,17 +222,17 @@ watch(selectedSiteHash, () => loadRows());
           <tr class="bg-slate-50">
             <template v-for="player in players" :key="`sub-${player.player_id}`">
               <th
-                class="border-b border-l border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                class="border-b border-l border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold text-slate-400"
               >
                 Par
               </th>
               <th
-                class="border-b border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                class="border-b border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold text-slate-400"
               >
                 Hendikep
               </th>
               <th
-                class="border-b border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                class="border-b border-slate-200 px-2.5 py-2 text-center text-[10px] font-semibold text-slate-400"
               >
                 Celkem
               </th>
@@ -332,7 +332,7 @@ watch(selectedSiteHash, () => loadRows());
             >
               <div class="flex items-center justify-center gap-x-2">
                 <svg
-                  class="h-5 w-5 animate-spin text-indigo-600"
+                  class="h-5 w-5 animate-spin text-primary-600"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"

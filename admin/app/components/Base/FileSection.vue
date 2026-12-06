@@ -106,7 +106,7 @@ async function deleteFile(file: any) {
     <div class="mb-6 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div
-          class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
         >
           <FolderIcon class="size-5" />
         </div>
@@ -115,7 +115,7 @@ async function deleteFile(file: any) {
       <div class="flex items-center gap-3">
         <label
           v-if="allowUpload && entityId"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-primary-400 hover:bg-primary-50 hover:text-primary-600"
         >
           <ArrowDownTrayIcon class="size-5 rotate-180" />
           {{ uploading ? 'Nahrávám...' : 'Nahrát soubor' }}
@@ -139,7 +139,7 @@ async function deleteFile(file: any) {
       >
         <div class="flex items-center gap-4">
           <div
-            class="flex size-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+            class="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
           >
             <DocumentTextIcon class="size-5" />
           </div>
@@ -154,7 +154,7 @@ async function deleteFile(file: any) {
         <div class="flex items-center gap-2">
           <button
             type="button"
-            class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+            class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
             @click="downloadFile(file)"
           >
             Stáhnout

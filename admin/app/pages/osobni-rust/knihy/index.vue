@@ -205,7 +205,7 @@ definePageMeta({
         <button
           v-if="isFiltered"
           type="button"
-          class="font-medium text-indigo-600 hover:text-indigo-800"
+          class="font-medium text-primary-600 hover:text-primary-800"
           @click="clearFilters"
         >
           Zrušit filtry
@@ -220,11 +220,7 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
       aria-busy="true"
     >
-      <div
-        v-for="n in 6"
-        :key="n"
-        class="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200"
-      >
+      <div v-for="n in 6" :key="n" class="flex gap-4 rounded-xl bg-white p-4 ring-1 ring-slate-200">
         <div class="h-36 w-24 shrink-0 rounded-lg bg-slate-200" />
         <div class="flex-1 space-y-3 py-1">
           <div class="h-4 w-3/4 rounded bg-slate-200" />
@@ -237,7 +233,7 @@ definePageMeta({
     <!-- Chyba -->
     <div
       v-else-if="error && !books.length"
-      class="flex flex-col items-center gap-3 rounded-2xl bg-white p-12 text-center ring-1 ring-slate-200"
+      class="flex flex-col items-center gap-3 rounded-xl bg-white p-12 text-center ring-1 ring-slate-200"
     >
       <p class="text-sm text-slate-600">Knihy se nepodařilo načíst.</p>
       <button
@@ -252,14 +248,14 @@ definePageMeta({
     <!-- Prázdný stav -->
     <div
       v-else-if="!books.length"
-      class="flex flex-col items-center gap-3 rounded-2xl bg-white p-12 text-center ring-1 ring-slate-200"
+      class="flex flex-col items-center gap-3 rounded-xl bg-white p-12 text-center ring-1 ring-slate-200"
     >
       <BookOpenIcon class="size-10 text-slate-300" />
       <template v-if="isFiltered">
         <p class="text-sm text-slate-600">Žádná kniha neodpovídá filtru.</p>
         <button
           type="button"
-          class="text-sm font-medium text-indigo-600 hover:text-indigo-800"
+          class="text-sm font-medium text-primary-600 hover:text-primary-800"
           @click="clearFilters"
         >
           Zrušit filtry
@@ -287,7 +283,7 @@ definePageMeta({
         <li
           v-for="book in books"
           :key="book.id"
-          class="flex gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200"
+          class="flex gap-4 rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200"
         >
           <div
             class="flex h-36 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200"
@@ -328,7 +324,7 @@ definePageMeta({
                 v-for="keyword in book.keywords"
                 :key="keyword"
                 type="button"
-                class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200 hover:bg-indigo-100"
+                class="rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-200 hover:bg-primary-100"
                 :title="`Hledat „${keyword}“`"
                 @click="searchKeyword(keyword)"
               >

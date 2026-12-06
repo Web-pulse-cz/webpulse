@@ -139,43 +139,43 @@ function relativeClass(relative: number | null): string {
   <div class="w-full px-4 sm:px-0">
     <div class="-mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
       <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-        <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
           <table class="min-w-full border-separate border-spacing-0 text-sm">
             <thead>
               <tr class="bg-slate-50">
                 <th
                   rowspan="2"
-                  class="sticky left-0 z-10 border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="sticky left-0 z-10 border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-[11px] font-bold text-slate-500"
                 >
                   Datum
                 </th>
                 <th
                   rowspan="2"
-                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold text-slate-500"
                 >
                   Hřiště
                 </th>
                 <th
                   rowspan="2"
-                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold text-slate-500"
                 >
                   Layout
                 </th>
                 <th
                   rowspan="2"
-                  class="border-b border-slate-200 px-4 py-3 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="border-b border-slate-200 px-4 py-3 text-center text-[11px] font-bold text-slate-500"
                 >
                   Par
                 </th>
                 <th
                   rowspan="2"
-                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold text-slate-500"
                 >
                   Vítěz
                 </th>
                 <th
                   rowspan="2"
-                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500"
+                  class="border-b border-slate-200 px-4 py-3 text-left text-[11px] font-bold text-slate-500"
                 >
                   Poznámka
                 </th>
@@ -191,17 +191,17 @@ function relativeClass(relative: number | null): string {
               <tr class="bg-slate-50">
                 <template v-for="player in players" :key="`sub-${player.player_id}`">
                   <th
-                    class="border-b border-l border-slate-200 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                    class="border-b border-l border-slate-200 px-3 py-2 text-center text-[10px] font-semibold text-slate-400"
                   >
                     Par
                   </th>
                   <th
-                    class="border-b border-slate-200 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                    class="border-b border-slate-200 px-3 py-2 text-center text-[10px] font-semibold text-slate-400"
                   >
                     Hendikep
                   </th>
                   <th
-                    class="border-b border-slate-200 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                    class="border-b border-slate-200 px-3 py-2 text-center text-[10px] font-semibold text-slate-400"
                   >
                     Celkem
                   </th>
@@ -305,7 +305,7 @@ function relativeClass(relative: number | null): string {
                 >
                   <div class="flex items-center justify-center gap-x-2">
                     <svg
-                      class="h-5 w-5 animate-spin text-indigo-600"
+                      class="h-5 w-5 animate-spin text-primary-600"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"

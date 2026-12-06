@@ -338,7 +338,7 @@ async function completeRetro() {
 }
 
 const inputClass =
-  'block w-full rounded-xl border-0 px-4 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500';
+  'block w-full rounded-xl border-0 px-4 py-2.5 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500';
 
 useHead({
   title: pageTitle,
@@ -364,7 +364,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               step > index + 1
                 ? 'bg-emerald-500 text-white'
                 : step === index + 1
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-primary-600 text-white'
                   : 'bg-slate-200 text-slate-500'
             "
           >
@@ -388,15 +388,15 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <button
             type="button"
-            class="flex items-center gap-3 rounded-2xl p-4 text-left ring-1 transition-all"
+            class="flex items-center gap-3 rounded-xl p-4 text-left ring-1 transition-all"
             :class="
               courseMode === 'existing'
-                ? 'bg-indigo-50 ring-2 ring-indigo-500'
+                ? 'bg-primary-50 ring-2 ring-primary-500'
                 : 'bg-white ring-slate-200 hover:ring-slate-300'
             "
             @click="courseMode = 'existing'"
           >
-            <MapPinIcon class="size-6 text-indigo-600" />
+            <MapPinIcon class="size-6 text-primary-600" />
             <div>
               <div class="font-semibold text-slate-800">Existující hřiště</div>
               <div class="text-xs text-slate-500">Vyber z uložených hřišť a layoutů</div>
@@ -404,15 +404,15 @@ definePageMeta({ middleware: 'sanctum:auth' });
           </button>
           <button
             type="button"
-            class="flex items-center gap-3 rounded-2xl p-4 text-left ring-1 transition-all"
+            class="flex items-center gap-3 rounded-xl p-4 text-left ring-1 transition-all"
             :class="
               courseMode === 'custom'
-                ? 'bg-indigo-50 ring-2 ring-indigo-500'
+                ? 'bg-primary-50 ring-2 ring-primary-500'
                 : 'bg-white ring-slate-200 hover:ring-slate-300'
             "
             @click="courseMode = 'custom'"
           >
-            <PencilSquareIcon class="size-6 text-indigo-600" />
+            <PencilSquareIcon class="size-6 text-primary-600" />
             <div>
               <div class="font-semibold text-slate-800">Vlastní (jednorázové)</div>
               <div class="text-xs text-slate-500">Zadej hřiště a jamky ručně</div>
@@ -508,7 +508,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           </div>
           <button
             type="button"
-            class="mt-3 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-indigo-600 ring-1 ring-slate-200 hover:bg-slate-50"
+            class="mt-3 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary-600 ring-1 ring-slate-200 hover:bg-slate-50"
             @click="addHole"
           >
             <PlusIcon class="size-4" /> Přidat jamku
@@ -543,7 +543,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div
-            class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+            class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
           >
             <UserGroupIcon class="size-5" />
           </div>
@@ -560,7 +560,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       </div>
 
       <div
-        class="flex items-center justify-between rounded-2xl bg-amber-50 px-5 py-4 ring-1 ring-amber-200"
+        class="flex items-center justify-between rounded-xl bg-amber-50 px-5 py-4 ring-1 ring-amber-200"
       >
         <div class="flex items-center gap-3">
           <BoltIcon class="size-5 text-amber-500" />
@@ -581,15 +581,15 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div
           v-for="player in players"
           :key="player.id"
-          class="flex flex-col gap-3 rounded-2xl p-4 ring-1 transition-all sm:flex-row sm:items-center sm:justify-between"
+          class="flex flex-col gap-3 rounded-xl p-4 ring-1 transition-all sm:flex-row sm:items-center sm:justify-between"
           :class="
-            isSelected(player.id) ? 'bg-indigo-50/60 ring-indigo-300' : 'bg-white ring-slate-200'
+            isSelected(player.id) ? 'bg-primary-50/60 ring-primary-300' : 'bg-white ring-slate-200'
           "
         >
           <label class="flex items-center gap-3">
             <input
               type="checkbox"
-              class="size-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              class="size-5 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
               :checked="isSelected(player.id)"
               @change="togglePlayer(player.id)"
             />
@@ -602,7 +602,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <input
                 v-model.number="selectedPlayers[player.id].handicap"
                 type="number"
-                class="w-20 rounded-xl border-0 px-3 py-2 text-center text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                class="w-20 rounded-xl border-0 px-3 py-2 text-center text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
               />
               <span
                 v-if="recommendedHandicaps[player.id] !== undefined"
@@ -618,7 +618,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 type="number"
                 min="0"
                 placeholder="—"
-                class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                class="w-24 rounded-xl border-0 px-3 py-2 text-center text-sm font-semibold shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
               />
             </div>
           </div>

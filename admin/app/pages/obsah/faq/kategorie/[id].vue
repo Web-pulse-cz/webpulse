@@ -205,13 +205,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -220,20 +220,17 @@ definePageMeta({
             <div class="mb-8 flex items-center justify-between border-b border-slate-100 pb-5">
               <div class="flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <FolderIcon class="size-5" />
                 </div>
                 <LayoutTitle class="!mb-0">Identifikace kategorie</LayoutTitle>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                  >Jazyk:</span
-                >
-                <span
-                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase text-white"
-                  >{{ selectedLocale }}</span
-                >
+                <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
+                <span class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold text-white">{{
+                  selectedLocale
+                }}</span>
               </div>
             </div>
 
@@ -264,13 +261,11 @@ definePageMeta({
               </div>
 
               <div
-                class="col-span-full mt-4 grid grid-cols-1 gap-6 rounded-3xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60 lg:grid-cols-2"
+                class="col-span-full mt-4 grid grid-cols-1 gap-6 rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60 lg:grid-cols-2"
               >
                 <div class="col-span-full mb-1 flex items-center gap-2">
                   <GlobeAltIcon class="size-4 text-slate-400" />
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                    >SEO Optimalizace</span
-                  >
+                  <span class="text-xs font-bold text-slate-500">SEO Optimalizace</span>
                 </div>
 
                 <BaseFormInput

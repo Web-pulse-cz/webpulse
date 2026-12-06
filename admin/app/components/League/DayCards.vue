@@ -15,24 +15,24 @@ const { formatScore, dayLabel } = useLeague();
       v-for="day in days"
       :key="day.date"
       type="button"
-      class="flex flex-col items-center rounded-2xl px-2 py-3 text-center ring-1 transition"
+      class="flex flex-col items-center rounded-xl px-2 py-3 text-center ring-1 transition"
       :class="
         selected === day.date
-          ? 'bg-indigo-600 text-white shadow-md ring-indigo-600'
-          : 'bg-white text-slate-700 ring-slate-200 hover:bg-indigo-50 hover:ring-indigo-200'
+          ? 'bg-primary-600 text-white shadow-md ring-primary-600'
+          : 'bg-white text-slate-700 ring-slate-200 hover:bg-primary-50 hover:ring-primary-200'
       "
       @click="selected = day.date"
     >
       <span
-        class="text-[11px] font-semibold uppercase tracking-wide"
-        :class="selected === day.date ? 'text-indigo-100' : 'text-slate-400'"
+        class="text-[11px] font-semibold tracking-wide"
+        :class="selected === day.date ? 'text-primary-100' : 'text-slate-400'"
       >
         {{ dayLabel(day.date).isToday ? 'Dnes' : dayLabel(day.date).weekday }}
       </span>
       <span class="text-2xl font-bold leading-tight">{{ dayLabel(day.date).day }}</span>
       <span
         class="text-[11px]"
-        :class="selected === day.date ? 'text-indigo-100' : 'text-slate-400'"
+        :class="selected === day.date ? 'text-primary-100' : 'text-slate-400'"
       >
         {{ dayLabel(day.date).month }}
       </span>

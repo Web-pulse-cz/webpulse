@@ -46,7 +46,7 @@ function onMouseLeave() {
 
 <template>
   <div
-    class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-2xl shadow-2xl shadow-slate-200/60 ring-1 transition-all duration-300 sm:w-96"
+    class="pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-xl shadow-2xl shadow-slate-200/60 ring-1 transition-all duration-300 sm:w-96"
     :class="[cls.base, cls.ring]"
     :role="ariaRole"
     @mouseenter="onMouseEnter"

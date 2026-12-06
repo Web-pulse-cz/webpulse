@@ -83,7 +83,7 @@ function setMaxPerDay(item: LeagueActivityForm, value: string) {
       :animation="150"
     >
       <template #item="{ element: section, index }">
-        <div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+        <div class="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
           <div class="mb-3 flex items-center gap-3">
             <button
               type="button"
@@ -92,12 +92,12 @@ function setMaxPerDay(item: LeagueActivityForm, value: string) {
             >
               <Bars3Icon class="size-5" />
             </button>
-            <FolderIcon class="size-5 text-indigo-500" />
+            <FolderIcon class="size-5 text-primary-500" />
             <input
               v-model="section.name"
               type="text"
               placeholder="Název sekce"
-              class="block w-full rounded-xl border-0 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+              class="block w-full rounded-xl border-0 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
               :class="{ 'ring-red-400': !section.name.trim() }"
             />
             <button
@@ -123,7 +123,7 @@ function setMaxPerDay(item: LeagueActivityForm, value: string) {
 
           <button
             type="button"
-            class="mt-3 flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-500"
+            class="mt-3 flex items-center gap-1.5 text-xs font-medium text-primary-600 hover:text-primary-500"
             @click="addActivity(section.activities)"
           >
             <PlusIcon class="size-4" />
@@ -133,7 +133,7 @@ function setMaxPerDay(item: LeagueActivityForm, value: string) {
       </template>
     </draggable>
 
-    <div class="rounded-2xl border-2 border-dashed border-slate-200 p-4">
+    <div class="rounded-xl border-2 border-dashed border-slate-200 p-4">
       <div class="mb-3 text-sm font-semibold text-slate-700">Aktivity bez sekce</div>
 
       <LeagueStructureActivityList
@@ -149,7 +149,7 @@ function setMaxPerDay(item: LeagueActivityForm, value: string) {
 
       <button
         type="button"
-        class="mt-3 flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-500"
+        class="mt-3 flex items-center gap-1.5 text-xs font-medium text-primary-600 hover:text-primary-500"
         @click="addActivity(activities)"
       >
         <PlusIcon class="size-4" />

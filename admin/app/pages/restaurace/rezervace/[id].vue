@@ -190,13 +190,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -253,7 +253,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <UserIcon class="size-5" />
               </div>
@@ -262,17 +262,17 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
             <div
               v-if="item.is_registered_customer"
-              class="mb-4 rounded-xl bg-indigo-50 p-4 ring-1 ring-indigo-200"
+              class="mb-4 rounded-xl bg-primary-50 p-4 ring-1 ring-primary-200"
             >
               <div class="flex items-center gap-2">
                 <span
-                  class="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white"
+                  class="rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold text-white"
                   >Registrovaný zákazník</span
                 >
                 <NuxtLink
                   v-if="item.customer_id"
                   :to="'/zakaznici/' + item.customer_id"
-                  class="text-xs font-medium text-indigo-600 hover:text-indigo-500"
+                  class="text-xs font-medium text-primary-600 hover:text-primary-500"
                 >
                   Zobrazit profil &rarr;
                 </NuxtLink>
@@ -336,9 +336,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
         <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
           <LayoutContainer class="!py-6">
-            <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-              >Stav rezervace</LayoutTitle
-            >
+            <LayoutTitle class="text-sm text-slate-400">Stav rezervace</LayoutTitle>
             <div class="mt-4">
               <BaseFormSelect
                 v-model="item.status"
@@ -357,9 +355,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </div>
 
             <div v-if="item.id" class="mt-4 space-y-2 border-t border-slate-100 pt-4">
-              <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                Rychlá akce
-              </p>
+              <p class="text-[10px] font-bold text-slate-400">Rychlá akce</p>
               <button
                 v-if="item.status === 'pending'"
                 type="button"

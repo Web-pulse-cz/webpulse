@@ -202,13 +202,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -224,13 +224,10 @@ definePageMeta({
                 <LayoutTitle class="!mb-0">Identita klienta</LayoutTitle>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                  >Verze:</span
-                >
-                <span
-                  class="rounded-md bg-indigo-600 px-2 py-1 text-xs font-bold uppercase text-white"
-                  >{{ selectedLocale }}</span
-                >
+                <span class="text-[10px] font-bold text-slate-400">Verze:</span>
+                <span class="rounded-md bg-primary-600 px-2 py-1 text-xs font-bold text-white">{{
+                  selectedLocale
+                }}</span>
               </div>
             </div>
 
@@ -261,13 +258,11 @@ definePageMeta({
 
               <div class="col-span-full pt-4">
                 <div
-                  class="rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/50 p-8 transition-colors hover:border-indigo-300"
+                  class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50 p-8 transition-colors hover:border-primary-300"
                 >
                   <div class="mb-4 flex items-center gap-2">
                     <PhotoIcon class="size-4 text-slate-400" />
-                    <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                      >Soubor loga</span
-                    >
+                    <span class="text-xs font-bold text-slate-500">Soubor loga</span>
                   </div>
 
                   <BaseFormUploadImage

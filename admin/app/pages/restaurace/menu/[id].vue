@@ -388,13 +388,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- ═══ Tab: Jídelní lístek ═══ -->
@@ -413,7 +413,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 />
                 <button
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+                  class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500"
                   :disabled="!addSectionId"
                   :class="{ 'cursor-not-allowed opacity-50': !addSectionId }"
                   @click="addSection"
@@ -452,7 +452,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <div class="flex items-center gap-2">
                 <button
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-indigo-500"
+                  class="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-primary-500"
                   @click="addItemToSection(section.id)"
                 >
                   Přidat jídlo
@@ -489,14 +489,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <div class="mb-4">
                   <div
                     v-if="menuItem.meal_id"
-                    class="flex items-center justify-between rounded-lg bg-indigo-50 px-4 py-2.5 ring-1 ring-indigo-200"
+                    class="flex items-center justify-between rounded-lg bg-primary-50 px-4 py-2.5 ring-1 ring-primary-200"
                   >
                     <div>
-                      <span class="text-sm font-medium text-indigo-900">{{ menuItem.name }}</span>
-                      <span v-if="menuItem.weight" class="ml-2 text-xs text-indigo-600">{{
+                      <span class="text-sm font-medium text-primary-900">{{ menuItem.name }}</span>
+                      <span v-if="menuItem.weight" class="ml-2 text-xs text-primary-600">{{
                         menuItem.weight
                       }}</span>
-                      <span class="ml-2 text-xs text-indigo-500">{{ menuItem.price }} Kč</span>
+                      <span class="ml-2 text-xs text-primary-500">{{ menuItem.price }} Kč</span>
                     </div>
                     <button
                       type="button"
@@ -513,7 +513,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     >
                     <input
                       type="text"
-                      class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                      class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
                       placeholder="Vyhledejte jídlo nebo zadejte vlastní..."
                       :value="mealSearch"
                       @focus="
@@ -535,7 +535,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                         v-for="meal in filteredMeals()"
                         :key="meal.id"
                         type="button"
-                        class="flex w-full items-center justify-between px-4 py-2 text-left text-sm transition hover:bg-indigo-50"
+                        class="flex w-full items-center justify-between px-4 py-2 text-left text-sm transition hover:bg-primary-50"
                         @mousedown.prevent="selectMealForItem(section.id, idx, meal)"
                       >
                         <span class="font-medium text-slate-900">{{ meal.name }}</span>
@@ -639,11 +639,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <LayoutTitle class="!mb-0">Obsah</LayoutTitle>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                    >Jazyk:</span
-                  >
+                  <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
                   <span
-                    class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase tracking-tight text-white"
+                    class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-tight text-white"
                   >
                     {{ selectedLocale }}
                   </span>
@@ -683,13 +681,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 />
 
                 <div
-                  class="col-span-full rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
+                  class="col-span-full rounded-xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
                 >
                   <div class="mb-4 flex items-center gap-2">
                     <GlobeAltIcon class="size-4 text-slate-400" />
-                    <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                      >SEO Optimalizace</span
-                    >
+                    <span class="text-xs font-bold text-slate-500">SEO Optimalizace</span>
                   </div>
                   <BaseFormTextarea
                     v-if="item.translations?.[selectedLocale]?.meta_description !== undefined"

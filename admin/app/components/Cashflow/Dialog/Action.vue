@@ -76,7 +76,7 @@ function addDayRecord() {
               leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
               <DialogPanel
-                class="relative transform overflow-hidden rounded-2xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-8"
+                class="relative transform overflow-hidden rounded-xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-8"
               >
                 <Form
                   @submit="
@@ -87,7 +87,7 @@ function addDayRecord() {
                   <div class="w-full text-left">
                     <DialogTitle as="h3" class="mb-6 text-lg font-bold text-slate-900">
                       Upravit záznamy - den {{ day }}. -
-                      <span class="text-indigo-600">kategorie {{ category }}</span>
+                      <span class="text-primary-600">kategorie {{ category }}</span>
                     </DialogTitle>
 
                     <div class="max-h-[60vh] space-y-4 overflow-y-auto overflow-x-hidden pr-2">

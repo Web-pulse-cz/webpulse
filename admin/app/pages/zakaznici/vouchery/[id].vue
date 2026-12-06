@@ -163,13 +163,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -177,7 +177,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <DocumentCurrencyEuroIcon class="size-5" />
               </div>
@@ -193,7 +193,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 />
                 <button
                   type="button"
-                  class="mt-1 text-xs font-medium text-indigo-600 hover:text-indigo-500"
+                  class="mt-1 text-xs font-medium text-primary-600 hover:text-primary-500"
                   @click="generateCode"
                 >
                   Vygenerovat kód
@@ -291,7 +291,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               class="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200"
             >
               <span class="text-sm font-medium text-slate-700">Použito:</span>
-              <span class="text-lg font-bold text-indigo-600">{{ item.used_count }}x</span>
+              <span class="text-lg font-bold text-primary-600">{{ item.used_count }}x</span>
               <span v-if="item.max_uses" class="text-sm text-slate-400">/ {{ item.max_uses }}</span>
             </div>
           </LayoutContainer>
@@ -313,12 +313,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 v-for="customer in allCustomers"
                 :key="customer.id"
                 class="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition hover:bg-slate-50"
-                :class="item.customers.includes(customer.id) ? 'bg-indigo-50' : ''"
+                :class="item.customers.includes(customer.id) ? 'bg-primary-50' : ''"
               >
                 <input
                   type="checkbox"
                   :checked="item.customers.includes(customer.id)"
-                  class="rounded text-indigo-600"
+                  class="rounded text-primary-600"
                   @change="
                     item.customers.includes(customer.id)
                       ? (item.customers = item.customers.filter((id) => id !== customer.id))
@@ -349,10 +349,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
           />
 
           <LayoutContainer v-if="item.code" class="!py-6">
-            <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400">Kód</LayoutTitle>
-            <p
-              class="mt-2 text-center font-mono text-2xl font-bold tracking-widest text-indigo-600"
-            >
+            <LayoutTitle class="text-sm text-slate-400">Kód</LayoutTitle>
+            <p class="mt-2 text-center font-mono text-2xl font-bold text-primary-600">
               {{ item.code }}
             </p>
           </LayoutContainer>

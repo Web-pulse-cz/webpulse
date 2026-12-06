@@ -292,19 +292,19 @@ function formatAmount(amount: number) {
     <div class="mt-8 flow-root">
       <div class="-mx-4 -my-2 overflow-x-auto pb-4 sm:-mx-6 lg:-mx-8">
         <div class="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-          <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+          <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
             <table class="min-w-full border-collapse divide-y divide-slate-200">
               <thead class="bg-slate-50">
                 <tr class="divide-x divide-slate-200">
                   <th
                     scope="col"
-                    class="w-[60px] px-3 py-3.5 text-center text-[10px] font-bold uppercase tracking-wider text-slate-500 lg:px-4 lg:text-[11px]"
+                    class="w-[60px] px-3 py-3.5 text-center text-[10px] font-bold text-slate-500 lg:px-4 lg:text-[11px]"
                   >
                     Den
                   </th>
                   <th
                     scope="col"
-                    class="w-auto px-3 py-3.5 text-right text-[10px] font-bold uppercase tracking-wider text-emerald-600 lg:px-4 lg:text-[11px]"
+                    class="w-auto px-3 py-3.5 text-right text-[10px] font-bold text-emerald-600 lg:px-4 lg:text-[11px]"
                   >
                     Příjem
                   </th>
@@ -312,10 +312,10 @@ function formatAmount(amount: number) {
                     v-for="(category, index) in categories"
                     :key="index"
                     scope="col"
-                    class="w-auto min-w-[120px] cursor-pointer px-3 py-3.5 text-right text-[10px] font-bold uppercase tracking-wider text-slate-500 transition-colors hover:bg-slate-100 lg:px-4 lg:text-[11px]"
+                    class="w-auto min-w-[120px] cursor-pointer px-3 py-3.5 text-right text-[10px] font-bold text-slate-500 transition-colors hover:bg-slate-100 lg:px-4 lg:text-[11px]"
                     :class="{
                       'opacity-40': draggedIndex === index,
-                      'bg-indigo-100': dragOverIndex === index,
+                      'bg-primary-100': dragOverIndex === index,
                     }"
                     draggable="true"
                     @click="emit('edit-category', category)"
@@ -329,7 +329,7 @@ function formatAmount(amount: number) {
                   </th>
                   <th
                     scope="col"
-                    class="px-3 py-3.5 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500 lg:px-4 lg:text-[11px]"
+                    class="px-3 py-3.5 text-left text-[10px] font-bold text-slate-500 lg:px-4 lg:text-[11px]"
                   >
                     Poznámky
                   </th>
@@ -359,7 +359,7 @@ function formatAmount(amount: number) {
                   <td
                     v-for="(category, catIndex) in categories"
                     :key="catIndex"
-                    class="cursor-pointer whitespace-nowrap px-3 py-2.5 text-right text-xs font-medium text-slate-700 transition-colors hover:bg-indigo-50"
+                    class="cursor-pointer whitespace-nowrap px-3 py-2.5 text-right text-xs font-medium text-slate-700 transition-colors hover:bg-primary-50"
                     @click="updateCashflow('expense', category.id, day)"
                     @mouseover="markRowColumn"
                   >
@@ -389,7 +389,7 @@ function formatAmount(amount: number) {
 
                 <tr class="divide-x divide-slate-200 border-t-2 border-slate-200 bg-slate-50/50">
                   <td
-                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-600"
+                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold tracking-wide text-slate-600"
                   >
                     Celkem utraceno
                   </td>
@@ -406,7 +406,7 @@ function formatAmount(amount: number) {
                     {{ formatAmount(totalSpent(category.id)) }} Kč
                   </td>
                   <td
-                    class="whitespace-nowrap bg-indigo-50/50 px-3 py-3 text-center text-xs font-bold text-indigo-600"
+                    class="whitespace-nowrap bg-primary-50/50 px-3 py-3 text-center text-xs font-bold text-primary-600"
                   >
                     {{ formatAmount(summaryMonthlySpent()) }} Kč
                   </td>
@@ -414,7 +414,7 @@ function formatAmount(amount: number) {
 
                 <tr class="divide-x divide-slate-200 bg-slate-50/50">
                   <td
-                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-600"
+                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold tracking-wide text-slate-600"
                     colspan="2"
                   >
                     Měsíční budget
@@ -438,7 +438,7 @@ function formatAmount(amount: number) {
 
                 <tr class="divide-x divide-slate-200 bg-slate-50/50">
                   <td
-                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-600"
+                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold tracking-wide text-slate-600"
                     colspan="2"
                   >
                     Zůstává z budgetu
@@ -454,7 +454,7 @@ function formatAmount(amount: number) {
                     {{ formatAmount(leftFromBudget(category.id)) }} Kč
                   </td>
                   <td
-                    class="whitespace-nowrap bg-indigo-50/50 px-3 py-3 text-center text-xs font-bold text-indigo-600"
+                    class="whitespace-nowrap bg-primary-50/50 px-3 py-3 text-center text-xs font-bold text-primary-600"
                   >
                     {{ formatAmount(summaryMonthlyLeft()) }} Kč
                   </td>
@@ -462,7 +462,7 @@ function formatAmount(amount: number) {
 
                 <tr class="divide-x divide-slate-200 border-t-2 border-slate-300 bg-slate-100/60">
                   <td
-                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-600"
+                    class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold tracking-wide text-slate-600"
                     :colspan="2 + categories.length"
                   >
                     Bilance (příjmy − výdaje)

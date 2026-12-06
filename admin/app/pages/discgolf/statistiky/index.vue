@@ -68,7 +68,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <LayoutContainer>
         <div class="mb-6 flex items-center gap-3">
           <div
-            class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+            class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
           >
             <ChartBarIcon class="size-5" />
           </div>

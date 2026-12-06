@@ -211,7 +211,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
           :class="
             activeTab === 'games'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-primary-600 text-white shadow-sm'
               : 'text-slate-500 hover:text-slate-900'
           "
           @click="switchTab('games')"
@@ -224,7 +224,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
           :class="
             activeTab === 'matrix'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-primary-600 text-white shadow-sm'
               : 'text-slate-500 hover:text-slate-900'
           "
           @click="switchTab('matrix')"
@@ -237,7 +237,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors"
           :class="
             activeTab === 'cup'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-primary-600 text-white shadow-sm'
               : 'text-slate-500 hover:text-slate-900'
           "
           @click="switchTab('cup')"

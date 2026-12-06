@@ -142,7 +142,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            points: { label: 'Body', class: 'bg-indigo-100 text-indigo-700' },
+            points: { label: 'Body', class: 'bg-primary-100 text-primary-700' },
             minutes: { label: 'Minuty', class: 'bg-amber-100 text-amber-700' },
           },
         },

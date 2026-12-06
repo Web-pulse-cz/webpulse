@@ -212,7 +212,7 @@ definePageMeta({
           <LayoutContainer>
             <div class="mb-8 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <ListBulletIcon class="size-5" />
               </div>
@@ -258,7 +258,7 @@ definePageMeta({
             <LayoutTitle class="!mb-0">Uživatelé v tomto seznamu</LayoutTitle>
             <p class="text-sm text-slate-500">
               Celkový počet kontaktů:
-              <span class="font-bold text-indigo-600">{{ contacts.data?.length || 0 }}</span>
+              <span class="font-bold text-primary-600">{{ contacts.data?.length || 0 }}</span>
             </p>
           </div>
         </div>

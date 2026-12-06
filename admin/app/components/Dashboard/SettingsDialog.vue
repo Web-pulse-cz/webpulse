@@ -112,11 +112,11 @@ function setSize(key: string, size: WidgetSize) {
             leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           >
             <DialogPanel
-              class="relative w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white p-6 shadow-xl transition-all sm:p-8"
+              class="relative w-full max-w-2xl transform overflow-hidden rounded-xl bg-white p-6 shadow-xl transition-all sm:p-8"
             >
               <div class="mb-6 flex items-start justify-between gap-4">
                 <div>
-                  <DialogTitle class="text-xl font-extrabold tracking-tight text-slate-900">
+                  <DialogTitle class="text-xl font-bold tracking-tight text-slate-900">
                     Nastavení dashboardu
                   </DialogTitle>
                   <p class="mt-1 text-sm text-slate-500">
@@ -155,22 +155,20 @@ function setSize(key: string, size: WidgetSize) {
                       <input
                         v-model="element.enabled"
                         type="checkbox"
-                        class="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        class="size-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                       />
                       <span class="text-sm font-semibold text-slate-800">{{
                         getTitle(element.widget_key)
                       }}</span>
                     </label>
 
-                    <div
-                      class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold uppercase tracking-widest"
-                    >
+                    <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
                       <button
                         type="button"
                         class="rounded-md px-3 py-1.5 transition"
                         :class="
                           element.size === 'half'
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-primary-600 shadow-sm'
                             : 'text-slate-500 hover:text-slate-700'
                         "
                         @click="setSize(element.widget_key, 'half')"
@@ -182,7 +180,7 @@ function setSize(key: string, size: WidgetSize) {
                         class="rounded-md px-3 py-1.5 transition"
                         :class="
                           element.size === 'full'
-                            ? 'bg-white text-indigo-600 shadow-sm'
+                            ? 'bg-white text-primary-600 shadow-sm'
                             : 'text-slate-500 hover:text-slate-700'
                         "
                         @click="setSize(element.widget_key, 'full')"
@@ -199,7 +197,7 @@ function setSize(key: string, size: WidgetSize) {
               >
                 <button
                   type="button"
-                  class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-600"
+                  class="text-xs font-bold text-slate-400 hover:text-slate-600"
                   @click="resetDefaults"
                 >
                   Obnovit výchozí

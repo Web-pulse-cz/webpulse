@@ -50,7 +50,7 @@ function countFor(activityId: number): number {
 
 // Rotating accent per section so neighbouring sections are easy to tell apart
 const sectionAccents = [
-  'bg-indigo-600',
+  'bg-primary-600',
   'bg-amber-500',
   'bg-sky-600',
   'bg-rose-600',
@@ -174,7 +174,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
     <template v-else-if="league">
       <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-        <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        <span class="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
           {{ scoringLabel(league.scoring_type) }}
         </span>
         <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
@@ -183,7 +183,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <NuxtLink
           v-if="canEdit('leagues')"
           :to="`/ligy/nastaveni/${league.id}`"
-          class="ml-auto flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600"
+          class="ml-auto flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-primary-600"
         >
           <Cog6ToothIcon class="size-4" />
           Nastavení ligy
@@ -193,7 +193,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <LayoutContainer v-if="league.description">
         <details class="group">
           <summary
-            class="cursor-pointer select-none text-sm font-semibold text-slate-800 hover:text-indigo-600"
+            class="cursor-pointer select-none text-sm font-semibold text-slate-800 hover:text-primary-600"
           >
             Popis a pravidla ligy
           </summary>
@@ -206,7 +206,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-5 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <CalendarDaysIcon class="size-5" />
               </div>

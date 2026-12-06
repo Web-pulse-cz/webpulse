@@ -297,13 +297,13 @@ function removeSkill(groupIndex: number, skillIndex: number) {
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -443,7 +443,7 @@ function removeSkill(groupIndex: number, skillIndex: number) {
               <div
                 v-for="(group, index) in item.skills"
                 :key="index"
-                class="relative rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200 transition-all hover:shadow-lg hover:shadow-slate-200/50"
+                class="relative rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200 transition-all hover:shadow-lg hover:shadow-slate-200/50"
               >
                 <div class="mb-6 flex items-center gap-4">
                   <BaseFormInput
@@ -469,7 +469,7 @@ function removeSkill(groupIndex: number, skillIndex: number) {
                   <div
                     v-for="(skill, key) in group.skills"
                     :key="key"
-                    class="grid grid-cols-12 items-end gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-100"
+                    class="grid grid-cols-12 items-end gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-100"
                   >
                     <BaseFormInput
                       v-model="skill.name"
@@ -531,7 +531,7 @@ function removeSkill(groupIndex: number, skillIndex: number) {
             <div
               v-for="(experience, index) in item.job_experiences"
               :key="index"
-              class="group relative rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200 lg:p-8"
+              class="group relative rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200 lg:p-8"
             >
               <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
                 <div class="space-y-5 lg:col-span-1">
@@ -572,8 +572,7 @@ function removeSkill(groupIndex: number, skillIndex: number) {
                   />
 
                   <div class="border-t border-slate-200 pt-4">
-                    <span
-                      class="mb-4 block text-xs font-bold uppercase tracking-widest text-slate-400"
+                    <span class="mb-4 block text-xs font-bold text-slate-400"
                       >Použité technologie / Dovednosti</span
                     >
                     <div class="flex flex-wrap gap-3">
@@ -636,7 +635,7 @@ function removeSkill(groupIndex: number, skillIndex: number) {
             <div
               v-for="(education, index) in item.education"
               :key="index"
-              class="group relative rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200"
+              class="group relative rounded-2xl bg-slate-50 p-6 ring-1 ring-slate-200"
             >
               <div class="grid grid-cols-1 gap-6 lg:grid-cols-4">
                 <div class="space-y-4 lg:col-span-1">

@@ -87,7 +87,7 @@ watch(selectedSiteHash, () => loadLeagues());
         v-for="league in leagues"
         :key="league.id"
         :to="`/ligy/${league.id}`"
-        class="block rounded-xl p-3 ring-1 ring-slate-200 transition hover:shadow-md hover:ring-indigo-300"
+        class="block rounded-xl p-3 ring-1 ring-slate-200 transition hover:shadow-md hover:ring-primary-300"
       >
         <div class="mb-2 flex items-start justify-between gap-3">
           <div class="min-w-0">
@@ -102,7 +102,7 @@ watch(selectedSiteHash, () => loadLeagues());
             </div>
           </div>
           <div class="shrink-0 text-right">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Já</div>
+            <div class="text-[10px] text-slate-400">Já</div>
             <div class="text-sm font-bold tabular-nums text-slate-900">
               {{ formatScore(league.my_total, league.scoring_type) }}
             </div>

@@ -62,7 +62,7 @@ function goTo(target: number) {
         type="button"
         :disabled="page <= 1"
         aria-label="Předchozí stránka"
-        class="relative inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:active:scale-100"
+        class="relative inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:active:scale-100"
         @click="goTo(page - 1)"
       >
         Předchozí
@@ -72,7 +72,7 @@ function goTo(target: number) {
         type="button"
         :disabled="page >= lastPage"
         aria-label="Následující stránka"
-        class="relative inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:active:scale-100"
+        class="relative inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white disabled:active:scale-100"
         @click="goTo(page + 1)"
       >
         Následující
@@ -103,7 +103,7 @@ function goTo(target: number) {
           type="button"
           :disabled="page <= 1"
           aria-label="Předchozí stránka"
-          class="relative inline-flex items-center rounded-l-xl px-2.5 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 transition-colors hover:bg-slate-50 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+          class="relative inline-flex items-center rounded-l-xl px-2.5 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 transition-colors hover:bg-slate-50 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
           @click="goTo(page - 1)"
         >
           <ChevronLeftIcon class="size-5" aria-hidden="true" />
@@ -124,9 +124,9 @@ function goTo(target: number) {
             :aria-current="generatedPage === page ? 'page' : undefined"
             :class="[
               generatedPage === page
-                ? 'z-10 bg-indigo-600 text-white ring-1 ring-inset ring-indigo-600'
+                ? 'z-10 bg-primary-600 text-white ring-1 ring-inset ring-primary-600'
                 : 'text-slate-700 ring-1 ring-inset ring-slate-300 hover:bg-slate-50',
-              'relative inline-flex items-center px-4 py-2 text-sm font-semibold transition-colors focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1',
+              'relative inline-flex items-center px-4 py-2 text-sm font-semibold transition-colors focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1',
             ]"
             @click="goTo(Number(generatedPage))"
           >
@@ -138,7 +138,7 @@ function goTo(target: number) {
           type="button"
           :disabled="page >= lastPage"
           aria-label="Následující stránka"
-          class="relative inline-flex items-center rounded-r-xl px-2.5 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 transition-colors hover:bg-slate-50 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
+          class="relative inline-flex items-center rounded-r-xl px-2.5 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 transition-colors hover:bg-slate-50 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent"
           @click="goTo(page + 1)"
         >
           <ChevronRightIcon class="size-5" aria-hidden="true" />

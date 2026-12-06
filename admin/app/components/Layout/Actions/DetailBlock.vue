@@ -207,7 +207,7 @@ function addRemoveItemSite(siteId) {
           'space-y-4',
         ]"
       >
-        <LayoutDivider class="text-xs font-bold uppercase tracking-widest text-slate-400">
+        <LayoutDivider class="text-xs font-bold text-slate-400">
           Zařazení do stránek
         </LayoutDivider>
 
@@ -232,10 +232,8 @@ function addRemoveItemSite(siteId) {
       </div>
 
       <div v-if="allowImage" class="space-y-4 pt-4">
-        <LayoutDivider class="text-xs font-bold uppercase tracking-widest text-slate-400">
-          Náhledový obrázek
-        </LayoutDivider>
-        <div class="overflow-hidden rounded-2xl bg-slate-50 pt-0">
+        <LayoutDivider class="text-xs font-bold text-slate-400"> Náhledový obrázek </LayoutDivider>
+        <div class="overflow-hidden rounded-xl bg-slate-50 pt-0">
           <BaseFormUploadImage
             v-model="image"
             :multiple="false"

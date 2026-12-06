@@ -27,13 +27,13 @@ const emit = defineEmits(['save', 'add-dialog', 'filter-dialog']);
         <MenuButton
           :class="[
             open
-              ? 'bg-slate-50 ring-indigo-500'
+              ? 'bg-slate-50 ring-primary-500'
               : 'bg-white ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',
-            'inline-flex items-center justify-center rounded-xl px-3 py-2.5 shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500',
+            'inline-flex items-center justify-center rounded-xl px-3 py-2.5 shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500',
           ]"
         >
           <EllipsisHorizontalIcon
-            :class="[open ? 'text-indigo-600' : 'text-slate-500', 'size-5 transition-colors']"
+            :class="[open ? 'text-primary-600' : 'text-slate-500', 'size-5 transition-colors']"
             aria-hidden="true"
           />
         </MenuButton>
@@ -48,14 +48,14 @@ const emit = defineEmits(['save', 'add-dialog', 'filter-dialog']);
         leave-to-class="transform scale-95 opacity-0"
       >
         <MenuItems
-          class="absolute right-0 z-50 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
+          class="absolute right-0 z-50 mt-2 w-56 origin-top-right overflow-hidden rounded-xl bg-white p-1.5 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
         >
           <div class="space-y-1">
             <MenuItem v-for="(action, index) in actions" :key="index" v-slot="{ active }">
               <button
                 type="button"
                 :class="[
-                  active ? 'bg-slate-50 text-indigo-600' : 'text-slate-700',
+                  active ? 'bg-slate-50 text-primary-600' : 'text-slate-700',
                   'group flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                 ]"
                 @click="

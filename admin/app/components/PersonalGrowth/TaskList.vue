@@ -111,7 +111,7 @@ function formatDone(value?: string | null) {
         v-model="draft"
         type="text"
         :placeholder="placeholder"
-        class="block w-full rounded-xl border-0 px-4 py-2.5 text-sm shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+        class="block w-full rounded-xl border-0 px-4 py-2.5 text-sm shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary-500"
         @keydown.enter.prevent="addTask"
       />
       <button

@@ -37,7 +37,7 @@ defineProps({
     <template v-for="(block, idx) in blocks" :key="idx">
       <h4
         v-if="block.type === 'subheading'"
-        class="flex items-baseline gap-2 pt-1 text-sm font-extrabold text-slate-900"
+        class="flex items-baseline gap-2 pt-1 text-sm font-bold text-slate-900"
       >
         <span class="text-emerald-600">{{ block.number }}</span>
         <span v-safe-html="highlightText(block.title || '', search)" />

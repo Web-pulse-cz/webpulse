@@ -29,7 +29,7 @@ const valueLabel = computed(() => {
 const valueClass = computed(() => {
   if (!props.activity.counts_to_league) return 'bg-slate-100 text-slate-400 ring-slate-200';
   if (props.activity.value < 0) return 'bg-red-50 text-red-700 ring-red-200';
-  return 'bg-indigo-50 text-indigo-700 ring-indigo-200';
+  return 'bg-primary-50 text-primary-700 ring-primary-200';
 });
 
 const canIncrease = computed(
@@ -101,7 +101,7 @@ const canIncrease = computed(
       <button
         type="button"
         :disabled="disabled || !canIncrease"
-        class="flex size-8 items-center justify-center rounded-full bg-indigo-600 text-white transition hover:bg-indigo-500 disabled:opacity-40"
+        class="flex size-8 items-center justify-center rounded-full bg-primary-600 text-white transition hover:bg-primary-500 disabled:opacity-40"
         title="Přidat"
         @click="emit('change', count + 1)"
       >

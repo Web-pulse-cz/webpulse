@@ -38,7 +38,7 @@ const priorityColors: Record<string, string> = {
     </div>
 
     <div
-      class="group relative flex flex-col rounded-2xl border border-violet-100 bg-violet-50/40 p-5 shadow-sm transition-all duration-200 hover:border-violet-200 hover:shadow-md"
+      class="group relative flex flex-col rounded-xl border border-violet-100 bg-violet-50/40 p-5 shadow-sm transition-all duration-200 hover:border-violet-200 hover:shadow-md"
     >
       <div class="mb-3 flex items-start justify-between gap-4">
         <div class="flex gap-4">
@@ -51,7 +51,7 @@ const priorityColors: Record<string, string> = {
           <div class="flex flex-col justify-center">
             <div class="flex items-center gap-2">
               <span
-                class="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-700"
+                class="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-violet-700"
               >
                 Nástěnka
               </span>

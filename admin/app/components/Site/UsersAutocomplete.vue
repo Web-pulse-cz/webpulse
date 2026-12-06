@@ -93,7 +93,7 @@ watch(model, (newValue) => {
 
         <div class="relative w-full">
           <ComboboxInput
-            class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 placeholder:text-slate-400 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+            class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 placeholder:text-slate-400 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
             :name="name"
             :display-value="
               () => (selectedUser ? `${selectedUser.firstname} ${selectedUser.lastname}` : '')
@@ -113,7 +113,7 @@ watch(model, (newValue) => {
           leave-to="opacity-0"
         >
           <ComboboxOptions
-            class="absolute z-50 mt-2 max-h-60 w-full overflow-auto rounded-2xl bg-white p-1.5 text-base shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none sm:text-sm"
+            class="absolute z-50 mt-2 max-h-60 w-full overflow-auto rounded-xl bg-white p-1.5 text-base shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none sm:text-sm"
           >
             <div
               v-if="users.length === 0"
@@ -131,13 +131,13 @@ watch(model, (newValue) => {
             >
               <li
                 :class="[
-                  active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700',
+                  active ? 'bg-primary-50 text-primary-700' : 'text-slate-700',
                   'relative cursor-pointer select-none rounded-xl py-2.5 pl-4 pr-4 transition-colors duration-150',
                 ]"
               >
                 <span
                   :class="[
-                    selected ? 'font-bold text-indigo-700' : 'font-medium',
+                    selected ? 'font-bold text-primary-700' : 'font-medium',
                     'block truncate',
                   ]"
                 >

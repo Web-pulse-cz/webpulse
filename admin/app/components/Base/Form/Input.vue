@@ -83,11 +83,11 @@ defineProps({
             : errors.length
               ? 'bg-white text-slate-900 ring-red-400 hover:ring-red-500'
               : 'bg-white text-slate-900 ring-slate-300 hover:ring-slate-400',
-          'block w-full rounded-xl border-0 px-4 py-2.5 text-sm shadow-sm ring-1 ring-inset transition-all duration-200 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-500',
+          'block w-full rounded-lg border-0 px-4 py-2.5 text-sm ring-1 ring-inset transition-all duration-200 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary-500',
         ]"
       />
     </Field>
 
-    <ErrorMessage :name="name" class="mt-1.5 block text-xs font-medium text-red-500" />
+    <ErrorMessage :name="name" class="mt-1.5 block text-[13px] text-red-600" />
   </div>
 </template>

@@ -102,9 +102,7 @@ onMounted(loadOrder);
             >
               <Bars3Icon class="size-4" />
             </button>
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-500">{{
-              section.title
-            }}</span>
+            <span class="text-xs font-bold text-slate-500">{{ section.title }}</span>
           </div>
 
           <draggable

@@ -205,7 +205,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown));
           leave-to="opacity-0 scale-95"
         >
           <DialogPanel
-            class="mx-auto max-w-xl transform overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/5 transition-all"
+            class="mx-auto max-w-xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-slate-900/5 transition-all"
           >
             <DialogTitle class="sr-only">Rychlé hledání</DialogTitle>
             <Combobox @update:model-value="onSelect">

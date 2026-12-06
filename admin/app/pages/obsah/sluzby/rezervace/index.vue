@@ -478,7 +478,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div
               v-for="day in ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne']"
               :key="day"
-              class="border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-bold uppercase tracking-wider text-slate-400"
+              class="border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-xs font-bold text-slate-400"
             >
               {{ day }}
             </div>
@@ -491,10 +491,10 @@ definePageMeta({ middleware: 'sanctum:auth' });
               :class="{
                 'bg-white': day.inMonth && day.dateStr !== todayStr && !holidayName(day.dateStr),
                 'bg-slate-50/50': !day.inMonth,
-                'bg-indigo-50/60': day.dateStr === todayStr,
+                'bg-primary-50/60': day.dateStr === todayStr,
                 'bg-rose-50/70':
                   day.inMonth && day.dateStr !== todayStr && holidayName(day.dateStr),
-                'ring-2 ring-inset ring-indigo-500': day.dateStr === selectedDate,
+                'ring-2 ring-inset ring-primary-500': day.dateStr === selectedDate,
               }"
               :title="holidayName(day.dateStr)"
               @click="selectDay(day.dateStr)"
@@ -505,7 +505,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               >
                 <span
                   v-if="day.dateStr === todayStr"
-                  class="flex size-6 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-bold text-white"
+                  class="flex size-6 items-center justify-center rounded-full bg-primary-600 text-[11px] font-bold text-white"
                 >
                   {{ day.date.getDate() }}
                 </span>
@@ -519,7 +519,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <div v-if="bookingCounts[day.dateStr]" class="mt-1 flex justify-center">
                 <span
-                  class="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white"
+                  class="inline-flex items-center rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold text-white"
                 >
                   {{ bookingCounts[day.dateStr] }}
                 </span>
@@ -538,7 +538,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </h2>
             <button
               type="button"
-              class="flex shrink-0 items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+              class="flex shrink-0 items-center gap-1 rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-500"
               @click="openAddModal"
             >
               <PlusIcon class="size-4" />
@@ -549,7 +549,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
         <div v-if="dayLoading" class="flex items-center justify-center py-12">
           <svg
-            class="h-6 w-6 animate-spin text-indigo-600"
+            class="h-6 w-6 animate-spin text-primary-600"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
@@ -601,7 +601,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <a
                     v-if="booking.phone"
                     :href="'tel:' + booking.phone"
-                    class="flex items-center gap-1 text-indigo-600 hover:text-indigo-500"
+                    class="flex items-center gap-1 text-primary-600 hover:text-primary-500"
                   >
                     <PhoneIcon class="size-4" />
                     {{ booking.phone }}
@@ -609,7 +609,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <a
                     v-if="booking.email"
                     :href="'mailto:' + booking.email"
-                    class="flex items-center gap-1 text-indigo-600 hover:text-indigo-500"
+                    class="flex items-center gap-1 text-primary-600 hover:text-primary-500"
                   >
                     <EnvelopeIcon class="size-4" />
                     {{ booking.email }}
@@ -675,7 +675,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showMoveModal = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-4 text-lg font-bold text-slate-900">Přesunout rezervaci</h3>
             <div v-if="moveBooking" class="mb-4 text-sm text-slate-500">
               {{ moveBooking.first_name }} {{ moveBooking.last_name }} —
@@ -689,7 +689,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <label class="mb-1 block text-xs font-medium text-slate-700">Volný čas</label>
                 <select
                   v-model="moveTime"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:ring-primary-500"
                 >
                   <option value="" disabled>-- Vyberte čas --</option>
                   <option v-for="slot in moveSlots" :key="slot" :value="slot">{{ slot }}</option>
@@ -709,7 +709,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </button>
                 <button
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+                  class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500 disabled:opacity-50"
                   :disabled="moveLoading"
                   @click="confirmMove"
                 >
@@ -737,7 +737,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showAddModal = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-4 text-lg font-bold text-slate-900">Přidat rezervaci</h3>
 
             <div class="space-y-4">
@@ -745,7 +745,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <label class="mb-1 block text-xs font-medium text-slate-700">Služba</label>
                 <select
                   v-model="addServiceId"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:ring-primary-500"
                 >
                   <option value="" disabled>-- Vyberte službu --</option>
                   <option v-for="service in services" :key="service.id" :value="service.id">
@@ -760,7 +760,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <label class="mb-1 block text-xs font-medium text-slate-700">Volný čas</label>
                 <select
                   v-model="addTime"
-                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                  class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:ring-primary-500"
                 >
                   <option value="" disabled>-- Vyberte čas --</option>
                   <option v-for="slot in addSlots" :key="slot" :value="slot">{{ slot }}</option>
@@ -792,7 +792,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </button>
                 <button
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+                  class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500 disabled:opacity-50"
                   :disabled="addLoading"
                   @click="confirmAdd"
                 >

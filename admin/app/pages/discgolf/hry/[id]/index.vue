@@ -120,7 +120,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <div class="flex justify-end">
         <NuxtLink
           :to="`/discgolf/hry/${route.params.id}/hra?edit=1`"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-indigo-700"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-700"
         >
           <PencilSquareIcon class="size-4" />
           Upravit skóre
@@ -130,21 +130,21 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <LayoutContainer>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Datum</div>
+            <div class="text-[10px] font-bold text-slate-400">Datum</div>
             <div class="mt-1 text-sm font-semibold text-slate-900">
               {{ formatDate(game.played_at) }}
             </div>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Hřiště</div>
+            <div class="text-[10px] font-bold text-slate-400">Hřiště</div>
             <div class="mt-1 text-sm font-semibold text-slate-900">{{ game.course_name }}</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Layout</div>
+            <div class="text-[10px] font-bold text-slate-400">Layout</div>
             <div class="mt-1 text-sm font-semibold text-slate-900">{{ game.layout_name }}</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Par</div>
+            <div class="text-[10px] font-bold text-slate-400">Par</div>
             <div class="mt-1 text-sm font-semibold text-slate-900">{{ game.par }}</div>
           </div>
         </div>
@@ -161,7 +161,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
       <LayoutContainer>
         <div
-          class="flex items-center justify-between rounded-2xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200"
+          class="flex items-center justify-between rounded-xl bg-slate-50 px-5 py-4 ring-1 ring-slate-200"
         >
           <div>
             <div class="font-semibold text-slate-800">Počítat do poháru</div>
@@ -176,7 +176,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <LayoutContainer>
         <div class="mb-6 flex items-center gap-3">
           <div
-            class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+            class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
           >
             <UserGroupIcon class="size-5" />
           </div>
@@ -187,7 +187,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         </div>
         <div class="overflow-hidden rounded-xl ring-1 ring-slate-200">
           <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+            <thead class="bg-slate-50 text-[11px] tracking-wide text-slate-500">
               <tr>
                 <th class="px-4 py-3">Hráč</th>
                 <th class="px-4 py-3 text-center">Hendikep</th>
@@ -235,10 +235,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
             :key="hole.id"
             class="flex min-w-[70px] flex-col items-center rounded-xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200"
           >
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              #{{ hole.number }}
-            </span>
-            <span class="text-sm font-extrabold text-slate-900">Par {{ hole.par }}</span>
+            <span class="text-[10px] font-bold text-slate-400"> #{{ hole.number }} </span>
+            <span class="text-sm font-bold text-slate-900">Par {{ hole.par }}</span>
             <span v-if="hole.meters" class="text-[11px] text-slate-400">{{ hole.meters }} m</span>
           </div>
         </div>

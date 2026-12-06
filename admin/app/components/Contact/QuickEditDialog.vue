@@ -44,7 +44,7 @@ const emit = defineEmits(['save-item']);
               leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
               <DialogPanel
-                class="relative transform overflow-hidden rounded-2xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-8"
+                class="relative transform overflow-hidden rounded-xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-8"
               >
                 <Form @submit="emit('save-item', item)">
                   <div class="w-full text-left">
@@ -69,10 +69,7 @@ const emit = defineEmits(['save-item']);
                           :key="label"
                           class="flex flex-col border-b border-slate-50 pb-2 last:border-0"
                         >
-                          <span
-                            class="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400"
-                            >{{ label }}</span
-                          >
+                          <span class="mb-1 text-[11px] font-bold text-slate-400">{{ label }}</span>
 
                           <div v-if="val === 'phase'" class="mt-0.5">
                             <PropsBadge :color="item.phase_color">{{ item.phase }}</PropsBadge>

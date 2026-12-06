@@ -72,7 +72,7 @@ const placeIcon: Record<number, string> = {
 
     <div v-else class="overflow-hidden rounded-xl ring-1 ring-slate-200">
       <table class="w-full text-left text-sm">
-        <thead class="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
+        <thead class="bg-slate-50 text-[11px] tracking-wide text-slate-500">
           <tr>
             <th class="px-4 py-3">#</th>
             <th class="px-4 py-3">Hráč</th>

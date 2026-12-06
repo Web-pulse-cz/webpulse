@@ -51,11 +51,11 @@ defineProps({
       v-model="enabled"
       :aria-label="label || undefined"
       :class="[
-        enabled ? 'bg-indigo-600' : 'bg-slate-200',
+        enabled ? 'bg-primary-600' : 'bg-slate-200',
         size === 'sm' ? 'h-6 w-11' : 'h-7 w-16',
         { 'ml-3': disabledText, 'mr-3': enabledText },
       ]"
-      class="relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+      class="relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
     >
       <span
         aria-hidden="true"

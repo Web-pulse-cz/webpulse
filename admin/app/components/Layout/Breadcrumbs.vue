@@ -20,7 +20,7 @@ defineProps({
         <div class="flex items-center">
           <NuxtLink
             to="/"
-            class="rounded text-slate-400 transition-colors duration-200 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            class="rounded text-slate-400 transition-colors duration-200 hover:text-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           >
             <HomeIcon class="size-4 shrink-0" aria-hidden="true" />
             <span class="sr-only">Domů</span>
@@ -38,8 +38,8 @@ defineProps({
             :class="[
               page.current
                 ? 'pointer-events-none font-semibold text-slate-900'
-                : 'text-slate-500 hover:text-indigo-600',
-              'ml-3 block max-w-[12rem] truncate rounded text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:max-w-[16rem] sm:text-sm',
+                : 'text-slate-500 hover:text-primary-600',
+              'ml-3 block max-w-[12rem] truncate rounded text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:max-w-[16rem] sm:text-sm',
             ]"
             :aria-current="page.current ? 'page' : undefined"
           >

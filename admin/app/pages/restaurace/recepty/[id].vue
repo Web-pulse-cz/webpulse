@@ -312,13 +312,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -334,11 +334,9 @@ definePageMeta({
                 <LayoutTitle class="!mb-0">Obsah</LayoutTitle>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400"
-                  >Jazyk:</span
-                >
+                <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
                 <span
-                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase tracking-tight text-white"
+                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-tight text-white"
                 >
                   {{ selectedLocale }}
                 </span>
@@ -394,13 +392,11 @@ definePageMeta({
               />
 
               <div
-                class="col-span-full rounded-2xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
+                class="col-span-full rounded-xl bg-slate-50 p-6 ring-1 ring-inset ring-slate-200/60"
               >
                 <div class="mb-4 flex items-center gap-2">
                   <GlobeAltIcon class="size-4 text-slate-400" />
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500"
-                    >SEO Optimalizace</span
-                  >
+                  <span class="text-xs font-bold text-slate-500">SEO Optimalizace</span>
                 </div>
                 <BaseFormTextarea
                   v-if="item.translations?.[selectedLocale]?.meta_description !== undefined"
@@ -465,7 +461,7 @@ definePageMeta({
                   <input
                     :value="foodstuff.name || ''"
                     type="text"
-                    class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                    class="block w-full rounded-xl border-0 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:ring-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
                     placeholder="Vyhledejte potravinu..."
                     @focus="openIngredientSearch(index)"
                     @input="
@@ -483,7 +479,7 @@ definePageMeta({
                       v-for="f in filteredFoodstuffs"
                       :key="f.id"
                       type="button"
-                      class="flex w-full items-center px-4 py-2 text-left text-sm transition hover:bg-indigo-50"
+                      class="flex w-full items-center px-4 py-2 text-left text-sm transition hover:bg-primary-50"
                       @mousedown.prevent="selectFoodstuff(index, f)"
                     >
                       {{ f.name }}
@@ -492,7 +488,7 @@ definePageMeta({
                       <p class="mb-2 text-xs text-slate-400">Potravina nenalezena.</p>
                       <button
                         type="button"
-                        class="w-full rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
+                        class="w-full rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-primary-500"
                         :disabled="creatingFoodstuff"
                         @mousedown.prevent="createAndSelectFoodstuff(index)"
                       >
@@ -566,7 +562,7 @@ definePageMeta({
           <LayoutContainer v-if="allCategories.length > 0">
             <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <FolderIcon class="size-5" />
               </div>
@@ -580,7 +576,7 @@ definePageMeta({
                 class="flex cursor-pointer items-center gap-3 rounded-xl p-3 ring-1 ring-inset transition-all"
                 :class="
                   item.category_ids.includes(category.id)
-                    ? 'bg-indigo-50 ring-indigo-200'
+                    ? 'bg-primary-50 ring-primary-200'
                     : 'bg-white ring-slate-200 hover:ring-slate-300'
                 "
               >
@@ -588,7 +584,7 @@ definePageMeta({
                   v-model="item.category_ids"
                   type="checkbox"
                   :value="category.id"
-                  class="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  class="size-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                 />
                 <span class="text-sm font-medium text-slate-700">{{ category.name }}</span>
               </label>

@@ -418,7 +418,7 @@ onMounted(async () => {
 onBeforeUnmount(clearDeleteTimer);
 
 const actionButtonClass =
-  'rounded-md p-0.5 text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1';
+  'rounded-md p-0.5 text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1';
 </script>
 
 <template>
@@ -428,7 +428,7 @@ const actionButtonClass =
         <PopoverButton
           :class="[
             open ? 'bg-slate-50 text-slate-700' : 'bg-white text-slate-500',
-            'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm ring-1 ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500',
+            'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm ring-1 ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ]"
           title="Nastavení tabulky"
         >
@@ -446,13 +446,13 @@ const actionButtonClass =
         >
           <PopoverPanel
             focus
-            class="absolute right-0 top-full z-30 mt-2 w-72 origin-top-right rounded-2xl bg-white p-4 shadow-lg ring-1 ring-slate-200 focus:outline-none"
+            class="absolute right-0 top-full z-30 mt-2 w-72 origin-top-right rounded-xl bg-white p-4 shadow-lg ring-1 ring-slate-200 focus:outline-none"
           >
             <div class="mb-3 flex items-center justify-between">
               <span class="label-caps text-slate-500">Viditelné sloupce</span>
               <button
                 type="button"
-                class="label-caps flex items-center gap-1 rounded text-slate-400 transition-colors hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                class="label-caps flex items-center gap-1 rounded text-slate-400 transition-colors hover:text-primary-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                 title="Resetovat na výchozí"
                 @click="resetPreferences"
               >
@@ -479,7 +479,7 @@ const actionButtonClass =
                     type="checkbox"
                     :checked="isColumnChecked(column.key)"
                     :disabled="FORCED_COLUMN_KEYS.has(column.key)"
-                    class="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="size-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
                     @change="toggleColumn(column.key)"
                   />
                   <span>{{ column.name }}</span>
@@ -495,10 +495,10 @@ const actionButtonClass =
                   :key="size"
                   type="button"
                   :aria-pressed="preferences.perPage.value === size ? 'true' : 'false'"
-                  class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   :class="
                     preferences.perPage.value === size
-                      ? 'bg-indigo-600 text-white shadow-sm'
+                      ? 'bg-primary-600 text-white shadow-sm'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   "
                   @click="selectPerPage(size)"
@@ -514,11 +514,11 @@ const actionButtonClass =
 
     <div
       v-if="selectable && selectedIds.length"
-      class="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-indigo-50 px-4 py-2.5 ring-1 ring-indigo-100"
+      class="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-primary-50 px-4 py-2.5 ring-1 ring-primary-100"
       role="region"
       aria-label="Hromadné akce"
     >
-      <span class="text-sm font-semibold text-indigo-900" aria-live="polite">
+      <span class="text-sm font-semibold text-primary-900" aria-live="polite">
         {{ bulkLabel(selectedIds.length) }}
       </span>
       <div class="flex items-center gap-2">
@@ -541,9 +541,7 @@ const actionButtonClass =
         >
           <div
             :class="
-              compact
-                ? 'overflow-clip'
-                : 'overflow-clip rounded-2xl bg-white shadow-sm ring-1 ring-slate-200'
+              compact ? 'overflow-clip' : 'overflow-clip rounded-xl bg-white ring-1 ring-slate-200'
             "
           >
             <table
@@ -563,7 +561,7 @@ const actionButtonClass =
                       :indeterminate="somePageSelected"
                       :disabled="!hasRows"
                       aria-label="Vybrat vše na stránce"
-                      class="size-4 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      class="size-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
                       @change="toggleSelectAll"
                     />
                   </th>
@@ -583,19 +581,19 @@ const actionButtonClass =
                     <button
                       v-if="column.sortable"
                       type="button"
-                      class="group flex w-full items-center py-3.5 pl-4 pr-3 text-left uppercase transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-500 sm:pl-6"
+                      class="group flex w-full items-center py-3.5 pl-4 pr-3 text-left transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 sm:pl-6"
                       @click="$emit('update-sort', column.key)"
                     >
                       <span>{{ column.name }}</span>
                       <span class="ml-2 flex-none rounded text-slate-400 group-hover:bg-slate-200">
                         <ChevronUpIcon
                           v-if="sortState(column) === 'asc'"
-                          class="size-4 text-indigo-600"
+                          class="size-4 text-primary-600"
                           aria-hidden="true"
                         />
                         <ChevronDownIcon
                           v-else-if="sortState(column) === 'desc'"
-                          class="size-4 text-indigo-600"
+                          class="size-4 text-primary-600"
                           aria-hidden="true"
                         />
                         <ChevronUpDownIcon
@@ -624,7 +622,7 @@ const actionButtonClass =
                     v-for="(item, key) in rows"
                     :key="item.id ?? key"
                     :class="[
-                      selectable && isSelected(item.id) ? 'bg-indigo-50/40' : '',
+                      selectable && isSelected(item.id) ? 'bg-primary-50/40' : '',
                       'transition-colors hover:bg-slate-50/50',
                     ]"
                   >
@@ -636,7 +634,7 @@ const actionButtonClass =
                         type="checkbox"
                         :checked="isSelected(item.id)"
                         :aria-label="`Vybrat položku ${item.name ?? item.id}`"
-                        class="size-4 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        class="size-4 cursor-pointer rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                         @change="toggleSelected(item.id)"
                       />
                     </td>
@@ -736,7 +734,7 @@ const actionButtonClass =
                         v-else-if="column.type === 'link'"
                         :to="item[column.key]"
                         :target="column.target"
-                        class="text-indigo-600 transition-colors hover:text-indigo-500 hover:underline"
+                        class="text-primary-600 transition-colors hover:text-primary-500 hover:underline"
                       >
                         {{ item[column.key] }}
                       </NuxtLink>
@@ -744,7 +742,7 @@ const actionButtonClass =
                         v-else-if="column.type === 'external_link'"
                         :href="item[column.key]"
                         target="_blank"
-                        class="text-indigo-600 transition-colors hover:text-indigo-500 hover:underline"
+                        class="text-primary-600 transition-colors hover:text-primary-500 hover:underline"
                       >
                         {{ item[column.key] }}
                       </a>
@@ -764,7 +762,7 @@ const actionButtonClass =
                               (action.type === 'edit' && slug === '')
                             "
                             type="button"
-                            :class="[actionButtonClass, 'hover:text-indigo-600']"
+                            :class="[actionButtonClass, 'hover:text-primary-600']"
                             title="Zobrazit detail"
                             aria-label="Zobrazit detail"
                             @click="redirect(item.id, action)"
@@ -786,7 +784,7 @@ const actionButtonClass =
                           <button
                             v-if="action.type === 'copy'"
                             type="button"
-                            :class="[actionButtonClass, 'hover:text-indigo-600']"
+                            :class="[actionButtonClass, 'hover:text-primary-600']"
                             title="Kopírovat"
                             aria-label="Kopírovat do schránky"
                             @click="copyToClipboard(item, action.key)"
@@ -797,7 +795,7 @@ const actionButtonClass =
                           <button
                             v-if="action.type === 'replicate'"
                             type="button"
-                            :class="[actionButtonClass, 'hover:text-indigo-600']"
+                            :class="[actionButtonClass, 'hover:text-primary-600']"
                             title="Duplikovat"
                             aria-label="Duplikovat"
                             @click="emit('replicate', item.id)"
@@ -921,7 +919,7 @@ const actionButtonClass =
                         <NuxtLink
                           v-if="addLink"
                           :to="addLink"
-                          class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                          class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
                         >
                           <PlusIcon class="mr-1.5 size-4" aria-hidden="true" />
                           {{ addLabel || 'Přidat' }}

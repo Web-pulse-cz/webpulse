@@ -362,13 +362,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- Info tab -->
@@ -378,7 +378,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <DocumentIcon class="size-5" />
                 </div>
@@ -465,9 +465,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             />
 
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status"
@@ -479,16 +477,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </LayoutContainer>
 
             <LayoutContainer v-if="item.code" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Kód</LayoutTitle
-              >
-              <p class="mt-2 text-lg font-bold text-indigo-600">{{ item.code }}</p>
+              <LayoutTitle class="text-sm text-slate-400">Kód</LayoutTitle>
+              <p class="mt-2 text-lg font-bold text-primary-600">{{ item.code }}</p>
             </LayoutContainer>
 
             <LayoutContainer v-if="item.id && route.params.id !== 'pridat'" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Akce</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Akce</LayoutTitle>
               <div class="mt-4 space-y-2">
                 <button
                   v-if="item.status === 'draft' || item.status === 'sent'"
@@ -516,7 +510,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <NuxtLink
                   v-if="item.invoice_id"
                   :to="'/faktury/' + item.invoice_id"
-                  class="block w-full rounded-lg bg-indigo-600 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-indigo-500"
+                  class="block w-full rounded-lg bg-primary-600 px-4 py-2 text-center text-sm font-medium text-white transition hover:bg-primary-500"
                 >
                   Zobrazit fakturu
                 </NuxtLink>
@@ -524,9 +518,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </LayoutContainer>
 
             <LayoutContainer v-if="item.total_with_vat" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Celkem</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Celkem</LayoutTitle>
               <div class="mt-2 space-y-1 text-sm">
                 <div class="flex justify-between">
                   <span class="text-slate-500">Bez DPH</span>
@@ -538,7 +530,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </div>
                 <div class="flex justify-between border-t border-slate-200 pt-1">
                   <span class="font-bold text-slate-900">S DPH</span>
-                  <span class="font-bold text-indigo-600">{{ item.total_with_vat }}</span>
+                  <span class="font-bold text-primary-600">{{ item.total_with_vat }}</span>
                 </div>
               </div>
             </LayoutContainer>
@@ -556,7 +548,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutTitle class="!mb-0">Položky nabídky</LayoutTitle>
             <button
               type="button"
-              class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+              class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500"
               @click="addItem"
             >
               Přidat položku
@@ -635,7 +627,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <LayoutContainer>
           <div class="mb-6 flex items-center gap-3">
             <div
-              class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+              class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
             >
               <FolderIcon class="size-5" />
             </div>
@@ -670,7 +662,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <button
                 type="button"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                 @click="downloadFile(file.id)"
               >
                 Stáhnout
@@ -696,7 +688,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showAcceptDialog = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="text-lg font-bold text-slate-900">Přijmout nabídku</h3>
             <p class="mt-2 text-sm text-slate-500">
               Vyberte typ dokladu, který se vytvoří z této nabídky:
@@ -706,7 +698,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition"
                 :class="
                   acceptDocumentType === 'invoice'
-                    ? 'border-indigo-500 bg-indigo-50'
+                    ? 'border-primary-500 bg-primary-50'
                     : 'border-slate-200'
                 "
               >
@@ -714,7 +706,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   v-model="acceptDocumentType"
                   type="radio"
                   value="invoice"
-                  class="text-indigo-600"
+                  class="text-primary-600"
                 />
                 <span class="text-sm font-medium">Faktura</span>
               </label>
@@ -722,7 +714,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition"
                 :class="
                   acceptDocumentType === 'proforma'
-                    ? 'border-indigo-500 bg-indigo-50'
+                    ? 'border-primary-500 bg-primary-50'
                     : 'border-slate-200'
                 "
               >
@@ -730,7 +722,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   v-model="acceptDocumentType"
                   type="radio"
                   value="proforma"
-                  class="text-indigo-600"
+                  class="text-primary-600"
                 />
                 <span class="text-sm font-medium">Proforma faktura</span>
               </label>

@@ -308,13 +308,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -323,7 +323,7 @@ definePageMeta({
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <DocumentIcon class="size-5" />
                 </div>
@@ -413,9 +413,7 @@ definePageMeta({
 
           <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status"
@@ -443,7 +441,7 @@ definePageMeta({
           <div class="mb-6 flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <ListBulletIcon class="size-5" />
               </div>
@@ -451,7 +449,7 @@ definePageMeta({
             </div>
             <button
               type="button"
-              class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+              class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-primary-500"
               @click="addItem"
             >
               Přidat položku
@@ -560,7 +558,7 @@ definePageMeta({
         <LayoutContainer>
           <div class="mb-6 flex items-center gap-3">
             <div
-              class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+              class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
             >
               <DocumentIcon class="size-5" />
             </div>
@@ -595,7 +593,7 @@ definePageMeta({
               </div>
               <button
                 type="button"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                 @click="downloadFile(file.id)"
               >
                 Stáhnout

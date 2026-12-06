@@ -158,12 +158,12 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-8">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-8">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-40 rounded bg-slate-100"></div>
       </div>
-      <div class="h-80 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-4"></div>
+      <div class="h-80 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-4"></div>
     </div>
 
     <Form v-else ref="formRef" @submit="() => saveItem(false)">

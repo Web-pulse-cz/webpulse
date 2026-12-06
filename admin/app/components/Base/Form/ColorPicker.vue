@@ -92,7 +92,7 @@ watchEffect(() => {
             disabled
               ? 'cursor-not-allowed bg-slate-100 opacity-75'
               : 'cursor-pointer bg-white hover:border-slate-400',
-            'relative w-full rounded-xl py-2.5 pl-4 pr-10 text-left text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500',
+            'relative w-full rounded-xl py-2.5 pl-4 pr-10 text-left text-sm text-slate-900 ring-1 ring-inset ring-slate-300 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500',
           ]"
         >
           <span class="block truncate">
@@ -114,7 +114,7 @@ watchEffect(() => {
           leave-to-class="transform scale-95 opacity-0 translate-y-1"
         >
           <ListboxOptions
-            class="absolute z-50 mt-2 max-h-60 w-full overflow-auto rounded-2xl bg-white p-1.5 text-base shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none sm:text-sm"
+            class="absolute z-50 mt-2 max-h-60 w-full overflow-auto rounded-xl bg-white p-1.5 text-base shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none sm:text-sm"
           >
             <ListboxOption
               v-for="(option, index) in options"

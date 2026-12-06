@@ -205,13 +205,13 @@ const segmentClass = (active: boolean) =>
             leave-to="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           >
             <DialogPanel
-              class="relative w-full transform overflow-hidden rounded-2xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:max-w-2xl sm:p-8"
+              class="relative w-full transform overflow-hidden rounded-xl bg-white p-6 text-left shadow-2xl shadow-slate-200/50 transition-all sm:my-8 sm:max-w-2xl sm:p-8"
             >
               <form @submit.prevent="save">
                 <div class="mb-6 flex items-center gap-3">
                   <div
                     class="flex size-10 items-center justify-center rounded-xl"
-                    :class="isRemove ? 'bg-red-50 text-red-600' : 'bg-indigo-50 text-indigo-600'"
+                    :class="isRemove ? 'bg-red-50 text-red-600' : 'bg-primary-50 text-primary-600'"
                   >
                     <UserMinusIcon v-if="isRemove" class="size-6" />
                     <UserPlusIcon v-else class="size-6" />
@@ -339,7 +339,7 @@ const segmentClass = (active: boolean) =>
                     <span
                       v-else
                       class="font-bold"
-                      :class="isRemove ? 'text-red-600' : 'text-indigo-600'"
+                      :class="isRemove ? 'text-red-600' : 'text-primary-600'"
                       >{{ matchCount ?? '–' }}</span
                     >
                     {{ isRemove ? 'kontaktů v seznamu' : 'nových kontaktů' }}

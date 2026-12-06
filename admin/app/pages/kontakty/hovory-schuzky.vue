@@ -80,11 +80,9 @@ definePageMeta({
           </div>
           <LayoutTitle class="!mb-0">Dnes kontaktovat (Hovory)</LayoutTitle>
         </div>
-        <div
-          class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400"
-        >
+        <div class="flex items-center gap-1 text-[10px] font-bold text-slate-400">
           Celkem:
-          <span class="text-sm/none font-black text-indigo-600">{{
+          <span class="text-sm/none font-bold text-primary-600">{{
             dashboard.contactsToCall?.length || 0
           }}</span>
         </div>
@@ -108,7 +106,7 @@ definePageMeta({
     <LayoutContainer>
       <div class="mb-8 flex items-center gap-3">
         <div
-          class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
         >
           <CalendarDaysIcon class="size-5" />
         </div>

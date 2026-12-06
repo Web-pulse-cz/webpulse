@@ -90,7 +90,7 @@ function initials(name: string): string {
         <template v-for="player in slot.players" :key="player.id">
           <div class="flex flex-col items-center">
             <div
-              class="flex size-12 items-center justify-center rounded-full bg-white text-sm font-extrabold text-slate-600 shadow-sm ring-2"
+              class="flex size-12 items-center justify-center rounded-full bg-white text-sm font-bold text-slate-600 shadow-sm ring-2"
               :class="meta[slot.place]?.ring"
             >
               {{ initials(player.player_name) }}
@@ -111,7 +111,7 @@ function initials(name: string): string {
         :class="[meta[slot.place]?.block, meta[slot.place]?.height]"
       >
         <span
-          class="inline-flex size-7 items-center justify-center rounded-full text-xs font-extrabold ring-1 ring-inset"
+          class="inline-flex size-7 items-center justify-center rounded-full text-xs font-bold ring-1 ring-inset"
           :class="meta[slot.place]?.badge"
         >
           {{ slot.place }}

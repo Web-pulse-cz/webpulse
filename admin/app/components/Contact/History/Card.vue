@@ -41,7 +41,7 @@ const getIconBgColor = (type: string) => {
     case 'call':
       return 'bg-emerald-100 text-emerald-600';
     case 'email':
-      return 'bg-indigo-100 text-indigo-600';
+      return 'bg-primary-100 text-primary-600';
     case 'activity':
       return 'bg-sky-100 text-sky-600';
     default:
@@ -62,7 +62,7 @@ const getIconBgColor = (type: string) => {
     </div>
 
     <div
-      class="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md"
+      class="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md"
     >
       <div class="mb-4 flex items-start justify-between gap-4">
         <div class="flex gap-4">
@@ -85,7 +85,7 @@ const getIconBgColor = (type: string) => {
               <PropsBadge
                 v-if="history.activity"
                 :color="history.activity.color"
-                class="!px-2.5 !py-0.5 text-[11px] font-bold uppercase tracking-wide"
+                class="!px-2.5 !py-0.5 text-[11px] font-bold tracking-wide"
               >
                 {{ history.activity.name }}
               </PropsBadge>
@@ -104,7 +104,7 @@ const getIconBgColor = (type: string) => {
           <button
             v-if="history.origin === 'user'"
             type="button"
-            class="rounded-full p-2 text-slate-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            class="rounded-full p-2 text-slate-400 transition-colors hover:bg-primary-50 hover:text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500"
             title="Upravit"
             @click="emit('edit-history', history)"
           >

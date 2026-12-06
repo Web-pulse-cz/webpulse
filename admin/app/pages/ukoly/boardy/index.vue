@@ -126,7 +126,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       <div
         v-for="board in boards"
         :key="board.id"
-        class="cursor-pointer rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md"
+        class="cursor-pointer rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md"
         @click="openEdit(board)"
       >
         <div class="mb-3 flex items-center justify-between">
@@ -157,7 +157,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
       <!-- Add card -->
       <div
-        class="flex cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 p-8 transition hover:border-indigo-300 hover:bg-indigo-50/30"
+        class="flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-slate-200 p-8 transition hover:border-primary-300 hover:bg-primary-50/30"
         @click="openNew"
       >
         <div class="text-center">
@@ -182,7 +182,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
           @click.self="showForm = false"
         >
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+          <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <h3 class="mb-4 text-lg font-bold text-slate-900">
               {{ editingBoard.id ? 'Upravit board' : 'Nový board' }}
             </h3>
@@ -221,7 +221,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </button>
                 <button
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+                  class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500"
                   @click="saveBoard"
                 >
                   Uložit

@@ -293,13 +293,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
@@ -308,7 +308,7 @@ definePageMeta({
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <UserIcon class="size-5" />
                 </div>
@@ -382,9 +382,7 @@ definePageMeta({
 
           <div class="col-span-1 space-y-6 lg:sticky lg:top-24 lg:col-span-3">
             <LayoutContainer v-if="item.synced_at" class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Fakturoid</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Fakturoid</LayoutTitle>
               <div class="mt-2 text-xs text-slate-500">
                 <p>ID: {{ item.fakturoid_id || '—' }}</p>
                 <p class="mt-1">
@@ -524,7 +522,7 @@ definePageMeta({
         <LayoutContainer>
           <div class="mb-6 flex items-center gap-3">
             <div
-              class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+              class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
             >
               <DocumentTextIcon class="size-5" />
             </div>
@@ -538,11 +536,11 @@ definePageMeta({
               v-for="inv in clientInvoices"
               :key="inv.id"
               :to="'/faktury/' + inv.id"
-              class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:ring-1 hover:ring-indigo-200"
+              class="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:ring-1 hover:ring-primary-200"
             >
               <div class="flex items-center gap-4">
                 <div
-                  class="flex size-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <BanknotesIcon class="size-5" />
                 </div>
@@ -586,7 +584,7 @@ definePageMeta({
         <LayoutContainer>
           <div class="mb-6 flex items-center gap-3">
             <div
-              class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+              class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
             >
               <FolderIcon class="size-5" />
             </div>
@@ -648,7 +646,7 @@ definePageMeta({
                 <button
                   v-if="offer.files?.length"
                   type="button"
-                  class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-indigo-500"
+                  class="rounded-lg bg-primary-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-primary-500"
                   @click="downloadClientPriceOfferFile(offer)"
                 >
                   Stáhnout PDF

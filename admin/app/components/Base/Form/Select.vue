@@ -66,7 +66,7 @@ defineProps({
         :disabled="disabled"
         :autofocus="false"
         :class="[
-          'block w-full rounded-xl border-0 py-2.5 pl-4 pr-10 text-sm shadow-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500',
+          'block w-full rounded-lg border-0 py-2.5 pl-4 pr-10 text-sm ring-1 ring-inset transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500',
           disabled
             ? theme === 'dark'
               ? 'cursor-not-allowed bg-zinc-900/50 text-zinc-500 ring-zinc-800'
@@ -86,6 +86,6 @@ defineProps({
       </select>
     </Field>
 
-    <ErrorMessage :name="name" class="mt-1.5 block text-xs font-medium text-red-500" />
+    <ErrorMessage :name="name" class="mt-1.5 block text-[13px] text-red-600" />
   </div>
 </template>

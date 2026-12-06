@@ -45,9 +45,9 @@ const hasPlayers = computed(() => props.players.length > 0);
 </script>
 
 <template>
-  <div class="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+  <div class="overflow-x-auto rounded-xl ring-1 ring-slate-200">
     <table class="w-full min-w-[900px] text-left text-sm">
-      <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+      <thead class="bg-slate-50 text-xs tracking-wide text-slate-500">
         <tr>
           <th class="px-4 py-3">Hráč</th>
           <th class="px-4 py-3 text-center">Odehráno her</th>
@@ -114,7 +114,7 @@ const hasPlayers = computed(() => props.players.length > 0);
           </td>
           <td
             v-if="showRecommendedHandicap"
-            class="px-4 py-3 text-center font-semibold tabular-nums text-indigo-600"
+            class="px-4 py-3 text-center font-semibold tabular-nums text-primary-600"
           >
             {{ player.recommended_handicap ?? '—' }}
           </td>

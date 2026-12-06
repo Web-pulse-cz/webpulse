@@ -119,14 +119,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
   <div class="space-y-6" @click="onRuleTextClick">
     <LayoutHeader :title="pageTitle" :breadcrumbs="breadcrumbs" slug="games" />
 
-    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+    <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-start gap-3">
           <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50">
             <ScaleIcon class="size-6 text-emerald-600" />
           </div>
           <div>
-            <p class="text-sm font-extrabold text-slate-900">{{ rulesData.docTitle }}</p>
+            <p class="text-sm font-bold text-slate-900">{{ rulesData.docTitle }}</p>
             <p class="mt-0.5 text-xs text-slate-500">{{ rulesData.docMeta?.[0] }}</p>
           </div>
         </div>
@@ -162,10 +162,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
       </div>
     </div>
 
-    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-      <div
-        class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400"
-      >
+    <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+      <div class="mb-4 flex items-center gap-2 text-xs font-bold text-slate-400">
         <BookOpenIcon class="size-4" />
         Pravidla hry (800–813)
       </div>
@@ -185,7 +183,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           >
             <span class="flex items-center gap-3">
               <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-emerald-600 ring-1 ring-slate-200"
+                class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-emerald-600 ring-1 ring-slate-200"
               >
                 {{ section.id }}
               </span>
@@ -206,10 +204,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
       </div>
     </div>
 
-    <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-      <div
-        class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400"
-      >
+    <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+      <div class="mb-4 flex items-center gap-2 text-xs font-bold text-slate-400">
         <BookOpenIcon class="size-4" />
         Přílohy
       </div>
@@ -229,7 +225,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           >
             <span class="flex items-center gap-3">
               <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-emerald-600 ring-1 ring-slate-200"
+                class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-xs font-bold text-emerald-600 ring-1 ring-slate-200"
               >
                 {{ section.id }}
               </span>
@@ -251,7 +247,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     </div>
 
     <div
-      class="flex items-start gap-3 rounded-2xl bg-amber-50 p-5 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-100"
+      class="flex items-start gap-3 rounded-xl bg-amber-50 p-5 text-xs leading-relaxed text-amber-800 ring-1 ring-amber-100"
     >
       <InformationCircleIcon class="mt-0.5 size-5 shrink-0 text-amber-500" />
       <p>{{ rulesData.closingNote }}</p>

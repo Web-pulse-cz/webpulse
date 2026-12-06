@@ -193,13 +193,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem()">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -207,7 +207,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <ClockIcon class="size-5" />
               </div>
@@ -255,13 +255,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm transition-colors"
                   :class="
                     item.working_days.includes(day.value)
-                      ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
+                      ? 'border-primary-200 bg-primary-50 text-primary-700'
                       : 'text-slate-600 hover:bg-slate-50'
                   "
                 >
                   <input
                     type="checkbox"
-                    class="rounded text-indigo-600"
+                    class="rounded text-primary-600"
                     :checked="item.working_days.includes(day.value)"
                     @change="toggleWorkingDay(day.value)"
                   />
@@ -291,7 +291,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <button
                 type="button"
-                class="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-medium text-white hover:bg-indigo-500"
+                class="flex items-center gap-1 rounded-lg bg-primary-600 px-3 py-2 text-xs font-medium text-white hover:bg-primary-500"
                 @click="addException"
               >
                 <PlusIcon class="size-4" />
@@ -315,7 +315,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <input
                       v-model="exception.date"
                       type="date"
-                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:ring-primary-500"
                     />
                   </div>
                   <div class="sm:col-span-3">
@@ -323,7 +323,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                       <input
                         v-model="exception.is_closed"
                         type="checkbox"
-                        class="rounded text-indigo-600"
+                        class="rounded text-primary-600"
                       />
                       Zavřeno celý den
                     </label>
@@ -337,7 +337,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                       type="text"
                       :disabled="exception.is_closed"
                       placeholder="09:00, 10:30, 13:00"
-                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500 disabled:bg-slate-50 disabled:text-slate-400"
+                      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:ring-primary-500 disabled:bg-slate-50 disabled:text-slate-400"
                     />
                   </div>
                   <div class="flex justify-end sm:col-span-1">
@@ -358,9 +358,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
         <div class="col-span-1 lg:sticky lg:top-8 lg:col-span-3">
           <LayoutContainer class="!py-6">
-            <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400">
-              Souhrn
-            </LayoutTitle>
+            <LayoutTitle class="text-sm text-slate-400"> Souhrn </LayoutTitle>
             <p class="mt-4 text-sm text-slate-600">
               Nastavení určuje, jaké termíny se zákazníkům nabízí v rezervačním widgetu pro tuto
               službu. Sloty se počítají dynamicky podle pracovní doby, délky slotu, pauzy a

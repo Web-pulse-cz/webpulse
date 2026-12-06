@@ -197,13 +197,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <!-- Osobní údaje -->
@@ -213,7 +213,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <LayoutContainer>
               <div class="mb-6 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <UserIcon class="size-5" />
                 </div>
@@ -313,9 +313,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               :allow-translations="false"
             />
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Stav</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Stav</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.status"
@@ -326,9 +324,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Skupina</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Skupina</LayoutTitle>
               <div class="mt-4">
                 <BaseFormSelect
                   v-model="item.customer_group_id"
@@ -339,9 +335,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Hodnocení</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Hodnocení</LayoutTitle>
               <div class="mt-3 flex gap-1">
                 <button
                   v-for="star in 5"
@@ -361,9 +355,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
             </LayoutContainer>
             <LayoutContainer class="!py-6">
-              <LayoutTitle class="text-sm uppercase tracking-widest text-slate-400"
-                >Poznámka</LayoutTitle
-              >
+              <LayoutTitle class="text-sm text-slate-400">Poznámka</LayoutTitle>
               <BaseFormTextarea v-model="item.note" label="" name="note" rows="3" class="mt-2" />
             </LayoutContainer>
           </div>
@@ -434,7 +426,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-sm font-bold text-indigo-600">{{ v.code }}</span>
+                    <span class="font-mono text-sm font-bold text-primary-600">{{ v.code }}</span>
                     <span class="text-sm font-medium text-slate-900">{{ v.name }}</span>
                   </div>
                   <p class="text-xs text-slate-400">Použito: {{ v.times_used }}x</p>

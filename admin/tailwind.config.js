@@ -33,6 +33,10 @@ export default {
         },
         border: token('border'),
 
+        // Neutrály Web Pulse: přepisují Tailwind slate, takže stávající třídy slate-* dostanou novou paletu.
+        // Hodnoty v CSS proměnných (style.css :root), aby šly upravit na jednom místě.
+        slate: scale('neutral'),
+
         // --- Legacy colors ---
         // @deprecated — keep for backwards compatibility only, do not use in new code.
         // Prefer semantic tokens above or plain Tailwind palette (indigo/slate/emerald/red/amber).
@@ -51,6 +55,10 @@ export default {
         grayDark: '#111827',
         grayCustom: '#6b7280',
         grayLight: '#d1d5db',
+      },
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         xxs: '0.625rem', // 10px

@@ -24,7 +24,7 @@ function onCardClick(event: MouseEvent) {
 
 <template>
   <div
-    class="group flex h-full flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-100 transition"
+    class="group flex h-full flex-col rounded-xl bg-white p-6 ring-1 ring-slate-100 transition"
     :class="
       link
         ? 'cursor-pointer focus-within:ring-slate-200 hover:-translate-y-0.5 hover:shadow-sm hover:ring-slate-200'
@@ -53,7 +53,7 @@ function onCardClick(event: MouseEvent) {
       </component>
       <div v-if="count !== undefined" class="label-caps flex items-baseline gap-1 text-slate-400">
         Celkem:
-        <span class="text-sm/none font-black" :class="colorClasses[color]?.count">{{
+        <span class="text-sm/none font-bold" :class="colorClasses[color]?.count">{{
           count || 0
         }}</span>
       </div>

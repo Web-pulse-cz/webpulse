@@ -2,12 +2,14 @@
 import { MenuItems } from '@headlessui/vue';
 
 // Shared header dropdown panel (Headless UI <Menu> child): transition + styled <MenuItems>.
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /** Tailwind width class of the panel. */
     width?: string;
+    /** Which edge the panel aligns to (header = right, sidebar = left). */
+    align?: 'left' | 'right';
   }>(),
-  { width: 'w-56' },
+  { width: 'w-56', align: 'right' },
 );
 </script>
 
@@ -21,8 +23,11 @@ withDefaults(
     leave-to-class="transform opacity-0 scale-95 translate-y-1"
   >
     <MenuItems
-      class="absolute right-0 z-10 mt-3 origin-top-right rounded-2xl bg-white p-1.5 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 focus:outline-none"
-      :class="width"
+      class="absolute z-10 mt-2 rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200 focus:outline-none"
+      :class="[
+        width,
+        props.align === 'left' ? 'left-0 origin-top-left' : 'right-0 origin-top-right',
+      ]"
     >
       <slot />
     </MenuItems>

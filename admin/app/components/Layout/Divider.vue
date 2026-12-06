@@ -5,9 +5,7 @@
     </div>
 
     <div class="relative flex justify-center">
-      <span
-        class="select-none bg-white px-4 text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400"
-      >
+      <span class="select-none bg-white px-4 text-xs font-medium text-slate-500">
         <slot />
       </span>
     </div>

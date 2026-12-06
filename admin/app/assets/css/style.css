@@ -8,37 +8,63 @@
  */
 @layer base {
   :root {
-    --color-primary-50: 238 242 255;
-    --color-primary-100: 224 231 255;
-    --color-primary-200: 199 210 254;
-    --color-primary-300: 165 180 252;
-    --color-primary-400: 129 140 248;
-    --color-primary-500: 99 102 241;
-    --color-primary-600: 79 70 229;
-    --color-primary-700: 67 56 202;
-    --color-primary-800: 55 48 163;
-    --color-primary-900: 49 46 129;
-    --color-primary-950: 30 27 75;
+    /* Akcent Web Pulse – #2F5BEA (600) */
+    --color-primary-50: 238 243 255;
+    --color-primary-100: 221 230 255;
+    --color-primary-200: 194 210 254;
+    --color-primary-300: 154 180 252;
+    --color-primary-400: 107 142 247;
+    --color-primary-500: 69 112 240;
+    --color-primary-600: 47 91 234;
+    --color-primary-700: 35 71 201;
+    --color-primary-800: 33 60 162;
+    --color-primary-900: 33 56 128;
+    --color-primary-950: 24 34 77;
 
-    --color-background: 248 250 252; /* slate-50 */
-    --color-foreground: 15 23 42; /* slate-900 */
-    --color-surface: 255 255 255; /* white */
-    --color-surface-subtle: 241 245 249; /* slate-100 */
-    --color-surface-inverted: 15 23 42; /* slate-900 */
-    --color-muted: 241 245 249; /* slate-100 */
-    --color-muted-foreground: 100 116 139; /* slate-500 */
-    --color-border: 226 232 240; /* slate-200 */
+    /* Neutrály (přepisují Tailwind slate) – teplejší šedá, 400 a výš drží kontrast textu na bílé */
+    --color-neutral-50: 249 250 251;
+    --color-neutral-100: 242 244 247;
+    --color-neutral-200: 228 231 236;
+    --color-neutral-300: 208 213 221;
+    --color-neutral-400: 123 130 144;
+    --color-neutral-500: 91 98 112;
+    --color-neutral-600: 74 80 92;
+    --color-neutral-700: 61 67 79;
+    --color-neutral-800: 38 42 51;
+    --color-neutral-900: 22 24 29;
+    --color-neutral-950: 12 14 18;
+
+    --color-background: 246 247 249;
+    --color-foreground: 22 24 29;
+    --color-surface: 255 255 255;
+    --color-surface-subtle: 242 244 247;
+    --color-surface-inverted: 22 24 29;
+    --color-muted: 242 244 247;
+    --color-muted-foreground: 91 98 112;
+    --color-border: 228 231 236;
   }
 
   body,
   html {
-    @apply min-h-dvh bg-background;
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
 @layer components {
+  /* Dřív verzálky 11px; nově běžný malý popisek (název třídy zůstává kvůli kompatibilitě). */
   .label-caps {
-    @apply text-[11px] font-semibold uppercase tracking-wider;
+    @apply text-xs font-medium;
+  }
+
+  .font-display {
+    letter-spacing: -0.01em;
   }
 }
 

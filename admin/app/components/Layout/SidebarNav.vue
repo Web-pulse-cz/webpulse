@@ -195,13 +195,16 @@ onBeforeUnmount(cancelClose);
 // Shared classes
 // ---------------------------------------------------------------------------
 const itemBase =
-  'group flex w-full items-center rounded-xl p-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400';
+  'group flex w-full items-center rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500';
 
 function itemClass(item: MenuLinkItem): string[] {
   return [
-    item.current
-      ? 'bg-zinc-800 text-white shadow-sm ring-1 ring-white/10'
-      : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-white',
+    // Rozbalený rodič s aktivní podpoložkou jen ztuční; podklad má aktivní odkaz.
+    item.current && item.submenu && !props.collapsed
+      ? 'font-semibold text-slate-900 hover:bg-slate-100'
+      : item.current
+        ? 'bg-primary-50 font-semibold text-primary-700'
+        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
     props.collapsed ? 'justify-center' : 'gap-x-3',
     itemBase,
   ];
@@ -209,25 +212,27 @@ function itemClass(item: MenuLinkItem): string[] {
 
 function iconClass(active: boolean): string[] {
   return [
-    active ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-300',
+    active ? 'text-primary-600' : 'text-slate-500 group-hover:text-slate-700',
     'size-5 shrink-0 transition-colors',
   ];
 }
 
 function subItemClass(active: boolean): string[] {
   return [
-    active ? 'bg-zinc-800/80 text-white' : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-white',
-    'group flex w-full items-center gap-x-3 rounded-lg p-2 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400',
+    active
+      ? 'bg-primary-50 font-semibold text-primary-700'
+      : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+    'group flex w-full items-center gap-x-3 rounded-lg px-2.5 py-1.5 text-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
   ];
 }
 </script>
 
 <template>
   <nav class="flex flex-1 flex-col" aria-label="Hlavní menu">
-    <div v-if="showFilter && !collapsed" class="relative mb-6">
+    <div v-if="showFilter && !collapsed" class="relative mb-5">
       <label :for="`${idPrefix}-menu-filter`" class="sr-only">Hledat v menu</label>
       <MagnifyingGlassIcon
-        class="pointer-events-none absolute inset-y-0 left-3 h-full w-4 text-zinc-500"
+        class="pointer-events-none absolute inset-y-0 left-3 h-full w-4 text-slate-500"
         aria-hidden="true"
       />
       <input
@@ -236,13 +241,13 @@ function subItemClass(active: boolean): string[] {
         type="text"
         autocomplete="off"
         placeholder="Hledat v menu"
-        class="block w-full rounded-xl border-0 bg-zinc-900 py-2 pl-9 pr-8 text-sm text-zinc-100 ring-1 ring-white/10 placeholder:text-zinc-500 focus:ring-2 focus:ring-primary-500"
+        class="block w-full rounded-lg border-0 bg-slate-100 py-2 pl-9 pr-8 text-sm text-slate-900 ring-1 ring-transparent placeholder:text-slate-500 focus:bg-white focus:ring-2 focus:ring-primary-500"
         @keydown.esc.prevent="filter = ''"
       />
       <button
         v-if="filter"
         type="button"
-        class="absolute inset-y-0 right-1.5 my-auto flex size-6 items-center justify-center rounded-md text-zinc-500 hover:text-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+        class="absolute inset-y-0 right-1.5 my-auto flex size-6 items-center justify-center rounded-md text-slate-500 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
         @click="filter = ''"
       >
         <span class="sr-only">Vymazat hledání v menu</span>
@@ -250,17 +255,17 @@ function subItemClass(active: boolean): string[] {
       </button>
     </div>
 
-    <p v-if="isFiltering && displayedSections.length === 0" class="px-1 text-sm text-zinc-500">
+    <p v-if="isFiltering && displayedSections.length === 0" class="px-1 text-sm text-slate-500">
       Nic nenalezeno.
     </p>
 
-    <ul role="list" class="flex flex-1 flex-col gap-y-6">
+    <ul role="list" class="flex flex-1 flex-col gap-y-5">
       <li v-for="group in displayedSections" :key="group.key">
         <!-- Group header -->
         <button
           v-if="!collapsed"
           type="button"
-          class="label-caps group/header -mx-1 mb-2 flex w-[calc(100%+0.5rem)] items-center justify-between rounded-md px-1 py-1 text-zinc-500 transition-colors hover:text-zinc-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
+          class="label-caps group/header -mx-1 mb-2 flex w-[calc(100%+0.5rem)] items-center justify-between rounded-md px-1 py-1 text-slate-500 transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
           :aria-expanded="!isGroupCollapsed(group.key)"
           :aria-controls="`${idPrefix}-group-${group.key}`"
           @click="toggleGroup(group.key)"
@@ -280,14 +285,14 @@ function subItemClass(active: boolean): string[] {
           />
         </button>
         <div v-else class="mb-3 flex justify-center" aria-hidden="true">
-          <span class="h-px w-6 bg-white/10" />
+          <span class="h-px w-6 bg-slate-200" />
         </div>
 
         <ul
           v-show="!isGroupCollapsed(group.key)"
           :id="`${idPrefix}-group-${group.key}`"
           role="list"
-          class="-mx-2 space-y-1.5"
+          class="-mx-2 space-y-0.5"
         >
           <li v-for="item in group.menu" :key="item.key">
             <!-- Plain link -->
@@ -341,8 +346,8 @@ function subItemClass(active: boolean): string[] {
                 <ChevronRightIcon
                   :class="[
                     isItemOpen(item)
-                      ? 'rotate-90 text-white'
-                      : 'text-zinc-500 group-hover:text-zinc-300',
+                      ? 'rotate-90 text-slate-500'
+                      : 'text-slate-400 group-hover:text-slate-600',
                     'size-4 shrink-0 transition-transform duration-200',
                   ]"
                   aria-hidden="true"
@@ -352,23 +357,16 @@ function subItemClass(active: boolean): string[] {
                 v-show="isItemOpen(item)"
                 :id="`${idPrefix}-sub-${item.key}`"
                 role="list"
-                class="mt-1 space-y-1 px-2"
+                class="mb-1 ml-[1.3rem] mt-0.5 space-y-0.5 border-l border-slate-200 pl-2"
               >
                 <li v-for="subItem in item.submenu" :key="subItem.link || subItem.name">
                   <NuxtLink
                     v-if="subItem.link"
                     :to="subItem.link"
                     :aria-current="subItem.current ? 'page' : undefined"
-                    :class="[...subItemClass(subItem.current), 'pl-10']"
+                    :class="subItemClass(subItem.current)"
                     @click="onNavigate"
                   >
-                    <span
-                      :class="[
-                        subItem.current ? 'bg-primary-500' : 'bg-zinc-700',
-                        'size-1.5 shrink-0 rounded-full',
-                      ]"
-                      aria-hidden="true"
-                    />
                     <span class="truncate">{{ subItem.name }}</span>
                   </NuxtLink>
                 </li>
@@ -392,7 +390,7 @@ function subItemClass(active: boolean): string[] {
           <div
             v-if="flyoutItem"
             ref="flyoutPanel"
-            class="fixed z-[60] w-60 rounded-2xl bg-zinc-900 p-1.5 shadow-2xl ring-1 ring-white/10"
+            class="fixed z-[60] w-60 rounded-xl bg-white p-1.5 shadow-lg ring-1 ring-slate-200"
             :style="{ top: `${flyoutPos.top}px`, left: `${flyoutPos.left}px` }"
             role="menu"
             :aria-label="flyoutItem.name"
@@ -401,7 +399,7 @@ function subItemClass(active: boolean): string[] {
             @focusout="onPanelFocusOut"
             @keydown="onPanelKeydown"
           >
-            <div class="label-caps px-3 pb-1 pt-2 text-zinc-500">{{ flyoutItem.name }}</div>
+            <div class="label-caps px-3 pb-1 pt-2 text-slate-500">{{ flyoutItem.name }}</div>
             <template v-for="subItem in flyoutItem.submenu" :key="subItem.link || subItem.name">
               <NuxtLink
                 v-if="subItem.link"
@@ -416,7 +414,7 @@ function subItemClass(active: boolean): string[] {
               >
                 <span
                   :class="[
-                    subItem.current ? 'bg-primary-500' : 'bg-zinc-700',
+                    subItem.current ? 'bg-primary-500' : 'bg-slate-300',
                     'size-1.5 shrink-0 rounded-full',
                   ]"
                   aria-hidden="true"

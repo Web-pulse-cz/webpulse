@@ -242,13 +242,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -256,7 +256,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <TrophyIcon class="size-5" />
               </div>
@@ -302,7 +302,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <Squares2X2Icon class="size-5" />
               </div>
@@ -324,7 +324,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <LayoutContainer v-if="item.visibility === 'invite'">
             <div class="mb-6 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <UserGroupIcon class="size-5" />
               </div>
@@ -340,7 +340,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               v-model="userSearch"
               type="text"
               placeholder="Hledat uživatele…"
-              class="mb-4 block w-full max-w-sm rounded-xl border-0 px-3 py-2 text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+              class="mb-4 block w-full max-w-sm rounded-xl border-0 px-3 py-2 text-sm shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-primary-500"
             />
 
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -350,7 +350,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 ring-1 transition"
                 :class="
                   item.members.includes(user.id)
-                    ? 'bg-indigo-50 ring-indigo-300'
+                    ? 'bg-primary-50 ring-primary-300'
                     : 'bg-white ring-slate-200 hover:bg-slate-50'
                 "
               >
@@ -358,7 +358,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   v-model="item.members"
                   type="checkbox"
                   :value="user.id"
-                  class="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  class="size-4 rounded border-slate-300 text-primary-600 focus:ring-primary-500"
                 />
                 <span class="min-w-0">
                   <span class="block truncate text-sm font-medium text-slate-800">

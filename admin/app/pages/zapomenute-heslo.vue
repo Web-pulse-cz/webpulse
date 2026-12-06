@@ -39,13 +39,11 @@ async function handleSubmit() {
   <div class="mx-auto w-full max-w-[440px] px-4">
     <div class="mb-10 text-center">
       <div
-        class="mb-6 inline-flex size-14 items-center justify-center rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-100"
+        class="mb-6 inline-flex size-14 items-center justify-center rounded-xl bg-primary-600 shadow-xl shadow-primary-100"
       >
         <EnvelopeIcon class="size-8 text-white" />
       </div>
-      <h1 class="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-        Zapomenuté heslo
-      </h1>
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Zapomenuté heslo</h1>
       <p class="mt-3 text-sm text-slate-500">
         Zadejte svůj e-mail a my vám pošleme odkaz pro obnovení hesla.
       </p>
@@ -72,7 +70,7 @@ async function handleSubmit() {
         </p>
         <NuxtLink
           to="/login"
-          class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700"
+          class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary-600 hover:text-primary-700"
         >
           <ArrowLeftIcon class="size-4" />
           Zpět na přihlášení
@@ -92,13 +90,13 @@ async function handleSubmit() {
 
         <div class="pt-2">
           <BaseButton
-            class="group w-full justify-center rounded-2xl !py-4 shadow-xl shadow-indigo-100 transition-all active:scale-[0.98]"
+            class="group w-full justify-center rounded-xl !py-4 shadow-xl shadow-primary-100 transition-all active:scale-[0.98]"
             type="submit"
             variant="primary"
             size="xl"
             :loading="isSubmitting"
           >
-            <span class="font-bold uppercase tracking-wide">Odeslat odkaz</span>
+            <span class="font-bold tracking-wide">Odeslat odkaz</span>
           </BaseButton>
         </div>
 
@@ -115,13 +113,11 @@ async function handleSubmit() {
     </LayoutContainer>
 
     <div class="mt-12 flex flex-col items-center gap-4 opacity-40">
-      <div
-        class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400"
-      >
+      <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400">
         <span class="size-1.5 rounded-full bg-emerald-500" />
         Zabezpečené rozhraní
       </div>
-      <p class="text-center text-[10px] font-medium uppercase tracking-widest text-slate-400">
+      <p class="text-center text-[10px] font-medium text-slate-400">
         &copy; 2026 Všechna práva vyhrazena.
       </p>
     </div>

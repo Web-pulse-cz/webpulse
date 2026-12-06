@@ -67,15 +67,15 @@ async function handleSubmit() {
   <div class="mx-auto w-full max-w-[440px] px-4">
     <div class="mb-10 text-center">
       <div
-        class="mb-6 inline-flex size-14 items-center justify-center rounded-2xl bg-indigo-600 shadow-xl shadow-indigo-100"
+        class="mb-6 inline-flex size-14 items-center justify-center rounded-xl bg-primary-600 shadow-xl shadow-primary-100"
       >
         <ShieldCheckIcon class="size-8 text-white" />
       </div>
-      <h1 class="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
         Administrace systému
       </h1>
-      <p class="mt-3 text-sm font-medium uppercase tracking-[0.15em] text-slate-500">
-        Core <span class="text-indigo-600">Framework</span> v4.0
+      <p class="mt-3 text-sm font-medium text-slate-500">
+        Core <span class="text-primary-600">Framework</span> v4.0
       </p>
     </div>
 
@@ -111,17 +111,17 @@ async function handleSubmit() {
             <input
               v-model="form.remember"
               type="checkbox"
-              class="size-4 rounded border-slate-300 text-indigo-600 transition-all focus:ring-indigo-500"
+              class="size-4 rounded border-slate-300 text-primary-600 transition-all focus:ring-primary-500"
             />
             <span
-              class="ml-2 text-xs font-bold uppercase tracking-tight text-slate-600 transition-colors group-hover:text-slate-900"
+              class="ml-2 text-xs font-bold tracking-tight text-slate-600 transition-colors group-hover:text-slate-900"
             >
               Trvalé přihlášení
             </span>
           </label>
           <NuxtLink
             to="/zapomenute-heslo"
-            class="text-xs font-bold text-indigo-600 underline decoration-indigo-100 underline-offset-4 hover:text-indigo-700"
+            class="text-xs font-bold text-primary-600 underline decoration-primary-100 underline-offset-4 hover:text-primary-700"
           >
             Zapomenuté heslo?
           </NuxtLink>
@@ -129,13 +129,13 @@ async function handleSubmit() {
 
         <div class="pt-2">
           <BaseButton
-            class="group w-full justify-center rounded-2xl !py-4 shadow-xl shadow-indigo-100 transition-all active:scale-[0.98]"
+            class="group w-full justify-center rounded-xl !py-4 shadow-xl shadow-primary-100 transition-all active:scale-[0.98]"
             type="submit"
             variant="primary"
             size="xl"
             :loading="isSubmitting"
           >
-            <span class="font-bold uppercase tracking-wide">Vstoupit do systému</span>
+            <span class="font-bold tracking-wide">Vstoupit do systému</span>
             <ArrowRightIcon class="ml-2 size-4 transition-transform group-hover:translate-x-1" />
           </BaseButton>
         </div>
@@ -143,13 +143,11 @@ async function handleSubmit() {
     </LayoutContainer>
 
     <div class="mt-12 flex flex-col items-center gap-4 opacity-40">
-      <div
-        class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400"
-      >
+      <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400">
         <span class="size-1.5 rounded-full bg-emerald-500" />
         Zabezpečené rozhraní
       </div>
-      <p class="text-center text-[10px] font-medium uppercase tracking-widest text-slate-400">
+      <p class="text-center text-[10px] font-medium text-slate-400">
         &copy; 2026 Všechna práva vyhrazena.
       </p>
     </div>

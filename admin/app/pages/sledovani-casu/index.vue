@@ -391,7 +391,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     <LayoutHeader :title="pageTitle" :breadcrumbs="breadcrumbs" slug="project_time_entries" />
 
     <!-- Timer bar (always visible) -->
-    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
+    <div class="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center">
         <div class="flex flex-1 flex-col gap-3 sm:flex-row">
           <BaseFormInput
@@ -423,7 +423,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div class="flex items-center justify-between gap-4 sm:justify-end">
           <span
             class="font-mono text-2xl font-bold tabular-nums sm:text-3xl"
-            :class="runningEntry ? 'text-indigo-600' : 'text-slate-300'"
+            :class="runningEntry ? 'text-primary-600' : 'text-slate-300'"
           >
             {{ timerDisplay }}
           </span>
@@ -476,7 +476,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="rounded-full bg-indigo-50 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-600"
+                    class="rounded-full bg-primary-50 px-2 py-0.5 font-mono text-[10px] font-bold text-primary-600"
                     >{{ group.task_code }}</span
                   >
                   <span
@@ -544,7 +544,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="rounded-lg px-3 py-1.5 text-sm font-medium transition"
           :class="
             currentPage === p
-              ? 'bg-indigo-600 text-white'
+              ? 'bg-primary-600 text-white'
               : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
           "
           @click="loadEntries(p)"
@@ -556,9 +556,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
     <!-- ═══ Tab: Filtry a export ═══ -->
     <template v-if="tabs.find((t) => t.current && t.link === '#filtry')">
-      <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <div class="mb-4 flex items-center gap-3">
-          <FunnelIcon class="size-5 text-indigo-600" />
+          <FunnelIcon class="size-5 text-primary-600" />
           <span class="text-sm font-bold text-slate-900">Filtry</span>
         </div>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -592,7 +592,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
         <div class="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
-            class="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
+            class="flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-500"
             @click="loadEntries()"
           >
             <FunnelIcon class="size-4" /> Filtrovat
@@ -631,7 +631,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="rounded-full bg-indigo-50 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-600"
+                    class="rounded-full bg-primary-50 px-2 py-0.5 font-mono text-[10px] font-bold text-primary-600"
                     >{{ group.task_code }}</span
                   >
                   <span
@@ -672,7 +672,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           class="rounded-lg px-3 py-1.5 text-sm font-medium transition"
           :class="
             currentPage === p
-              ? 'bg-indigo-600 text-white'
+              ? 'bg-primary-600 text-white'
               : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
           "
           @click="loadEntries(p)"

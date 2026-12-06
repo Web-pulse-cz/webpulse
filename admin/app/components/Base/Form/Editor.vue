@@ -77,7 +77,7 @@ const toolbarOptions = [
       :class="[
         errorMessage
           ? 'border-red-400 focus-within:border-red-500 focus-within:ring-red-500'
-          : 'border-slate-300 focus-within:border-indigo-500 focus-within:ring-indigo-500',
+          : 'border-slate-300 focus-within:border-primary-500 focus-within:ring-primary-500',
         'group relative overflow-hidden rounded-xl border bg-white shadow-sm transition-all duration-200 focus-within:ring-2',
       ]"
     >

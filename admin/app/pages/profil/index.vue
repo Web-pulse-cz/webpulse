@@ -256,7 +256,7 @@ definePageMeta({
             <Form @submit="() => saveItem()">
               <div class="mb-8 flex items-center gap-3">
                 <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
                 >
                   <UserIcon class="size-5" />
                 </div>
@@ -374,9 +374,7 @@ definePageMeta({
 
       <aside class="col-span-1 space-y-6 lg:sticky lg:top-8 lg:col-span-3">
         <LayoutContainer class="!py-6">
-          <LayoutTitle class="text-xs uppercase tracking-widest text-slate-400"
-            >Informace o účtu</LayoutTitle
-          >
+          <LayoutTitle class="text-xs text-slate-400">Informace o účtu</LayoutTitle>
 
           <div class="mt-6 space-y-6">
             <div>
@@ -399,10 +397,10 @@ definePageMeta({
                 class="group relative cursor-pointer rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200 transition-all hover:bg-slate-100"
                 @click="copyToClipboard"
               >
-                <code class="font-mono text-xs text-indigo-600">{{ item.invitation_token }}</code>
+                <code class="font-mono text-xs text-primary-600">{{ item.invitation_token }}</code>
                 <div class="absolute inset-y-0 right-3 flex items-center">
                   <DocumentDuplicateIcon
-                    class="size-4 text-slate-400 group-hover:text-indigo-600"
+                    class="size-4 text-slate-400 group-hover:text-primary-600"
                   />
                 </div>
               </div>

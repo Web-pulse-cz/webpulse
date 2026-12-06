@@ -59,20 +59,20 @@ function onPaste(event: ClipboardEvent) {
   <div>
     <label :for="name" class="mb-1.5 block text-sm font-medium text-slate-700">{{ label }}</label>
     <div
-      class="flex min-h-[42px] w-full cursor-text flex-wrap items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-inset ring-slate-300 transition-all duration-200 focus-within:ring-2 focus-within:ring-indigo-500 hover:ring-slate-400"
+      class="flex min-h-[42px] w-full cursor-text flex-wrap items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 ring-1 ring-inset ring-slate-300 transition-all duration-200 focus-within:ring-2 focus-within:ring-primary-500 hover:ring-slate-400"
       :class="{ 'cursor-not-allowed bg-slate-50 opacity-70': disabled }"
       @click="inputRef?.focus()"
     >
       <span
         v-for="(tag, index) in tags"
         :key="tag + index"
-        class="inline-flex items-center gap-1 rounded-md bg-indigo-50 py-0.5 pl-2 pr-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-200"
+        class="inline-flex items-center gap-1 rounded-md bg-primary-50 py-0.5 pl-2 pr-1 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-200"
       >
         {{ tag }}
         <button
           v-if="!disabled"
           type="button"
-          class="rounded p-0.5 text-indigo-400 hover:bg-indigo-100 hover:text-indigo-700"
+          class="rounded p-0.5 text-primary-400 hover:bg-primary-100 hover:text-primary-700"
           :aria-label="`Odebrat ${tag}`"
           @click.stop="removeTag(index)"
         >

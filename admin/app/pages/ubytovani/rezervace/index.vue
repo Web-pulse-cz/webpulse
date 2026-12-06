@@ -145,13 +145,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
         :key="tab.key"
         type="button"
         class="relative px-4 py-3 text-sm font-semibold transition-colors"
-        :class="activeTab === tab.key ? 'text-indigo-600' : 'text-slate-500 hover:text-slate-900'"
+        :class="activeTab === tab.key ? 'text-primary-600' : 'text-slate-500 hover:text-slate-900'"
         @click="switchTab(tab.key as 'upcoming' | 'current' | 'past')"
       >
         {{ tab.label }}
         <span
           v-if="activeTab === tab.key"
-          class="absolute bottom-0 left-0 h-0.5 w-full bg-indigo-600"
+          class="absolute bottom-0 left-0 h-0.5 w-full bg-primary-600"
         />
       </button>
     </div>

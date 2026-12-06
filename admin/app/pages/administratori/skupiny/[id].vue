@@ -347,13 +347,13 @@ definePageMeta({
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -386,7 +386,7 @@ definePageMeta({
           <LayoutContainer>
             <div class="mb-8 flex items-center gap-3 border-b border-slate-100 pb-5">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                class="flex size-8 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
               >
                 <KeyIcon class="size-5" />
               </div>
@@ -397,20 +397,18 @@ definePageMeta({
               <div
                 v-for="group in moduleGroups"
                 :key="group.title"
-                class="overflow-hidden rounded-2xl ring-1 ring-slate-200"
+                class="overflow-hidden rounded-xl ring-1 ring-slate-200"
               >
                 <!-- Group header with bulk toggles -->
                 <div class="flex items-center justify-between bg-slate-50 px-5 py-3">
-                  <span class="text-xs font-bold uppercase tracking-widest text-slate-500">{{
-                    group.title
-                  }}</span>
+                  <span class="text-xs font-bold text-slate-500">{{ group.title }}</span>
                   <div class="hidden items-center gap-6 sm:flex">
                     <button
                       type="button"
-                      class="text-[10px] font-bold uppercase tracking-widest transition"
+                      class="text-[10px] font-bold transition"
                       :class="
                         isGroupAllChecked(group, 'view')
-                          ? 'text-indigo-600'
+                          ? 'text-primary-600'
                           : 'text-slate-400 hover:text-slate-600'
                       "
                       @click="toggleGroupAll(group, 'view')"
@@ -419,10 +417,10 @@ definePageMeta({
                     </button>
                     <button
                       type="button"
-                      class="text-[10px] font-bold uppercase tracking-widest transition"
+                      class="text-[10px] font-bold transition"
                       :class="
                         isGroupAllChecked(group, 'edit')
-                          ? 'text-indigo-600'
+                          ? 'text-primary-600'
                           : 'text-slate-400 hover:text-slate-600'
                       "
                       @click="toggleGroupAll(group, 'edit')"
@@ -431,10 +429,10 @@ definePageMeta({
                     </button>
                     <button
                       type="button"
-                      class="text-[10px] font-bold uppercase tracking-widest transition"
+                      class="text-[10px] font-bold transition"
                       :class="
                         isGroupAllChecked(group, 'delete')
-                          ? 'text-indigo-600'
+                          ? 'text-primary-600'
                           : 'text-slate-400 hover:text-slate-600'
                       "
                       @click="toggleGroupAll(group, 'delete')"
@@ -528,7 +526,7 @@ definePageMeta({
                 v-for="u in item.users"
                 :key="u.id"
                 :to="`/administratori/${u.id}`"
-                class="group flex items-center gap-4 rounded-2xl p-3 transition-all hover:bg-slate-50"
+                class="group flex items-center gap-4 rounded-xl p-3 transition-all hover:bg-slate-50"
               >
                 <div
                   class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 group-hover:bg-slate-200"
@@ -552,7 +550,7 @@ definePageMeta({
 
             <div
               v-else
-              class="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 py-12 text-center"
+              class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 py-12 text-center"
             >
               <UserGroupIcon class="mb-4 size-10 text-slate-300" />
               <p class="text-sm font-medium text-slate-500">
