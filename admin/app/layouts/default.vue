@@ -178,15 +178,19 @@ interface SiteOption {
   label: string;
   name: string;
   value: string;
+  url?: string;
 }
 
 const sitesForSelect = computed<SiteOption[]>(() => {
   if (!user?.value?.sites) return [];
-  return user.value.sites.map((site: { name: string; hash: string }) => ({
-    label: site.name,
-    name: site.name,
-    value: site.hash,
-  }));
+  return user.value.sites.map(
+    (site: { name: string; hash: string; url?: string; is_secure?: boolean }) => ({
+      label: site.name,
+      name: site.name,
+      value: site.hash,
+      url: site.url ? `${site.is_secure ? 'https' : 'http'}://${site.url}` : '',
+    }),
+  );
 });
 
 function selectSite(hash: string) {
