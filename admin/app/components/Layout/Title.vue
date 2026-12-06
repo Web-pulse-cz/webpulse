@@ -1,5 +1,5 @@
 <template>
-  <h3 class="mb-3 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+  <h3 class="mb-4 text-base font-semibold text-slate-900">
     <slot />
   </h3>
 </template>

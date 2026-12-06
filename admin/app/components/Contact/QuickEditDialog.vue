@@ -50,7 +50,7 @@ const emit = defineEmits(['save-item']);
                   <div class="w-full text-left">
                     <DialogTitle
                       as="h3"
-                      class="mb-6 text-xl font-bold tracking-tight text-slate-900 lg:text-2xl"
+                      class="mb-6 font-display text-xl font-semibold text-slate-900 lg:text-2xl"
                     >
                       {{ item.firstname + ' ' + item.lastname }}
                     </DialogTitle>

@@ -800,7 +800,7 @@ const actionButtonClass =
 
                       <span
                         v-else-if="column.type === 'seconds'"
-                        class="font-mono tabular-nums text-slate-900"
+                        class="tabular-nums text-slate-900"
                       >
                         {{ formatSeconds(printText(item, column)) }}
                       </span>

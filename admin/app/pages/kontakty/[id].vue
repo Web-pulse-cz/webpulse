@@ -541,15 +541,6 @@ function addRemoveItemTask(taskId) {
   }
 }
 
-function addRemoveItemList(listId) {
-  if (item.value.lists.includes(listId)) {
-    item.value.lists = item.value.lists.filter((list) => list !== listId);
-    return;
-  } else {
-    item.value.lists.push(listId);
-  }
-}
-
 function editHistoryItem(history) {
   historyDialog.value.item = history;
   historyDialog.value.open = true;
@@ -720,22 +711,15 @@ definePageMeta({
               :contact-options="parentContactOptions"
               label="Doporučil (ambasador)"
             />
-            <fieldset v-if="lists && lists.length" class="sm:col-span-2">
-              <legend class="mb-2 block text-sm font-medium text-slate-700">Seznamy</legend>
-              <div class="flex flex-wrap items-center gap-2">
-                <BaseFormCheckbox
-                  v-for="(list, key) in lists"
-                  :key="key"
-                  :label="list.name"
-                  :name="list.id"
-                  :value="item.lists.includes(list.id)"
-                  :checked="item.lists.includes(list.id)"
-                  type="badge"
-                  :color="list.color"
-                  @change="addRemoveItemList(list.id)"
-                />
-              </div>
-            </fieldset>
+            <BaseFormMultiSelect
+              v-model="item.lists"
+              name="lists"
+              label="Seznamy"
+              :options="lists ?? []"
+              placeholder="Přidat do seznamu…"
+              empty-text="Kontakt je ve všech seznamech."
+              class="sm:col-span-2"
+            />
           </LayoutFormSection>
         </div>
       </div>
@@ -746,8 +730,8 @@ definePageMeta({
       >
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div class="col-span-1 space-y-6 lg:col-span-4">
-            <LayoutContainer class="!border-l-4 !border-l-primary-500">
-              <LayoutTitle class="text-primary-600">Obchodní status</LayoutTitle>
+            <LayoutContainer>
+              <LayoutTitle>Obchodní status</LayoutTitle>
               <div class="space-y-6">
                 <BaseFormSelect
                   v-model="item.contact_phase_id"
@@ -756,7 +740,7 @@ definePageMeta({
                   name="contact_phase_id"
                   class="col-span-full"
                 />
-                <div class="space-y-4 rounded-xl bg-slate-50 p-4 ring-1 ring-inset ring-slate-200">
+                <div class="space-y-4">
                   <BaseFormInput
                     v-model="item.formatted_next_meeting"
                     type="datetime-local"

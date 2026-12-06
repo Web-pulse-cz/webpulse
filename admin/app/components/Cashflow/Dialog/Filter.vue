@@ -73,7 +73,10 @@ const years = computed(() => {
                   "
                 >
                   <div class="w-full text-left">
-                    <DialogTitle as="h3" class="mb-6 text-lg font-bold text-slate-900">
+                    <DialogTitle
+                      as="h3"
+                      class="mb-6 font-display text-lg font-semibold text-slate-900"
+                    >
                       Filtrovat
                     </DialogTitle>
 

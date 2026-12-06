@@ -474,7 +474,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             >
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10px] font-bold text-primary-500">{{
+                  <span class="text-[10px] font-bold tabular-nums text-primary-500">{{
                     task.code
                   }}</span>
                   <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
@@ -549,7 +549,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
-                <span class="font-mono text-xs font-bold text-primary-500">{{
+                <span class="text-xs font-bold tabular-nums text-primary-500">{{
                   selectedTask.code
                 }}</span>
                 <h2 class="text-lg font-bold text-slate-900">{{ selectedTask.name }}</h2>

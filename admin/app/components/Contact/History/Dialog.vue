@@ -60,7 +60,10 @@ const emit = defineEmits(['save-item']);
               >
                 <Form @submit="emit('save-item', item)">
                   <div class="w-full text-left">
-                    <DialogTitle as="h3" class="mb-6 text-lg font-bold text-slate-900">
+                    <DialogTitle
+                      as="h3"
+                      class="mb-6 font-display text-lg font-semibold text-slate-900"
+                    >
                       {{ item.id ? 'Upravit záznam historie' : 'Přidat záznam historie' }}
                     </DialogTitle>
 

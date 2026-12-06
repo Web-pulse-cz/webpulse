@@ -426,7 +426,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-sm font-bold text-primary-600">{{ v.code }}</span>
+                    <span class="text-sm font-bold tabular-nums text-primary-600">{{
+                      v.code
+                    }}</span>
                     <span class="text-sm font-medium text-slate-900">{{ v.name }}</span>
                   </div>
                   <p class="text-xs text-slate-400">Použito: {{ v.times_used }}x</p>

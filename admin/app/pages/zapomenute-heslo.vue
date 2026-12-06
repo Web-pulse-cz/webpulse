@@ -43,7 +43,9 @@ async function handleSubmit() {
       >
         <EnvelopeIcon class="size-8 text-white" />
       </div>
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Zapomenuté heslo</h1>
+      <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">
+        Zapomenuté heslo
+      </h1>
       <p class="mt-3 text-sm text-slate-500">
         Zadejte svůj e-mail a my vám pošleme odkaz pro obnovení hesla.
       </p>

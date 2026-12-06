@@ -422,7 +422,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
         <div class="flex items-center justify-between gap-4 sm:justify-end">
           <span
-            class="font-mono text-2xl font-bold tabular-nums sm:text-3xl"
+            class="text-2xl font-bold tabular-nums sm:text-3xl"
             :class="runningEntry ? 'text-primary-600' : 'text-slate-300'"
           >
             {{ timerDisplay }}
@@ -476,7 +476,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="rounded-full bg-primary-50 px-2 py-0.5 font-mono text-[10px] font-bold text-primary-600"
+                    class="rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary-600"
                     >{{ group.task_code }}</span
                   >
                   <span
@@ -486,7 +486,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                  <span class="font-mono text-sm font-bold tabular-nums text-slate-900">{{
+                  <span class="text-sm font-bold tabular-nums text-slate-900">{{
                     formatSeconds(group.totalSeconds)
                   }}</span>
                   <span
@@ -631,7 +631,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="rounded-full bg-primary-50 px-2 py-0.5 font-mono text-[10px] font-bold text-primary-600"
+                    class="rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-bold tabular-nums text-primary-600"
                     >{{ group.task_code }}</span
                   >
                   <span
@@ -641,7 +641,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-sm font-bold tabular-nums text-slate-900">{{
+                  <span class="text-sm font-bold tabular-nums text-slate-900">{{
                     formatSeconds(group.totalSeconds)
                   }}</span>
                   <span

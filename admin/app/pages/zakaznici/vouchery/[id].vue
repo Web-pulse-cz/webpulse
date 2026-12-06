@@ -350,7 +350,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
           <LayoutContainer v-if="item.code" class="!py-6">
             <LayoutTitle class="text-sm text-slate-400">Kód</LayoutTitle>
-            <p class="mt-2 text-center font-mono text-2xl font-bold text-primary-600">
+            <p class="mt-2 text-center text-2xl font-bold tabular-nums text-primary-600">
               {{ item.code }}
             </p>
           </LayoutContainer>

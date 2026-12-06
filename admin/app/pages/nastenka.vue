@@ -503,7 +503,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           @click.self="showReassignDialog = false"
         >
           <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-            <h3 class="mb-2 text-lg font-bold text-slate-900">
+            <h3 class="mb-2 font-display text-lg font-semibold text-slate-900">
               Smazat sekci "{{ sectionToDelete?.name }}"
             </h3>
             <p class="mb-4 text-sm text-slate-500">

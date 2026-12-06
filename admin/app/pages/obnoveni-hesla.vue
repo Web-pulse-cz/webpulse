@@ -68,7 +68,7 @@ async function handleSubmit() {
       >
         <LockClosedIcon class="size-8 text-white" />
       </div>
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Obnovení hesla</h1>
+      <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">Obnovení hesla</h1>
       <p class="mt-3 text-sm text-slate-500">Zadejte nové heslo pro svůj účet.</p>
     </div>
 

@@ -667,7 +667,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 <div class="rounded-xl bg-slate-50 p-4 text-center ring-1 ring-slate-200">
-                  <div class="font-mono text-xl font-bold tabular-nums">
+                  <div class="text-xl font-bold tabular-nums">
                     {{ formatSeconds(item.total_tracked_seconds) }}
                   </div>
                   <div class="text-xs text-slate-500">Odpracováno</div>
@@ -853,7 +853,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div class="flex flex-wrap items-center gap-3">
-                        <span class="font-mono text-xs font-bold text-primary-500">{{
+                        <span class="text-xs font-bold tabular-nums text-primary-500">{{
                           task.code
                         }}</span>
                         <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
@@ -1163,7 +1163,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
               <div>
-                <span class="font-mono text-xs font-bold text-primary-500">{{
+                <span class="text-xs font-bold tabular-nums text-primary-500">{{
                   selectedTask.code
                 }}</span>
                 <h2 class="text-lg font-bold text-slate-900">{{ selectedTask.name }}</h2>

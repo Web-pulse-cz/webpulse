@@ -742,7 +742,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </thead>
             <tbody class="divide-y divide-slate-100">
               <tr v-for="res in reservations" :key="res.id" class="hover:bg-slate-50">
-                <td class="px-4 py-3 font-mono text-xs">{{ res.code }}</td>
+                <td class="px-4 py-3 text-xs tabular-nums">{{ res.code }}</td>
                 <td class="px-4 py-3">{{ res.guest_firstname }} {{ res.guest_lastname }}</td>
                 <td class="px-4 py-3">{{ res.start_date }}</td>
                 <td class="px-4 py-3">{{ res.end_date }}</td>

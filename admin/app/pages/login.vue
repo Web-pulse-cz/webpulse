@@ -71,7 +71,7 @@ async function handleSubmit() {
       >
         <ShieldCheckIcon class="size-8 text-white" />
       </div>
-      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      <h1 class="font-display text-2xl font-semibold text-slate-900 sm:text-3xl">
         Administrace systému
       </h1>
       <p class="mt-3 text-sm font-medium text-slate-500">

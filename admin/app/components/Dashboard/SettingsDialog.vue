@@ -116,7 +116,7 @@ function setSize(key: string, size: WidgetSize) {
             >
               <div class="mb-6 flex items-start justify-between gap-4">
                 <div>
-                  <DialogTitle class="text-xl font-bold tracking-tight text-slate-900">
+                  <DialogTitle class="font-display text-xl font-semibold text-slate-900">
                     Nastavení dashboardu
                   </DialogTitle>
                   <p class="mt-1 text-sm text-slate-500">

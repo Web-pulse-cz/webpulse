@@ -217,7 +217,7 @@ const segmentClass = (active: boolean) =>
                     <UserPlusIcon v-else class="size-6" />
                   </div>
                   <div>
-                    <DialogTitle as="h3" class="text-xl font-bold tracking-tight text-slate-900">
+                    <DialogTitle as="h3" class="font-display text-xl font-semibold text-slate-900">
                       {{ isRemove ? 'Odebrat kontakty' : 'Přidat kontakty' }}
                     </DialogTitle>
                     <p class="text-sm text-slate-500">

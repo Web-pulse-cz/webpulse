@@ -272,7 +272,9 @@ definePageMeta({
                 </div>
                 <div class="text-right">
                   <span class="text-[10px] font-bold text-slate-400">Kód pozice</span>
-                  <p class="font-mono text-sm font-bold text-slate-600">{{ item.code || '---' }}</p>
+                  <p class="text-sm font-bold tabular-nums text-slate-600">
+                    {{ item.code || '---' }}
+                  </p>
                 </div>
               </div>
 

@@ -68,7 +68,10 @@ const emit = defineEmits(['save-total-budget']);
                   "
                 >
                   <div class="w-full text-left">
-                    <DialogTitle as="h3" class="mb-2 text-lg font-bold text-slate-900">
+                    <DialogTitle
+                      as="h3"
+                      class="mb-2 font-display text-lg font-semibold text-slate-900"
+                    >
                       Nastavit celkový budget pro {{ month }}/{{ year }}
                     </DialogTitle>
                     <p class="mb-6 text-xs text-slate-500">
