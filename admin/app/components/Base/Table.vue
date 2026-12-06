@@ -822,12 +822,17 @@ const actionButtonClass =
 
                       <span
                         v-else-if="column.type === 'mapped' && column.map"
-                        class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                        :class="
-                          column.map[printText(item, column)]?.class ||
-                          'bg-slate-100 text-slate-700'
-                        "
-                      >
+                        class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                        ><span
+                          :class="[
+                            BADGE_DOT_BASE,
+                            badgeDot(
+                              column.map[printText(item, column)]?.class ||
+                                'bg-slate-100 text-slate-700',
+                            ),
+                          ]"
+                          aria-hidden="true"
+                        />
                         {{ column.map[printText(item, column)]?.label || printText(item, column) }}
                       </span>
 

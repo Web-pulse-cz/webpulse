@@ -825,11 +825,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-bold text-slate-900">{{ board.name }}</span>
                   <span
                     v-if="board.is_completed"
-                    class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
-                    >Dokončený</span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    ><span
+                      class="size-1.5 shrink-0 rounded-full bg-emerald-500"
+                      aria-hidden="true"
+                    />Dokončený</span
                   >
                   <span
-                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ board.tasks?.length || 0 }}</span
                   >
                 </div>
@@ -859,9 +862,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
                         <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
                         <span
                           v-if="task.priority && task.priority !== 'normal'"
-                          class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                          :class="priorityColors[task.priority]"
-                          >{{ task.priority }}</span
+                          class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                          ><span
+                            :class="[BADGE_DOT_BASE, badgeDot(priorityColors[task.priority])]"
+                            aria-hidden="true"
+                          />{{ task.priority }}</span
                         >
                       </div>
                       <div class="flex flex-wrap items-center gap-3">
@@ -972,7 +977,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <div class="flex items-center gap-2">
                     <span class="text-sm font-medium text-slate-900">{{ cost.name }}</span>
                     <span
-                      class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                       >{{ cost.category }}</span
                     >
                   </div>
@@ -1038,14 +1043,19 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             contract.title
                           }}</span>
                           <span
-                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                            :class="{
-                              'bg-emerald-50 text-emerald-700': contract.status === 'active',
-                              'bg-slate-100 text-slate-700': contract.status === 'draft',
-                              'bg-red-50 text-red-700': contract.status === 'terminated',
-                              'bg-amber-50 text-amber-700': contract.status === 'expired',
-                            }"
-                          >
+                            class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                            ><span
+                              :class="[
+                                BADGE_DOT_BASE,
+                                badgeDot({
+                                  'bg-emerald-50 text-emerald-700': contract.status === 'active',
+                                  'bg-slate-100 text-slate-700': contract.status === 'draft',
+                                  'bg-red-50 text-red-700': contract.status === 'terminated',
+                                  'bg-amber-50 text-amber-700': contract.status === 'expired',
+                                }),
+                              ]"
+                              aria-hidden="true"
+                            />
                             {{
                               {
                                 draft: 'Koncept',
@@ -1098,15 +1108,20 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             >{{ offer.code }} — {{ offer.title }}</span
                           >
                           <span
-                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                            :class="{
-                              'bg-slate-100 text-slate-700': offer.status === 'draft',
-                              'bg-blue-50 text-blue-700': offer.status === 'sent',
-                              'bg-emerald-50 text-emerald-700': offer.status === 'accepted',
-                              'bg-red-50 text-red-700': offer.status === 'rejected',
-                              'bg-amber-50 text-amber-700': offer.status === 'expired',
-                            }"
-                          >
+                            class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                            ><span
+                              :class="[
+                                BADGE_DOT_BASE,
+                                badgeDot({
+                                  'bg-slate-100 text-slate-700': offer.status === 'draft',
+                                  'bg-blue-50 text-blue-700': offer.status === 'sent',
+                                  'bg-emerald-50 text-emerald-700': offer.status === 'accepted',
+                                  'bg-red-50 text-red-700': offer.status === 'rejected',
+                                  'bg-amber-50 text-amber-700': offer.status === 'expired',
+                                }),
+                              ]"
+                              aria-hidden="true"
+                            />
                             {{
                               {
                                 draft: 'Koncept',

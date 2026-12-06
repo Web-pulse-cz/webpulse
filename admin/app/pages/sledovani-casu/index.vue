@@ -476,12 +476,15 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium tabular-nums text-primary-700"
-                    >{{ group.task_code }}</span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
+                    ><span
+                      class="size-1.5 shrink-0 rounded-full bg-primary-500"
+                      aria-hidden="true"
+                    />{{ group.task_code }}</span
                   >
                   <span
                     v-if="group.project_name"
-                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ group.project_name }}</span
                   >
                 </div>
@@ -631,12 +634,15 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-medium text-slate-900">{{ group.description }}</span>
                   <span
                     v-if="group.task_code"
-                    class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium tabular-nums text-primary-700"
-                    >{{ group.task_code }}</span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
+                    ><span
+                      class="size-1.5 shrink-0 rounded-full bg-primary-500"
+                      aria-hidden="true"
+                    />{{ group.task_code }}</span
                   >
                   <span
                     v-if="group.project_name"
-                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ group.project_name }}</span
                   >
                 </div>

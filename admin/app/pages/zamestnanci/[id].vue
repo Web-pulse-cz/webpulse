@@ -620,14 +620,19 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             contract.title
                           }}</span>
                           <span
-                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                            :class="{
-                              'bg-emerald-50 text-emerald-700': contract.status === 'active',
-                              'bg-slate-100 text-slate-700': contract.status === 'draft',
-                              'bg-red-50 text-red-700': contract.status === 'terminated',
-                              'bg-amber-50 text-amber-700': contract.status === 'expired',
-                            }"
-                          >
+                            class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                            ><span
+                              :class="[
+                                BADGE_DOT_BASE,
+                                badgeDot({
+                                  'bg-emerald-50 text-emerald-700': contract.status === 'active',
+                                  'bg-slate-100 text-slate-700': contract.status === 'draft',
+                                  'bg-red-50 text-red-700': contract.status === 'terminated',
+                                  'bg-amber-50 text-amber-700': contract.status === 'expired',
+                                }),
+                              ]"
+                              aria-hidden="true"
+                            />
                             {{
                               {
                                 draft: 'Koncept',
@@ -638,8 +643,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             }}
                           </span>
                           <span
-                            class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
-                          >
+                            class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                            ><span
+                              class="size-1.5 shrink-0 rounded-full bg-primary-500"
+                              aria-hidden="true"
+                            />
                             {{
                               {
                                 hpp: 'HPP',

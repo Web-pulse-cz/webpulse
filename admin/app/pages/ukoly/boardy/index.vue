@@ -137,8 +137,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
           <div class="flex items-center gap-1">
             <span
               v-if="board.is_completed"
-              class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
-            >
+              class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+              ><span class="size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
               <CheckCircleIcon class="mr-0.5 inline size-3" /> Dokončený
             </span>
             <button

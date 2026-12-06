@@ -319,7 +319,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <div class="flex items-center gap-2">
                   <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
                   <span
-                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                   >
                     {{ selectedLocale }}
                   </span>
@@ -607,8 +607,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <span
                 v-for="a in item.recipe.allergens"
                 :key="a.id"
-                class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700"
-              >
+                class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                ><span class="size-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true" />
                 {{ a.number }}. {{ a.name }}
               </span>
             </div>

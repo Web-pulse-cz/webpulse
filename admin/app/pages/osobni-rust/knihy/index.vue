@@ -312,13 +312,18 @@ definePageMeta({
                 </p>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
-                :class="
-                  book.is_read
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'bg-slate-50 text-slate-500 ring-slate-200'
-                "
-              >
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                ><span
+                  :class="[
+                    BADGE_DOT_BASE,
+                    badgeDot(
+                      book.is_read
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : 'bg-slate-50 text-slate-500 ring-slate-200',
+                    ),
+                  ]"
+                  aria-hidden="true"
+                />
                 <CheckCircleIcon v-if="book.is_read" class="size-3.5" />
                 {{ book.is_read ? 'Přečteno' : 'Nepřečteno' }}
               </span>

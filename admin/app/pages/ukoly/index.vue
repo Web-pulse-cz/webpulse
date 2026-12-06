@@ -437,11 +437,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <span class="text-sm font-bold text-slate-900">{{ board.name }}</span>
             <span
               v-if="board.is_completed"
-              class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
-              >Dokončený</span
+              class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+              ><span
+                class="size-1.5 shrink-0 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />Dokončený</span
             >
             <span
-              class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+              class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >{{ board.tasks?.length || 0 }}</span
             >
           </div>
@@ -486,7 +489,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                   <span
                     v-if="task.project_name"
-                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ task.project_name }}</span
                   >
                 </div>

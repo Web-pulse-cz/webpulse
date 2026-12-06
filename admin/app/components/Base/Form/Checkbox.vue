@@ -100,6 +100,11 @@ const badgeClassFor = (colorProp: string) => badgeClass(colorProp);
             :for="name"
             :class="[badgeClassFor(color), 'cursor-pointer select-none']"
           >
+            <span
+              :class="[BADGE_DOT_BASE, badgeDotClass(color)]"
+              :style="badgeDotStyle(color)"
+              aria-hidden="true"
+            />
             {{ label }}
           </label>
           <label

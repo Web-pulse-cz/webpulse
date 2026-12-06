@@ -120,13 +120,18 @@ const hasPlayers = computed(() => props.players.length > 0);
           </td>
           <td class="px-4 py-3 text-center">
             <span
-              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
-              :class="[
-                trendMeta(player.trend).text,
-                trendMeta(player.trend).bg,
-                trendMeta(player.trend).ring,
-              ]"
-            >
+              class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+              ><span
+                :class="[
+                  BADGE_DOT_BASE,
+                  badgeDot([
+                    trendMeta(player.trend).text,
+                    trendMeta(player.trend).bg,
+                    trendMeta(player.trend).ring,
+                  ]),
+                ]"
+                aria-hidden="true"
+              />
               <span>{{ trendMeta(player.trend).arrow }}</span>
               {{ trendMeta(player.trend).label }}
             </span>

@@ -368,7 +368,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               />
               <span class="truncate text-sm font-bold text-slate-900">{{ section.name }}</span>
               <span
-                class="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >
                 {{ section.cards?.length || 0 }}
               </span>

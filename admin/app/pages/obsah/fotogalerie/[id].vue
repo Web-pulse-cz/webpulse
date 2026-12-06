@@ -254,7 +254,7 @@ definePageMeta({
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold text-slate-400">Jazyková verze:</span>
                 <span
-                  class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                 >
                   {{ selectedLocale }}
                 </span>
@@ -371,8 +371,12 @@ definePageMeta({
 
                     <div
                       v-if="index === 0"
-                      class="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700"
+                      class="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >
+                      <span
+                        class="size-1.5 shrink-0 rounded-full bg-amber-500"
+                        aria-hidden="true"
+                      />
                       <StarIconSolid class="size-3" />
                       Hlavní
                     </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Štítek v jednotném vzhledu (utils/badge.ts).
+// Štítek v jednotném vzhledu (utils/badge.ts): šedá pilulka s barevnou tečkou.
 defineProps({
   color: {
     type: String,
@@ -10,7 +10,12 @@ defineProps({
 </script>
 
 <template>
-  <span :class="badgeClass(color)" :style="badgeStyle(color)">
+  <span :class="BADGE_BASE">
+    <span
+      :class="[BADGE_DOT_BASE, badgeDotClass(color)]"
+      :style="badgeDotStyle(color)"
+      aria-hidden="true"
+    />
     <slot />
   </span>
 </template>

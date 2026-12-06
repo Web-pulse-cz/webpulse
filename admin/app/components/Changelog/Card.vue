@@ -55,13 +55,12 @@ const typeConfig = computed(() => {
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
         <span
-          class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-          :class="typeConfig.classes"
-        >
+          class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+          ><span :class="[BADGE_DOT_BASE, badgeDot(typeConfig.classes)]" aria-hidden="true" />
           {{ typeConfig.text }}
         </span>
         <span
-          class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
+          class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
         >
           v{{ changelog.version }}
         </span>

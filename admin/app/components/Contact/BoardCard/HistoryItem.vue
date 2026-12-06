@@ -51,13 +51,13 @@ const priorityColors: Record<string, string> = {
           <div class="flex flex-col justify-center">
             <div class="flex items-center gap-2">
               <span
-                class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700"
-              >
+                class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                ><span class="size-1.5 shrink-0 rounded-full bg-violet-500" aria-hidden="true" />
                 Nástěnka
               </span>
               <span
                 v-if="card.section"
-                class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >
                 {{ card.section.name }}
               </span>
@@ -77,9 +77,11 @@ const priorityColors: Record<string, string> = {
 
         <div class="flex shrink-0 items-center gap-2">
           <span
-            class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium"
-            :class="priorityColors[card.priority]"
-          >
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+            ><span
+              :class="[BADGE_DOT_BASE, badgeDot(priorityColors[card.priority])]"
+              aria-hidden="true"
+            />
             {{ priorityLabels[card.priority] || card.priority }}
           </span>
           <span v-if="card.due_date" class="shrink-0 text-xs text-slate-400">

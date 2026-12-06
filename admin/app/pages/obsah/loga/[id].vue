@@ -226,8 +226,11 @@ definePageMeta({
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold text-slate-400">Verze:</span>
                 <span
-                  class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
-                  >{{ selectedLocale }}</span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                  ><span
+                    class="size-1.5 shrink-0 rounded-full bg-primary-500"
+                    aria-hidden="true"
+                  />{{ selectedLocale }}</span
                 >
               </div>
             </div>

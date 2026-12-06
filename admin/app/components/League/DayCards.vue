@@ -37,17 +37,22 @@ const { formatScore, dayLabel } = useLeague();
         {{ dayLabel(day.date).month }}
       </span>
       <span
-        class="mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium tabular-nums"
-        :class="
-          selected === day.date
-            ? 'bg-white/20 text-white'
-            : day.total > 0
-              ? 'bg-emerald-50 text-emerald-700'
-              : day.total < 0
-                ? 'bg-red-50 text-red-700'
-                : 'bg-slate-100 text-slate-400'
-        "
-      >
+        class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
+        ><span
+          :class="[
+            BADGE_DOT_BASE,
+            badgeDot(
+              selected === day.date
+                ? 'bg-white/20 text-white'
+                : day.total > 0
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : day.total < 0
+                    ? 'bg-red-50 text-red-700'
+                    : 'bg-slate-100 text-slate-400',
+            ),
+          ]"
+          aria-hidden="true"
+        />
         {{ day.total !== 0 ? formatScore(day.total, scoringType) : '—' }}
       </span>
     </button>

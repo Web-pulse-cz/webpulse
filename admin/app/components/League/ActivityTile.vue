@@ -46,9 +46,8 @@ const canIncrease = computed(
       <div class="flex items-center gap-2">
         <span class="truncate text-sm font-semibold text-slate-800">{{ activity.name }}</span>
         <span
-          class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium tabular-nums"
-          :class="valueClass"
-        >
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
+          ><span :class="[BADGE_DOT_BASE, badgeDot(valueClass)]" aria-hidden="true" />
           {{ valueLabel }}
         </span>
       </div>
@@ -64,7 +63,7 @@ const canIncrease = computed(
         </span>
         <span
           v-if="!activity.counts_to_league"
-          class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+          class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
         >
           nezapočítává se
         </span>

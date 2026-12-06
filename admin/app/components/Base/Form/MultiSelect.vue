@@ -107,12 +107,12 @@ function onBlur() {
         open = true;
       "
     >
-      <span
-        v-for="option in selected"
-        :key="option.id"
-        :class="[badgeClass(option.color), 'pr-1']"
-        :style="badgeStyle(option.color)"
-      >
+      <span v-for="option in selected" :key="option.id" :class="[BADGE_BASE, 'pr-1']">
+        <span
+          :class="[BADGE_DOT_BASE, badgeDotClass(option.color)]"
+          :style="badgeDotStyle(option.color)"
+          aria-hidden="true"
+        />
         {{ option.name }}
         <button
           v-if="!disabled"

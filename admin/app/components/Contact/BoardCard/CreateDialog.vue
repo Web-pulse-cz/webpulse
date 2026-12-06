@@ -165,8 +165,11 @@ async function submit() {
             <p class="text-xs text-slate-500">
               Priorita:
               <span
-                class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700"
-                >Kritická</span
+                class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                ><span
+                  class="size-1.5 shrink-0 rounded-full bg-red-500"
+                  aria-hidden="true"
+                />Kritická</span
               >
               — karta bude v dané sekci nahoře.
             </p>

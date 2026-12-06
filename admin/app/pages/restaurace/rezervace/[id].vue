@@ -266,8 +266,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
             >
               <div class="flex items-center gap-2">
                 <span
-                  class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
-                  >Registrovaný zákazník</span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                  ><span
+                    class="size-1.5 shrink-0 rounded-full bg-primary-500"
+                    aria-hidden="true"
+                  />Registrovaný zákazník</span
                 >
                 <NuxtLink
                   v-if="item.customer_id"
@@ -347,9 +350,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </div>
             <div class="mt-3 text-center">
               <span
-                class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-                :class="statusColors[item.status] || 'bg-slate-100 text-slate-700'"
-              >
+                class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                ><span
+                  :class="[
+                    BADGE_DOT_BASE,
+                    badgeDot(statusColors[item.status] || 'bg-slate-100 text-slate-700'),
+                  ]"
+                  aria-hidden="true"
+                />
                 {{ statusOptions.find((s) => s.value === item.status)?.name || item.status }}
               </span>
             </div>
