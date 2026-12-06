@@ -119,6 +119,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="vouchers"
     />
     <BaseTable
+      searchable
       add-link="/zakaznici/vouchery/pridat"
       add-label="Přidat voucher"
       :items="items"

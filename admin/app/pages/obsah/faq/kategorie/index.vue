@@ -147,6 +147,7 @@ definePageMeta({
       slug="faqs"
     />
     <BaseTable
+      searchable
       add-link="/obsah/faq/kategorie/pridat"
       add-label="Přidat kategorii"
       :items="items"

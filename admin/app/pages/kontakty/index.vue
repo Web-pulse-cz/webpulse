@@ -329,29 +329,23 @@ definePageMeta({
       @update-filters="updateFilters"
     />
     <BaseTable
+      searchable
       add-link="/kontakty/pridat"
       add-label="Přidat kontakt"
       :items="items"
       :columns="[
-        { key: 'id', name: 'ID', type: 'text', width: 80, hidden: false, sortable: true },
-        {
-          key: 'firstname',
-          name: 'Jméno',
-          type: 'text',
-          width: 80,
-          hidden: false,
-          sortable: true,
-        },
+        { key: 'id', name: 'ID', type: 'text', width: 80, hidden: true, sortable: true },
         {
           key: 'lastname',
-          name: 'Příjmení',
-          type: 'text',
-          width: 80,
+          name: 'Jméno',
+          type: 'person',
+          nameKeys: ['firstname', 'lastname'],
+          subKey: 'email',
+          width: 240,
           hidden: false,
           sortable: true,
         },
         { key: 'phone', name: 'Telefon', type: 'text', width: 80, hidden: true, sortable: true },
-        { key: 'email', name: 'E-mail', type: 'text', width: 80, hidden: true, sortable: true },
         {
           key: 'phase',
           name: 'Fáze',

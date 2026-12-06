@@ -45,6 +45,14 @@ export function useDirtyGuard(source: DirtySource, opts: DirtyGuardOptions = {})
     snapshot.value = null;
   }
 
+  /** Vrátí formulář do stavu posledního snapshotu (jen když je zdrojem ref). */
+  const canDiscard = typeof source !== 'function';
+
+  function discard() {
+    if (!canDiscard || snapshot.value === null) return;
+    (source as Ref<unknown>).value = JSON.parse(snapshot.value);
+  }
+
   onBeforeRouteLeave(() => {
     if (isDirty.value && !window.confirm(message)) {
       return false;
@@ -69,5 +77,7 @@ export function useDirtyGuard(source: DirtySource, opts: DirtyGuardOptions = {})
     isDirty,
     markClean,
     reset,
+    discard,
+    canDiscard,
   };
 }

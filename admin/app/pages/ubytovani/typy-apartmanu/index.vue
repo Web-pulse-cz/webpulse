@@ -139,6 +139,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="apartment_types"
     />
     <BaseTable
+      searchable
       add-link="/ubytovani/typy-apartmanu/pridat"
       add-label="Přidat typ apartmánu"
       :items="items"

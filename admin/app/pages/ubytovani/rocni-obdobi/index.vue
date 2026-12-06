@@ -122,6 +122,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="seasons"
     />
     <BaseTable
+      searchable
       add-link="/ubytovani/rocni-obdobi/pridat"
       add-label="Přidat období"
       :items="items"

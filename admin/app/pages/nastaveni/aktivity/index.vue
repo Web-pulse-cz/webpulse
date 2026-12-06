@@ -140,6 +140,7 @@ definePageMeta({
       :actions="[{ type: 'add', text: 'Přidat aktivitu' }]"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/aktivity/pridat"
       add-label="Přidat aktivitu"
       :items="items"

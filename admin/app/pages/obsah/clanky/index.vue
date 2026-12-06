@@ -175,6 +175,7 @@ definePageMeta({
       slug="posts"
     />
     <BaseTable
+      searchable
       add-link="/obsah/clanky/pridat"
       add-label="Přidat článek"
       :items="items"

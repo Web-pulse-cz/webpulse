@@ -173,6 +173,7 @@ definePageMeta({
       slug="blocks"
     />
     <BaseTable
+      searchable
       add-link="/obsah/bloky/pridat"
       add-label="Přidat blok"
       :items="items"

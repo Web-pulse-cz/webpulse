@@ -124,6 +124,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="apartments"
     />
     <BaseTable
+      searchable
       add-link="/ubytovani/apartmany/pridat"
       add-label="Přidat apartmán"
       :items="items"

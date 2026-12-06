@@ -103,6 +103,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="employees"
     />
     <BaseTable
+      searchable
       add-link="/zamestnanci/divize/pridat"
       add-label="Přidat divizi"
       :items="items"

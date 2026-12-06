@@ -125,6 +125,7 @@ definePageMeta({
       slug="seminars"
     />
     <BaseTable
+      searchable
       add-link="/osobni-rust/seminare/pridat"
       add-label="Přidat seminář"
       :items="items"

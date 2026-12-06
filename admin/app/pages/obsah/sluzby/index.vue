@@ -142,6 +142,7 @@ definePageMeta({
       slug="services"
     />
     <BaseTable
+      searchable
       add-link="/obsah/sluzby/pridat"
       add-label="Přidat službu"
       :items="items"

@@ -137,6 +137,7 @@ definePageMeta({
       slug="tax_rates"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/dph/pridat"
       add-label="Přidat sazbu"
       :items="items"

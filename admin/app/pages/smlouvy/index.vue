@@ -151,6 +151,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="employee_contracts"
     />
     <BaseTable
+      searchable
       add-link="/smlouvy/pridat"
       add-label="Přidat smlouvu"
       :items="items"

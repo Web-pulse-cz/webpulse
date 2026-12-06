@@ -137,6 +137,7 @@ definePageMeta({
       slug="currencies"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/meny/pridat"
       add-label="Přidat měnu"
       :items="items"

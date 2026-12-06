@@ -142,6 +142,7 @@ definePageMeta({
       slug="logos"
     />
     <BaseTable
+      searchable
       add-link="/obsah/loga/pridat"
       add-label="Přidat logo"
       :items="items"

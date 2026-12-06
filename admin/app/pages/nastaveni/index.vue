@@ -142,6 +142,7 @@ definePageMeta({
       slug="settings"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/pridat"
       add-label="Přidat nastavení"
       :items="items"

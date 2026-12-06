@@ -142,6 +142,7 @@ definePageMeta({
       slug="careers"
     />
     <BaseTable
+      searchable
       add-link="/obsah/pracovni-pozice/pridat"
       add-label="Přidat pracovní pozici"
       :items="items"

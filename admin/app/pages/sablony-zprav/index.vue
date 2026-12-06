@@ -137,6 +137,7 @@ definePageMeta({
       slug="message_blueprints"
     />
     <BaseTable
+      searchable
       add-link="/sablony-zprav/pridat"
       add-label="Přidat šablonu"
       :items="items"

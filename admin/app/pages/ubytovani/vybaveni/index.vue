@@ -126,6 +126,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="amenities"
     />
     <BaseTable
+      searchable
       add-link="/ubytovani/vybaveni/pridat"
       add-label="Přidat vybavení"
       :items="items"

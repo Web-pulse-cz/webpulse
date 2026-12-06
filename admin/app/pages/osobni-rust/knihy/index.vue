@@ -175,6 +175,11 @@ definePageMeta({
 
     <!-- Filtry -->
     <div class="flex flex-wrap items-center justify-between gap-3">
+      <BaseSearchInput
+        v-model="searchString"
+        label="Hledat v knihách"
+        placeholder="Hledat v knihách…"
+      />
       <div
         class="inline-flex rounded-xl bg-white p-1 shadow-sm ring-1 ring-slate-200"
         role="radiogroup"

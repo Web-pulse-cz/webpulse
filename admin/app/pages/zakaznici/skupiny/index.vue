@@ -119,6 +119,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="customers"
     />
     <BaseTable
+      searchable
       add-link="/zakaznici/skupiny/pridat"
       add-label="Přidat skupinu"
       :items="items"

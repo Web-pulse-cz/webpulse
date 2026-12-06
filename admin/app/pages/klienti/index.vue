@@ -140,6 +140,7 @@ definePageMeta({
       slug="clients"
     />
     <BaseTable
+      searchable
       add-link="/klienti/pridat"
       add-label="Přidat klienta"
       :items="items"

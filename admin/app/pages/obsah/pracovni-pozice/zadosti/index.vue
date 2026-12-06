@@ -137,6 +137,7 @@ definePageMeta({
   <div>
     <LayoutHeader :title="pageTitle" :breadcrumbs="breadcrumbs" slug="careers" />
     <BaseTable
+      searchable
       :items="items"
       :columns="[
         {

@@ -142,6 +142,7 @@ definePageMeta({
       slug="events"
     />
     <BaseTable
+      searchable
       add-link="/obsah/udalosti/pridat"
       add-label="Přidat událost"
       :items="items"

@@ -165,6 +165,7 @@ definePageMeta({
       slug="menus"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/menu/pridat"
       add-label="Přidat menu"
       :items="items"

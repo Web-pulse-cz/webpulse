@@ -398,32 +398,16 @@ onBeforeUnmount(() => {
 
         <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
           <div class="relative flex flex-1 items-center gap-x-3">
-            <div class="relative w-full max-w-md">
-              <label for="search-field" class="sr-only">Hledat v seznamu</label>
-              <MagnifyingGlassIcon
-                class="pointer-events-none absolute inset-y-0 left-3 h-full w-4 text-slate-400"
-                aria-hidden="true"
-              />
-              <input
-                id="search-field"
-                v-model="searchString"
-                class="block w-full rounded-lg border-0 bg-slate-100 py-2 pl-10 pr-4 text-sm text-slate-900 transition-colors placeholder:text-slate-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-500"
-                placeholder="Hledat v seznamu…"
-                type="search"
-                name="search"
-                autocomplete="off"
-              />
-            </div>
-
             <button
               type="button"
-              class="hidden shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200 transition-colors hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:flex"
+              class="flex h-9 w-full max-w-md items-center gap-2 rounded-lg bg-slate-100 px-3 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
               :aria-keyshortcuts="isMac ? 'Meta+K' : 'Control+K'"
               @click="commandPaletteOpen = true"
             >
-              <span>Přejít na…</span>
+              <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
+              <span class="flex-1 truncate text-left">Hledat nebo přejít…</span>
               <kbd
-                class="rounded-md bg-slate-100 px-1.5 py-0.5 font-sans text-xs font-semibold text-slate-600 ring-1 ring-slate-200"
+                class="hidden rounded-md bg-white px-1.5 py-0.5 font-sans text-xs font-medium text-slate-600 ring-1 ring-slate-200 sm:inline"
                 >{{ isMac ? '⌘' : 'Ctrl' }} K</kbd
               >
             </button>

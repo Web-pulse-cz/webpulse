@@ -142,6 +142,7 @@ definePageMeta({
       slug="reviews"
     />
     <BaseTable
+      searchable
       add-link="/obsah/reference/pridat"
       add-label="Přidat recenzi"
       :items="items"

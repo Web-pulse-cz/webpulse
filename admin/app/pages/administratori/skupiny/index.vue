@@ -146,6 +146,7 @@ definePageMeta({
       :actions="[{ type: 'add', text: 'Přidat administrátorskou skupinu' }]"
     />
     <BaseTable
+      searchable
       add-link="/administratori/skupiny/pridat"
       add-label="Přidat administrátorskou skupinu"
       :items="items"

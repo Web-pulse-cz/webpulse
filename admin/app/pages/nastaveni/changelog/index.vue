@@ -136,6 +136,7 @@ definePageMeta({
       :actions="[{ type: 'add', text: 'Přidat changelog' }]"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/changelog/pridat"
       add-label="Přidat changelog"
       :items="items"

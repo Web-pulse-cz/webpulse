@@ -146,6 +146,7 @@ definePageMeta({
   <div>
     <LayoutHeader :title="pageTitle" :breadcrumbs="breadcrumbs" />
     <BaseTable
+      searchable
       :items="items"
       :columns="[
         { key: 'id', name: 'ID', type: 'text', width: 100, hidden: false, sortable: true },

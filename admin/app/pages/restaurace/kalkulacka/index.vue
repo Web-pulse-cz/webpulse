@@ -117,6 +117,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="calorie_measurements"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/kalkulacka/pridat"
       add-label="Nová kalkulačka"
       :items="items"

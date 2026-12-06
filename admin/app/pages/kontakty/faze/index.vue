@@ -142,6 +142,7 @@ definePageMeta({
       slug="contacts"
     />
     <BaseTable
+      searchable
       add-link="/kontakty/faze/pridat"
       add-label="Přidat fázi procesu"
       :items="items"

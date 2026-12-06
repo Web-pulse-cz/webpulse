@@ -221,6 +221,7 @@ definePageMeta({
       slug="biographies"
     />
     <BaseTable
+      searchable
       add-link="/zivotopisy/pridat"
       add-label="Přidat životopis"
       :items="items"

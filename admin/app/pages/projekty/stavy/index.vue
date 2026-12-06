@@ -146,6 +146,7 @@ definePageMeta({
       slug="projects"
     />
     <BaseTable
+      searchable
       add-link="/projekty/stavy/pridat"
       add-label="Přidat stav"
       :items="items"

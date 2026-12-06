@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, getCurrentInstance, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import type { Ref } from 'vue';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue';
 
 import {
@@ -115,7 +116,18 @@ const props = defineProps({
     required: false,
     default: false,
   },
+  // Hledací pole nad tabulkou (napojené na searchString z layoutu).
+  // Zapínat jen na stránkách, které searchString sledují.
+  searchable: {
+    type: Boolean,
+    required: false,
+    default: false,
+  },
 });
+
+// Hledaný výraz drží layout; stránky ho sledují a posílají do API.
+const searchString = inject<Ref<string | null | undefined> | null>('searchString', null);
+const showSearch = computed(() => props.searchable && !!searchString && !props.compact);
 
 const emit = defineEmits([
   'delete-item',
@@ -417,18 +429,38 @@ onMounted(async () => {
 
 onBeforeUnmount(clearDeleteTimer);
 
+// Sloupec typu 'person': jméno složené z nameKeys (výchozí key), pod ním subKey (např. e-mail).
+function personName(item: any, column: any): string {
+  const keys: string[] = column.nameKeys ?? [column.key];
+  return keys
+    .map((k) => item?.[k])
+    .filter(Boolean)
+    .join(' ');
+}
+
+function personInitials(item: any, column: any): string {
+  const parts = personName(item, column).split(/\s+/).filter(Boolean);
+  const [first = '?', second] = parts;
+  return (second ? first.charAt(0) + second.charAt(0) : first.slice(0, 2)).toUpperCase();
+}
+
 const actionButtonClass =
   'rounded-md p-0.5 text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1';
 </script>
 
 <template>
   <div :class="compact ? 'w-full' : 'w-full px-4 sm:px-0'">
-    <div v-if="slug" class="relative mt-2 flex items-center justify-end">
-      <Popover v-slot="{ open }" class="relative">
+    <div
+      v-if="slug || showSearch"
+      class="relative mt-2 flex flex-wrap items-center justify-between gap-3"
+    >
+      <BaseSearchInput v-if="showSearch && searchString" v-model="searchString" />
+      <span v-else />
+      <Popover v-if="slug" v-slot="{ open }" class="relative">
         <PopoverButton
           :class="[
-            open ? 'bg-slate-50 text-slate-700' : 'bg-white text-slate-500',
-            'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-sm ring-1 ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+            open ? 'bg-slate-50 text-slate-900' : 'bg-white text-slate-700',
+            'flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium ring-1 ring-inset ring-slate-300 transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ]"
           title="Nastavení tabulky"
         >
@@ -645,10 +677,27 @@ const actionButtonClass =
                       :class="[
                         column.hidden ? 'hidden md:table-cell' : '',
                         stickyClass(index),
-                        'whitespace-nowrap py-3.5 pl-4 pr-3 text-sm font-medium text-slate-600 sm:pl-6',
+                        'whitespace-nowrap py-3 pl-4 pr-3 text-sm text-slate-700 sm:pl-6',
                       ]"
                     >
-                      <span v-if="column.type === 'text'" class="text-slate-900">
+                      <span v-if="column.type === 'person'" class="flex min-w-0 items-center gap-3">
+                        <span
+                          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700"
+                          aria-hidden="true"
+                          >{{ personInitials(item, column) }}</span
+                        >
+                        <span class="flex min-w-0 flex-col">
+                          <span class="truncate font-medium text-slate-900">{{
+                            personName(item, column)
+                          }}</span>
+                          <span
+                            v-if="column.subKey && item[column.subKey]"
+                            class="truncate text-[13px] font-normal leading-[18px] text-slate-500"
+                            >{{ item[column.subKey] }}</span
+                          >
+                        </span>
+                      </span>
+                      <span v-else-if="column.type === 'text'" class="text-slate-900">
                         {{ printText(item, column) }}
                       </span>
                       <span

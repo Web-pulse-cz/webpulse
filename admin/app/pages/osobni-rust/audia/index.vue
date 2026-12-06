@@ -125,6 +125,7 @@ definePageMeta({
       slug="audios"
     />
     <BaseTable
+      searchable
       add-link="/osobni-rust/audia/pridat"
       add-label="Přidat audio"
       :items="items"

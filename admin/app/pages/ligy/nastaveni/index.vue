@@ -128,6 +128,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="leagues"
     />
     <BaseTable
+      searchable
       add-link="/ligy/nastaveni/pridat"
       add-label="Přidat ligu"
       :items="items"

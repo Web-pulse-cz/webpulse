@@ -142,6 +142,7 @@ definePageMeta({
       slug="contacts"
     />
     <BaseTable
+      searchable
       add-link="/kontakty/ukoly/pridat"
       add-label="Přidat úkol"
       :items="items"

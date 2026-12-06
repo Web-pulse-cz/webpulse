@@ -146,6 +146,7 @@ definePageMeta({
       slug="foodstuffs"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/potraviny/kategorie/pridat"
       add-label="Přidat kategorii potravin"
       :items="items"

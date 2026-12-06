@@ -142,6 +142,7 @@ definePageMeta({
       slug="contacts"
     />
     <BaseTable
+      searchable
       add-link="/kontakty/zdroje/pridat"
       add-label="Přidat zdroj kontaktů"
       :items="items"

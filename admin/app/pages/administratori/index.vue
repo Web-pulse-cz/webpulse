@@ -141,6 +141,7 @@ definePageMeta({
       slug="users"
     />
     <BaseTable
+      searchable
       add-link="/administratori/pridat"
       add-label="Přidat uživatele"
       :items="items"

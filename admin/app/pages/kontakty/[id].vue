@@ -5,9 +5,7 @@ import {
   CheckCircleIcon,
   ClipboardDocumentListIcon,
   HeartIcon,
-  IdentificationIcon,
   PlusIcon,
-  UserIcon,
 } from '@heroicons/vue/24/outline';
 import { useActivityStore } from '~~/stores/activityStore';
 
@@ -138,7 +136,7 @@ const item = ref({
   lists: [] as [],
 });
 
-const { markClean } = useDirtyGuard(item);
+const { markClean, isDirty, discard, canDiscard } = useDirtyGuard(item);
 
 const parentContactOptions = ref({
   firstname: 'Osobní' as string,
@@ -609,7 +607,7 @@ definePageMeta({
       @save="saveItem"
     />
 
-    <LayoutTabs :tabs="tabs" class="sticky top-0 z-30 bg-slate-50/80 backdrop-blur-md" />
+    <LayoutTabs :tabs="tabs" class="sticky top-14 z-30 bg-background" />
     <div
       v-if="loading && !item.id && route.params.id !== 'pridat'"
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
@@ -625,159 +623,120 @@ definePageMeta({
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div v-show="tabs.find((tab) => tab.current && tab.link === '#info')" data-tab-panel="#info">
-        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          <div class="col-span-1 space-y-8 lg:col-span-5">
-            <LayoutContainer>
-              <div class="mb-8 flex items-center gap-3">
-                <div
-                  class="flex size-10 items-center justify-center rounded-xl bg-primary-600 text-white shadow-lg shadow-primary-100"
-                >
-                  <UserIcon class="size-6" />
-                </div>
-                <LayoutTitle class="!mb-0">Osobní profil</LayoutTitle>
+        <div class="space-y-6">
+          <LayoutFormSection title="Kontaktní údaje" description="Jak se s kontaktem spojit.">
+            <BaseFormInput
+              v-model="item.firstname"
+              label="Jméno"
+              type="text"
+              name="firstname"
+              rules="required|min:3"
+            />
+            <BaseFormInput
+              v-model="item.lastname"
+              label="Příjmení"
+              type="text"
+              name="lastname"
+              rules="required|min:3"
+            />
+            <BaseFormInput
+              v-model="item.email"
+              label="E-mail"
+              type="text"
+              name="email"
+              rules="email"
+              placeholder="klient@email.cz"
+            />
+            <BaseFormInput
+              v-model="item.phone"
+              label="Telefonní číslo"
+              type="text"
+              name="phone"
+              placeholder="+420 000 000 000"
+            />
+          </LayoutFormSection>
+
+          <LayoutFormSection
+            title="Fakturační adresa"
+            description="Sídlo nebo adresa pro fakturaci. Vše je volitelné."
+          >
+            <BaseFormInput
+              v-model="item.company"
+              label="Název firmy"
+              type="text"
+              name="company"
+              class="sm:col-span-2"
+            />
+            <BaseFormInput
+              v-model="item.street"
+              label="Ulice a číslo popisné"
+              type="text"
+              name="street"
+              class="sm:col-span-2"
+            />
+            <BaseFormInput v-model="item.zip" label="PSČ" type="text" name="zip" />
+            <BaseFormInput v-model="item.city" type="text" label="Město" name="city" />
+          </LayoutFormSection>
+
+          <LayoutFormSection
+            title="Kontext"
+            description="Čím se člověk zabývá a kam míří. Poznámku vidí jen váš tým."
+          >
+            <BaseFormInput
+              v-model="item.occupation"
+              type="text"
+              label="Práce / obor / studium"
+              name="occupation"
+              class="sm:col-span-2"
+            />
+            <BaseFormInput
+              v-model="item.goal"
+              type="text"
+              label="Sen nebo životní cíl"
+              name="goal"
+              class="sm:col-span-2"
+            />
+            <BaseFormTextarea
+              v-model="item.note"
+              label="Interní poznámka k osobě"
+              name="note"
+              rows="4"
+              class="sm:col-span-2"
+            />
+          </LayoutFormSection>
+
+          <LayoutFormSection
+            title="Původ a zařazení"
+            description="Odkud kontakt přišel, kdo ho doporučil a do jakých seznamů patří."
+          >
+            <BaseFormSelect
+              v-model="item.contact_source_id"
+              :options="sources"
+              label="Jak nás našel?"
+              name="contact_source_id"
+            />
+            <ContactAutocomplete
+              v-model="item.contact_id"
+              :contact-options="parentContactOptions"
+              label="Doporučil (ambasador)"
+            />
+            <fieldset v-if="lists && lists.length" class="sm:col-span-2">
+              <legend class="mb-2 block text-sm font-medium text-slate-700">Seznamy</legend>
+              <div class="flex flex-wrap items-center gap-2">
+                <BaseFormCheckbox
+                  v-for="(list, key) in lists"
+                  :key="key"
+                  :label="list.name"
+                  :name="list.id"
+                  :value="item.lists.includes(list.id)"
+                  :checked="item.lists.includes(list.id)"
+                  type="badge"
+                  :color="list.color"
+                  @change="addRemoveItemList(list.id)"
+                />
               </div>
-
-              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <BaseFormInput
-                  v-model="item.firstname"
-                  label="Jméno"
-                  type="text"
-                  name="firstname"
-                  rules="required|min:3"
-                />
-                <BaseFormInput
-                  v-model="item.lastname"
-                  label="Příjmení"
-                  type="text"
-                  name="lastname"
-                  rules="required|min:3"
-                />
-                <BaseFormInput
-                  v-model="item.email"
-                  label="E-mail"
-                  type="text"
-                  name="email"
-                  rules="email"
-                  class="col-span-full"
-                  placeholder="klient@email.cz"
-                />
-                <BaseFormInput
-                  v-model="item.phone"
-                  label="Telefonní číslo"
-                  type="text"
-                  name="phone"
-                  class="col-span-full"
-                  placeholder="+420 000 000 000"
-                />
-
-                <div class="col-span-full pt-4">
-                  <LayoutDivider>Fakturační adresa / Sídlo</LayoutDivider>
-                </div>
-
-                <BaseFormInput
-                  v-model="item.company"
-                  label="Název firmy (volitelné)"
-                  type="text"
-                  name="company"
-                  class="col-span-full"
-                />
-                <BaseFormInput
-                  v-model="item.street"
-                  label="Ulice a číslo popisné"
-                  type="text"
-                  name="street"
-                  class="col-span-full"
-                />
-                <BaseFormInput
-                  v-model="item.zip"
-                  label="PSČ"
-                  type="text"
-                  name="zip"
-                  class="col-span-1"
-                />
-                <BaseFormInput
-                  v-model="item.city"
-                  type="text"
-                  label="Město"
-                  name="city"
-                  class="col-span-1"
-                />
-              </div>
-            </LayoutContainer>
-          </div>
-
-          <div class="col-span-1 space-y-8 lg:col-span-7">
-            <LayoutContainer>
-              <div class="mb-8 flex items-center gap-3">
-                <div
-                  class="flex size-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
-                >
-                  <IdentificationIcon class="size-5" />
-                </div>
-                <LayoutTitle class="!mb-0">Kontext a sny</LayoutTitle>
-              </div>
-
-              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <BaseFormInput
-                  v-model="item.occupation"
-                  type="text"
-                  label="Práce / Obor / Studium"
-                  name="occupation"
-                  class="col-span-full"
-                />
-                <BaseFormInput
-                  v-model="item.goal"
-                  type="text"
-                  label="Sen nebo životní cíl"
-                  name="goal"
-                  class="col-span-full"
-                />
-                <BaseFormTextarea
-                  v-model="item.note"
-                  label="Interní poznámka k osobě"
-                  name="note"
-                  rows="4"
-                  class="col-span-full bg-slate-50 focus:bg-white"
-                />
-
-                <div class="col-span-full pt-4">
-                  <LayoutDivider>Původ kontaktu</LayoutDivider>
-                </div>
-
-                <BaseFormSelect
-                  v-model="item.contact_source_id"
-                  :options="sources"
-                  label="Jak nás našel?"
-                  name="contact_source_id"
-                />
-                <ContactAutocomplete
-                  v-model="item.contact_id"
-                  :contact-options="parentContactOptions"
-                  label="Doporučil (Ambasador)"
-                />
-
-                <div v-if="lists && lists.length" class="col-span-full mt-6">
-                  <span class="mb-4 block text-xs font-bold text-slate-400"
-                    >Segmentace kontaktu</span
-                  >
-                  <div class="flex flex-wrap items-center gap-3">
-                    <BaseFormCheckbox
-                      v-for="(list, key) in lists"
-                      :key="key"
-                      :label="list.name"
-                      :name="list.id"
-                      :value="item.lists.includes(list.id)"
-                      :checked="item.lists.includes(list.id)"
-                      type="badge"
-                      :color="list.color"
-                      class="transition-transform hover:scale-105"
-                      @change="addRemoveItemList(list.id)"
-                    />
-                  </div>
-                </div>
-              </div>
-            </LayoutContainer>
-          </div>
+            </fieldset>
+          </LayoutFormSection>
         </div>
       </div>
 
@@ -985,5 +944,12 @@ definePageMeta({
         </LayoutContainer>
       </template>
     </Form>
+    <LayoutUnsavedBar
+      :show="isDirty"
+      :saving="loading"
+      :can-discard="canDiscard"
+      @save="saveItem(false)"
+      @discard="discard"
+    />
   </div>
 </template>

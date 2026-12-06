@@ -142,6 +142,7 @@ definePageMeta({
       slug="pages"
     />
     <BaseTable
+      searchable
       add-link="/obsah/stranky/pridat"
       add-label="Přidat stránku"
       :items="items"

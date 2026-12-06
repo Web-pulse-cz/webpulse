@@ -144,6 +144,7 @@ definePageMeta({
       slug="photo_galleries"
     />
     <BaseTable
+      searchable
       add-link="/obsah/fotogalerie/pridat"
       add-label="Přidat galerii"
       :items="items"

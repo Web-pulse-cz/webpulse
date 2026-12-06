@@ -142,6 +142,7 @@ definePageMeta({
       slug="quizzes"
     />
     <BaseTable
+      searchable
       add-link="/obsah/kvizy/pridat"
       add-label="Přidat kvíz"
       :items="items"

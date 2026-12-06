@@ -258,6 +258,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
     <div v-show="activeTab === 'games'">
       <BaseTable
+        searchable
         :items="items"
         :columns="[
           { key: 'id', name: 'ID', type: 'text', width: 80, hidden: true, sortable: true },

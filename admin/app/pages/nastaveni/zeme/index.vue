@@ -137,6 +137,7 @@ definePageMeta({
       slug="countries"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/zeme/pridat"
       add-label="Přidat zemi"
       :items="items"

@@ -141,6 +141,7 @@ definePageMeta({
       slug="allergens"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/alergeny/pridat"
       add-label="Přidat alergen"
       :items="items"

@@ -153,6 +153,7 @@ definePageMeta({
       slug="filemanagers"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/filemanager/pridat"
       add-label="Přidat formát"
       :items="items"

@@ -142,6 +142,7 @@ definePageMeta({
       slug="price_offers"
     />
     <BaseTable
+      searchable
       add-link="/cenove-nabidky/pridat"
       add-label="Přidat nabídku"
       :items="items"

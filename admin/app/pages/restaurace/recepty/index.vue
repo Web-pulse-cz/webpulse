@@ -142,6 +142,7 @@ definePageMeta({
       slug="recipes"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/recepty/pridat"
       add-label="Přidat recept"
       :items="items"

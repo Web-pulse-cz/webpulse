@@ -137,6 +137,7 @@ definePageMeta({
       slug="languages"
     />
     <BaseTable
+      searchable
       add-link="/nastaveni/jazyky/pridat"
       add-label="Přidat jazyk"
       :items="items"

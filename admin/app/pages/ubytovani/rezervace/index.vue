@@ -157,6 +157,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     </div>
 
     <BaseTable
+      searchable
       add-link="/ubytovani/rezervace/pridat"
       add-label="Přidat rezervaci"
       :items="items"

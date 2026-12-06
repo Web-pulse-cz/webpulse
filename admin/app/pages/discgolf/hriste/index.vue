@@ -124,6 +124,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="courses"
     />
     <BaseTable
+      searchable
       add-link="/discgolf/hriste/pridat"
       add-label="Přidat hřiště"
       :items="items"

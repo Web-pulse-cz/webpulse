@@ -35,7 +35,7 @@ function optionLabel(tab: Tab): string {
       <select
         aria-label="Vyberte záložku"
         :value="currentLink"
-        class="col-start-1 row-start-1 w-full appearance-none rounded-xl bg-white py-2 pl-3 pr-8 text-base text-slate-900 outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600"
+        class="col-start-1 row-start-1 w-full appearance-none rounded-lg bg-white py-2 pl-3 pr-8 text-base text-slate-900 outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-600"
         @change="onSelect"
       >
         <option v-for="(tab, index) in tabs" :key="index" :value="tab.link">
@@ -48,14 +48,19 @@ function optionLabel(tab: Tab): string {
       />
     </div>
     <div class="hidden sm:block">
-      <nav class="scrollbar-hide flex space-x-4 overflow-x-auto" aria-label="Záložky">
+      <nav
+        class="scrollbar-hide flex gap-6 overflow-x-auto border-b border-slate-200"
+        aria-label="Záložky"
+      >
         <NuxtLink
           v-for="(tab, index) in tabs"
           :key="index"
           :to="tab.link"
           :class="[
-            tab.current ? 'bg-primary-100 text-primary-700' : 'text-slate-500 hover:text-slate-700',
-            'inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+            tab.current
+              ? 'border-primary-600 font-semibold text-slate-900'
+              : 'border-transparent font-medium text-slate-500 hover:border-slate-300 hover:text-slate-800',
+            '-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 py-2.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ]"
           :aria-current="tab.current ? 'page' : undefined"
         >

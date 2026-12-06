@@ -186,6 +186,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
     />
 
     <BaseTable
+      searchable
       add-link="/restaurace/rezervace/pridat"
       add-label="Nová rezervace"
       :items="items"

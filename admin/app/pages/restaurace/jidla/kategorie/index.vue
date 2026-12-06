@@ -147,6 +147,7 @@ definePageMeta({
       slug="meals"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/jidla/kategorie/pridat"
       add-label="Přidat kategorii"
       :items="items"

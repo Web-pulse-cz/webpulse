@@ -214,6 +214,7 @@ definePageMeta({
       slug="invoices"
     />
     <BaseTable
+      searchable
       add-link="/faktury/pridat"
       add-label="Přidat fakturu"
       :items="items"

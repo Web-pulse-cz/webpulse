@@ -141,6 +141,7 @@ definePageMeta({
       slug="novelties"
     />
     <BaseTable
+      searchable
       add-link="/obsah/novinky/pridat"
       add-label="Přidat novinku"
       :items="items"

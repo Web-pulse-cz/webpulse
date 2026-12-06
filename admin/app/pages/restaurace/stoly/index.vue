@@ -117,6 +117,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="restaurant_tables"
     />
     <BaseTable
+      searchable
       add-link="/restaurace/stoly/pridat"
       add-label="Přidat stůl"
       :items="items"

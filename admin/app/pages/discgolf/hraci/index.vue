@@ -124,6 +124,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
       slug="players"
     />
     <BaseTable
+      searchable
       add-link="/discgolf/hraci/pridat"
       add-label="Přidat hráče"
       :items="items"
