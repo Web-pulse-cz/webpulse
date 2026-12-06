@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
               </TransitionChild>
 
               <div
-                class="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-4 pb-6 pt-4 shadow-xl"
+                class="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-3 pb-6 pt-4 shadow-xl"
               >
                 <LayoutSiteSwitcher
                   :sites="sitesForSelect"
@@ -303,14 +303,14 @@ onBeforeUnmount(() => {
                 />
                 <button
                   type="button"
-                  class="flex h-9 w-full items-center gap-2 rounded-lg px-2.5 text-sm text-slate-500 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 px-2.5 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                   @click="
                     sidebarOpen = false;
                     commandPaletteOpen = true;
                   "
                 >
                   <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
-                  <span class="min-w-0 flex-1 truncate text-left">Hledat…</span>
+                  <span class="min-w-0 flex-1 truncate text-left">Hledat nebo přejít…</span>
                 </button>
                 <LayoutSidebarFavorites :items="quickAccess" @navigate="sidebarOpen = false" />
                 <LayoutSidebarNav
@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
       <div
         class="flex grow flex-col gap-y-5 overflow-y-auto border-r border-slate-200 bg-white pb-4 pt-4 transition-shadow duration-200"
         :class="[
-          isSidebarExpanded ? 'px-4' : 'px-3',
+          'px-3',
           sidebarCollapsed && sidebarHovered ? 'shadow-[8px_0_32px_-8px_rgba(16,24,40,0.18)]' : '',
         ]"
       >
@@ -352,8 +352,8 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="flex h-9 w-full items-center gap-2 rounded-lg text-sm text-slate-500 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-          :class="isSidebarExpanded ? 'pl-2.5 pr-1.5' : 'justify-center'"
+          class="flex h-9 w-full items-center gap-2 rounded-lg bg-slate-100 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          :class="isSidebarExpanded ? 'px-2.5' : 'justify-center'"
           :title="
             isSidebarExpanded ? undefined : 'Hledat a přejít (' + (isMac ? '⌘' : 'Ctrl') + ' K)'
           "
@@ -362,9 +362,9 @@ onBeforeUnmount(() => {
         >
           <MagnifyingGlassIcon class="size-4 shrink-0" aria-hidden="true" />
           <template v-if="isSidebarExpanded">
-            <span class="min-w-0 flex-1 truncate text-left">Hledat…</span>
+            <span class="min-w-0 flex-1 truncate text-left">Hledat nebo přejít…</span>
             <kbd
-              class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-sans text-[11px] font-medium leading-4 text-slate-600"
+              class="shrink-0 rounded border border-slate-200 bg-white px-1.5 font-sans text-[11px] font-normal leading-4 text-slate-500"
               >{{ isMac ? '⌘K' : 'Ctrl K' }}</kbd
             >
           </template>
