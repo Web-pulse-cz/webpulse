@@ -11,7 +11,7 @@ const emit = defineEmits<{ navigate: [] }>();
 </script>
 
 <template>
-  <div v-if="items.some((i) => i.name)" class="flex flex-col">
+  <div v-if="items.some((i) => i.name)" class="flex shrink-0 flex-col">
     <div class="flex items-center justify-between px-0.5 pb-1">
       <span class="label-caps text-slate-500">Oblíbené</span>
       <NuxtLink

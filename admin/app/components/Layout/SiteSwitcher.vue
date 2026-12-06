@@ -39,7 +39,7 @@ const initials = computed(() => {
 </script>
 
 <template>
-  <Menu as="div" class="relative">
+  <Menu as="div" class="relative shrink-0">
     <MenuButton
       class="flex w-full items-center gap-3 rounded-lg text-left transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
       :class="collapsed ? 'justify-center p-1.5' : 'p-2 ring-1 ring-slate-200'"
