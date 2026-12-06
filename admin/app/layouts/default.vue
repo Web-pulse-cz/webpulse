@@ -420,6 +420,8 @@ onBeforeUnmount(() => {
       <main class="flex-1 pb-12 pt-6">
         <div class="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
           <slot />
+          <!-- Lišta „Máte neuložené změny“ (LayoutHeader ji sem teleportuje) -->
+          <div id="page-bottom-bar" class="no-print sticky bottom-4 z-30" />
         </div>
       </main>
 

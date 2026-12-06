@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ExclamationTriangleIcon } from '@heroicons/vue/20/solid';
+
 // Lišta u spodního okraje okna, dokud má formulář neuložené změny.
 withDefaults(
   defineProps<{
@@ -24,11 +26,11 @@ const emit = defineEmits<{ save: []; discard: [] }>();
   >
     <div
       v-if="show"
-      class="no-print sticky bottom-4 z-30 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-200"
+      class="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 py-2.5 pl-4 pr-2.5 shadow-lg ring-1 ring-amber-300"
       role="status"
     >
-      <span class="flex items-center gap-2 text-sm font-medium text-slate-700">
-        <span class="size-2 rounded-full bg-amber-500" aria-hidden="true" />
+      <span class="flex items-center gap-2.5 text-sm font-medium text-amber-900">
+        <ExclamationTriangleIcon class="size-5 shrink-0 text-amber-600" aria-hidden="true" />
         Máte neuložené změny
       </span>
       <div class="flex items-center gap-2">

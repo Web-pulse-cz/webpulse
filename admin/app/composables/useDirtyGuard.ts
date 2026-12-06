@@ -1,4 +1,13 @@
-import type { Ref } from 'vue';
+import type { ComputedRef, InjectionKey, Ref } from 'vue';
+
+export interface DirtyGuardContext {
+  isDirty: ComputedRef<boolean>;
+  canDiscard: boolean;
+  discard: () => void;
+}
+
+/** LayoutHeader stránky si přes tento klíč zobrazí lištu „Máte neuložené změny“. */
+export const DIRTY_GUARD_KEY: InjectionKey<DirtyGuardContext> = Symbol('dirtyGuard');
 
 type DirtySource = Ref<unknown> | (() => unknown);
 
@@ -72,6 +81,8 @@ export function useDirtyGuard(source: DirtySource, opts: DirtyGuardOptions = {})
   onBeforeUnmount(() => {
     window.removeEventListener('beforeunload', onBeforeUnload);
   });
+
+  provide(DIRTY_GUARD_KEY, { isDirty, canDiscard, discard });
 
   return {
     isDirty,

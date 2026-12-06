@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import {
   StarIcon,
@@ -13,6 +13,7 @@ import {
   Cog6ToothIcon,
   EllipsisHorizontalIcon,
 } from '@heroicons/vue/24/outline';
+import { DIRTY_GUARD_KEY } from '~/composables/useDirtyGuard';
 
 const permissions = usePermissions();
 
@@ -265,6 +266,16 @@ const mobileOverflowActions = computed(() =>
 
 const hasSaveAction = computed(() => resolvedActions.value.some((item) => item.config.isSave));
 
+// Lišta „Máte neuložené změny“: stránka hlídá změny přes useDirtyGuard (provide),
+// uložení jde stejnou cestou jako tlačítko Uložit v hlavičce (zůstat na stránce).
+const dirtyGuard = inject(DIRTY_GUARD_KEY, null);
+const showUnsavedBar = computed(() => hasSaveAction.value && !!dirtyGuard?.isDirty.value);
+
+function saveFromBar() {
+  if (props.saving) return;
+  emit('save', false);
+}
+
 function runAction(item: ResolvedAction) {
   if (item.config.isSave && props.saving) return;
   item.config.run(item.action);
@@ -492,5 +503,17 @@ const emitUpdateFilters = (query: Record<string, any>) => {
     </div>
 
     <QuickAccessDialog v-model:show="quickAccessDialogShow" v-model:form="quickAccessItem" />
+
+    <ClientOnly>
+      <Teleport to="#page-bottom-bar">
+        <LayoutUnsavedBar
+          :show="showUnsavedBar"
+          :saving="saving"
+          :can-discard="dirtyGuard?.canDiscard ?? false"
+          @save="saveFromBar"
+          @discard="dirtyGuard?.discard()"
+        />
+      </Teleport>
+    </ClientOnly>
   </div>
 </template>

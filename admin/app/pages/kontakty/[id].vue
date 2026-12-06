@@ -136,7 +136,7 @@ const item = ref({
   lists: [] as [],
 });
 
-const { markClean, isDirty, discard, canDiscard } = useDirtyGuard(item);
+const { markClean } = useDirtyGuard(item);
 
 const parentContactOptions = ref({
   firstname: 'Osobní' as string,
@@ -928,12 +928,5 @@ definePageMeta({
         </LayoutContainer>
       </template>
     </Form>
-    <LayoutUnsavedBar
-      :show="isDirty"
-      :saving="loading"
-      :can-discard="canDiscard"
-      @save="saveItem(false)"
-      @discard="discard"
-    />
   </div>
 </template>
