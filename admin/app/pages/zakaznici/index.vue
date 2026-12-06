@@ -177,9 +177,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            active: { label: 'Aktivní', class: 'bg-emerald-100 text-emerald-700' },
-            inactive: { label: 'Neaktivní', class: 'bg-slate-100 text-slate-600' },
-            blocked: { label: 'Blokovaný', class: 'bg-red-100 text-red-700' },
+            active: { label: 'Aktivní', class: 'bg-emerald-50 text-emerald-700' },
+            inactive: { label: 'Neaktivní', class: 'bg-slate-100 text-slate-700' },
+            blocked: { label: 'Blokovaný', class: 'bg-red-50 text-red-700' },
           },
         },
       ]"

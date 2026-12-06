@@ -142,10 +142,10 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            available: { label: 'Volný', class: 'bg-emerald-100 text-emerald-700' },
-            occupied: { label: 'Obsazený', class: 'bg-red-100 text-red-700' },
-            reserved: { label: 'Rezervovaný', class: 'bg-amber-100 text-amber-700' },
-            maintenance: { label: 'Údržba', class: 'bg-slate-100 text-slate-600' },
+            available: { label: 'Volný', class: 'bg-emerald-50 text-emerald-700' },
+            occupied: { label: 'Obsazený', class: 'bg-red-50 text-red-700' },
+            reserved: { label: 'Rezervovaný', class: 'bg-amber-50 text-amber-700' },
+            maintenance: { label: 'Údržba', class: 'bg-slate-100 text-slate-700' },
           },
         },
         {

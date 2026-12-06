@@ -549,11 +549,11 @@ definePageMeta({
                     <span class="text-sm font-medium text-slate-900">{{ inv.number || '—' }}</span>
                     <span class="text-sm text-slate-500">{{ inv.subject }}</span>
                     <span
-                      class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                       :class="{
-                        'bg-green-100 text-green-700': inv.status === 'paid',
-                        'bg-yellow-100 text-yellow-700': inv.status === 'sent',
-                        'bg-red-100 text-red-700': inv.status === 'overdue',
+                        'bg-green-50 text-green-700': inv.status === 'paid',
+                        'bg-yellow-50 text-yellow-700': inv.status === 'sent',
+                        'bg-red-50 text-red-700': inv.status === 'overdue',
                         'bg-slate-100 text-slate-700': inv.status === 'open',
                         'bg-gray-100 text-gray-500': inv.status === 'cancelled',
                       }"
@@ -617,13 +617,13 @@ definePageMeta({
                         >{{ offer.code }} — {{ offer.title }}</span
                       >
                       <span
-                        class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                        class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                         :class="{
-                          'bg-slate-100 text-slate-600': offer.status === 'draft',
-                          'bg-blue-100 text-blue-700': offer.status === 'sent',
-                          'bg-emerald-100 text-emerald-700': offer.status === 'accepted',
-                          'bg-red-100 text-red-700': offer.status === 'rejected',
-                          'bg-amber-100 text-amber-700': offer.status === 'expired',
+                          'bg-slate-100 text-slate-700': offer.status === 'draft',
+                          'bg-blue-50 text-blue-700': offer.status === 'sent',
+                          'bg-emerald-50 text-emerald-700': offer.status === 'accepted',
+                          'bg-red-50 text-red-700': offer.status === 'rejected',
+                          'bg-amber-50 text-amber-700': offer.status === 'expired',
                         }"
                       >
                         {{

@@ -302,9 +302,9 @@ definePageMeta({ middleware: 'sanctum:auth' });
             hidden: false,
             sortable: false,
             map: {
-              draft: { label: 'Koncept', class: 'bg-slate-100 text-slate-600' },
-              in_progress: { label: 'Probíhá', class: 'bg-amber-100 text-amber-700' },
-              completed: { label: 'Dokončeno', class: 'bg-emerald-100 text-emerald-700' },
+              draft: { label: 'Koncept', class: 'bg-slate-100 text-slate-700' },
+              in_progress: { label: 'Probíhá', class: 'bg-amber-50 text-amber-700' },
+              completed: { label: 'Dokončeno', class: 'bg-emerald-50 text-emerald-700' },
             },
           },
           {

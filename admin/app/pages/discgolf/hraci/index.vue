@@ -147,7 +147,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: false,
           map: {
-            true: { label: 'Ano', class: 'bg-emerald-100 text-emerald-700' },
+            true: { label: 'Ano', class: 'bg-emerald-50 text-emerald-700' },
             false: { label: 'Ne', class: 'bg-slate-100 text-slate-500' },
           },
         },

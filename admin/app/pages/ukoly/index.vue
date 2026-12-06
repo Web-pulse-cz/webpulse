@@ -50,10 +50,10 @@ const priorityOptions = ref([
 ]);
 
 const priorityColors: Record<string, string> = {
-  critical: 'bg-red-100 text-red-700',
-  high: 'bg-orange-100 text-orange-700',
-  normal: 'bg-slate-100 text-slate-600',
-  low: 'bg-blue-100 text-blue-600',
+  critical: 'bg-red-50 text-red-700',
+  high: 'bg-orange-50 text-orange-700',
+  normal: 'bg-slate-100 text-slate-700',
+  low: 'bg-blue-50 text-blue-700',
 };
 
 // ─── Loaders ───────────────────────────────────────────────
@@ -437,11 +437,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <span class="text-sm font-bold text-slate-900">{{ board.name }}</span>
             <span
               v-if="board.is_completed"
-              class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700"
+              class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
               >Dokončený</span
             >
             <span
-              class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500"
+              class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >{{ board.tasks?.length || 0 }}</span
             >
           </div>
@@ -486,7 +486,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   >
                   <span
                     v-if="task.project_name"
-                    class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500"
+                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ task.project_name }}</span
                   >
                 </div>

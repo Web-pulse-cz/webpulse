@@ -25,10 +25,10 @@ const breadcrumbs = ref([
 ]);
 
 const statusMap: Record<string, { label: string; class: string }> = {
-  pending: { label: 'Čeká', class: 'bg-amber-100 text-amber-700' },
-  confirmed: { label: 'Potvrzeno', class: 'bg-blue-100 text-blue-700' },
-  completed: { label: 'Dokončeno', class: 'bg-slate-100 text-slate-600' },
-  cancelled: { label: 'Zrušeno', class: 'bg-red-100 text-red-700' },
+  pending: { label: 'Čeká', class: 'bg-amber-50 text-amber-700' },
+  confirmed: { label: 'Potvrzeno', class: 'bg-blue-50 text-blue-700' },
+  completed: { label: 'Dokončeno', class: 'bg-slate-100 text-slate-700' },
+  cancelled: { label: 'Zrušeno', class: 'bg-red-50 text-red-700' },
   no_show: { label: 'Nedorazili', class: 'bg-red-50 text-red-500' },
 };
 
@@ -519,7 +519,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <div v-if="bookingCounts[day.dateStr]" class="mt-1 flex justify-center">
                 <span
-                  class="inline-flex items-center rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold text-white"
+                  class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
                 >
                   {{ bookingCounts[day.dateStr] }}
                 </span>
@@ -583,8 +583,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     {{ booking.first_name }} {{ booking.last_name }}
                   </span>
                   <span
-                    class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                    :class="statusMap[booking.status]?.class || 'bg-slate-100 text-slate-600'"
+                    class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
+                    :class="statusMap[booking.status]?.class || 'bg-slate-100 text-slate-700'"
                   >
                     {{ statusMap[booking.status]?.label || booking.status }}
                   </span>

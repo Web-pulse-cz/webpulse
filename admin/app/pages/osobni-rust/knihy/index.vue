@@ -312,10 +312,10 @@ definePageMeta({
                 </p>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset"
+                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
                 :class="
                   book.is_read
-                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    ? 'bg-emerald-50 text-emerald-700'
                     : 'bg-slate-50 text-slate-500 ring-slate-200'
                 "
               >
@@ -329,7 +329,7 @@ definePageMeta({
                 v-for="keyword in book.keywords"
                 :key="keyword"
                 type="button"
-                class="rounded-md bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-200 hover:bg-primary-100"
+                class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 hover:bg-primary-100"
                 :title="`Hledat „${keyword}“`"
                 @click="searchKeyword(keyword)"
               >
@@ -354,7 +354,7 @@ definePageMeta({
                   class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 ring-1 ring-inset"
                   :class="
                     book.tasks_total - book.tasks_done
-                      ? 'bg-amber-50 text-amber-700 ring-amber-200'
+                      ? 'bg-amber-50 text-amber-700'
                       : 'bg-slate-50 text-slate-400 ring-slate-200'
                   "
                   title="Nesplněné úkoly"

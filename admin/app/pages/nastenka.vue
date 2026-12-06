@@ -28,10 +28,10 @@ const priorityOptions = ref([
 ]);
 
 const priorityColors: Record<string, string> = {
-  critical: 'bg-red-100 text-red-700',
-  high: 'bg-orange-100 text-orange-700',
-  medium: 'bg-slate-100 text-slate-600',
-  low: 'bg-blue-100 text-blue-600',
+  critical: 'bg-red-50 text-red-700',
+  high: 'bg-orange-50 text-orange-700',
+  medium: 'bg-slate-100 text-slate-700',
+  low: 'bg-blue-50 text-blue-700',
 };
 
 // Mapování na Tailwind třídy (stejný vzor jako Props/Badge.vue) — BaseFormColorPicker
@@ -368,7 +368,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
               />
               <span class="truncate text-sm font-bold text-slate-900">{{ section.name }}</span>
               <span
-                class="shrink-0 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-500"
+                class="inline-flex shrink-0 items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >
                 {{ section.cards?.length || 0 }}
               </span>

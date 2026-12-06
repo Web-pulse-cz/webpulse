@@ -438,9 +438,9 @@ const addGroup = () => {
                   <span
                     :class="[
                       item.active
-                        ? 'bg-emerald-50 text-emerald-600'
+                        ? 'bg-emerald-50 text-emerald-700'
                         : 'bg-slate-100 text-slate-500',
-                      'rounded-full px-2.5 py-1 text-xs font-semibold',
+                      'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium',
                     ]"
                   >
                     {{ item.active ? 'Zobrazeno na webu' : 'Skryto' }}
@@ -835,7 +835,7 @@ const addGroup = () => {
                       :class="[
                         'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
                         item.translations[selectedLocale].value.days[day.key]?.closed
-                          ? 'bg-red-50 text-red-600 ring-1 ring-red-200'
+                          ? 'bg-red-50 text-red-700'
                           : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:bg-slate-100',
                       ]"
                       @click="toggleDayClosed(day.key)"
@@ -945,7 +945,7 @@ const addGroup = () => {
                         :class="[
                           'rounded-full px-3 py-1 text-xs font-semibold transition-colors',
                           exception.closed
-                            ? 'bg-red-50 text-red-600 ring-1 ring-red-200'
+                            ? 'bg-red-50 text-red-700'
                             : 'bg-white text-slate-500 ring-1 ring-slate-200 hover:bg-slate-100',
                         ]"
                         @click="toggleExceptionClosed(exIndex)"

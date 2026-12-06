@@ -24,13 +24,13 @@ const priorityConfig = computed(() => {
 const typeConfig = computed(() => {
   switch (props.changelog.type) {
     case 'feature':
-      return { classes: 'bg-primary-50 text-primary-600', text: 'Nová funkce' };
+      return { classes: 'bg-primary-50 text-primary-700', text: 'Nová funkce' };
     case 'bugfix':
-      return { classes: 'bg-rose-50 text-rose-600', text: 'Oprava chyby' };
+      return { classes: 'bg-rose-50 text-rose-700', text: 'Oprava chyby' };
     case 'design':
-      return { classes: 'bg-emerald-50 text-emerald-600', text: 'Design' };
+      return { classes: 'bg-emerald-50 text-emerald-700', text: 'Design' };
     default:
-      return { classes: 'bg-slate-100 text-slate-600', text: 'Ostatní' };
+      return { classes: 'bg-slate-100 text-slate-700', text: 'Ostatní' };
   }
 });
 </script>
@@ -54,11 +54,14 @@ const typeConfig = computed(() => {
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
-        <span class="rounded-md px-1.5 py-0.5 text-[10px] font-bold" :class="typeConfig.classes">
+        <span
+          class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
+          :class="typeConfig.classes"
+        >
           {{ typeConfig.text }}
         </span>
         <span
-          class="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-slate-600"
+          class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700"
         >
           v{{ changelog.version }}
         </span>

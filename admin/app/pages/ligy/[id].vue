@@ -174,10 +174,14 @@ definePageMeta({ middleware: 'sanctum:auth' });
 
     <template v-else-if="league">
       <div class="flex flex-wrap items-center gap-3 text-sm text-slate-600">
-        <span class="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
+        <span
+          class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
+        >
           {{ scoringLabel(league.scoring_type) }}
         </span>
-        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+        <span
+          class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+        >
           {{ league.visibility === 'invite' ? 'Na pozvání' : 'Pro všechny' }}
         </span>
         <NuxtLink

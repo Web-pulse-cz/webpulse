@@ -143,8 +143,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            points: { label: 'Body', class: 'bg-primary-100 text-primary-700' },
-            minutes: { label: 'Minuty', class: 'bg-amber-100 text-amber-700' },
+            points: { label: 'Body', class: 'bg-primary-50 text-primary-700' },
+            minutes: { label: 'Minuty', class: 'bg-amber-50 text-amber-700' },
           },
         },
         {
@@ -155,8 +155,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            public: { label: 'Pro všechny', class: 'bg-emerald-100 text-emerald-700' },
-            invite: { label: 'Na pozvání', class: 'bg-slate-100 text-slate-600' },
+            public: { label: 'Pro všechny', class: 'bg-emerald-50 text-emerald-700' },
+            invite: { label: 'Na pozvání', class: 'bg-slate-100 text-slate-700' },
           },
         },
         {

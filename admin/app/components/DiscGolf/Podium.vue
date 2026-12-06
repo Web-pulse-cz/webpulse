@@ -54,19 +54,19 @@ const podium = computed(() => {
 const meta: Record<number, { block: string; badge: string; height: string; ring: string }> = {
   1: {
     block: 'bg-gradient-to-b from-amber-300 to-amber-400',
-    badge: 'bg-amber-100 text-amber-700 ring-amber-300',
+    badge: 'bg-amber-50 text-amber-700',
     height: 'h-28',
     ring: 'ring-amber-300',
   },
   2: {
     block: 'bg-gradient-to-b from-slate-300 to-slate-400',
-    badge: 'bg-slate-100 text-slate-600 ring-slate-300',
+    badge: 'bg-slate-100 text-slate-700',
     height: 'h-20',
     ring: 'ring-slate-300',
   },
   3: {
     block: 'bg-gradient-to-b from-orange-300 to-orange-400',
-    badge: 'bg-orange-100 text-orange-700 ring-orange-300',
+    badge: 'bg-orange-50 text-orange-700',
     height: 'h-16',
     ring: 'ring-orange-300',
   },

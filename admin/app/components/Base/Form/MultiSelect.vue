@@ -110,14 +110,14 @@ function onBlur() {
       <span
         v-for="option in selected"
         :key="option.id"
-        class="inline-flex items-center gap-1.5 rounded-md bg-slate-100 py-0.5 pl-2 pr-1 text-[13px] font-medium text-slate-800"
+        :class="[badgeClass(option.color), 'pr-1']"
+        :style="badgeStyle(option.color)"
       >
-        <PropsBadgeDot :color="option.color" />
         {{ option.name }}
         <button
           v-if="!disabled"
           type="button"
-          class="rounded p-0.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+          class="rounded-full p-0.5 opacity-70 hover:bg-black/5 hover:opacity-100"
           :aria-label="`Odebrat ${option.name}`"
           @click.stop="remove(option.id)"
         >

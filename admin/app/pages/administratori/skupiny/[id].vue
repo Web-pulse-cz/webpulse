@@ -516,7 +516,9 @@ definePageMeta({
                 </div>
                 <LayoutTitle class="!mb-0">Uživatelé v této skupině</LayoutTitle>
               </div>
-              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+              <span
+                class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+              >
                 {{ item.users?.length || 0 }}
               </span>
             </div>

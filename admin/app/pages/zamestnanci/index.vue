@@ -149,10 +149,10 @@ definePageMeta({ middleware: 'sanctum:auth' });
           hidden: false,
           sortable: true,
           map: {
-            active: { label: 'Aktivní', class: 'bg-emerald-100 text-emerald-700' },
-            on_leave: { label: 'Na dovolené', class: 'bg-amber-100 text-amber-700' },
-            terminated: { label: 'Ukončený', class: 'bg-red-100 text-red-700' },
-            suspended: { label: 'Pozastavený', class: 'bg-slate-100 text-slate-600' },
+            active: { label: 'Aktivní', class: 'bg-emerald-50 text-emerald-700' },
+            on_leave: { label: 'Na dovolené', class: 'bg-amber-50 text-amber-700' },
+            terminated: { label: 'Ukončený', class: 'bg-red-50 text-red-700' },
+            suspended: { label: 'Pozastavený', class: 'bg-slate-100 text-slate-700' },
           },
         },
         {

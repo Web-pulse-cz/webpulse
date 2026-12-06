@@ -210,7 +210,7 @@ definePageMeta({
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold text-slate-400">Právě upravujete:</span>
                 <span
-                  class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-tight text-white"
+                  class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                 >
                   {{ selectedLocale }}
                 </span>

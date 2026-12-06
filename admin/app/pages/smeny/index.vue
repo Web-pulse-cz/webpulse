@@ -307,7 +307,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             <div
               v-for="shift in shiftsForDay(day.dateStr)"
               :key="shift.id"
-              class="rounded-md px-1.5 py-0.5 text-[10px] font-medium leading-tight transition hover:opacity-80"
+              class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium transition hover:opacity-80"
               :style="{
                 backgroundColor: (shift.template?.color || '#6366f1') + '20',
                 color: shift.template?.color || '#6366f1',

@@ -75,7 +75,7 @@ function addRemoveToFiltersQuery(slug: string, value: number) {
       <PopoverButton
         :class="[
           activeCount
-            ? 'bg-primary-50 text-primary-700 ring-primary-300'
+            ? 'bg-primary-50 text-primary-700'
             : open
               ? 'bg-slate-50 text-slate-900 ring-slate-400'
               : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50 hover:ring-slate-400',

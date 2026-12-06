@@ -601,10 +601,10 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     <label
                       v-for="allergen in allergens"
                       :key="allergen.id"
-                      class="flex cursor-pointer items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1 ring-inset transition-all"
+                      class="flex cursor-pointer items-center gap-2 rounded-full px-2 py-0.5 text-xs font-medium transition-all"
                       :class="
                         (menuItem.allergen_ids || []).includes(allergen.id)
-                          ? 'bg-red-50 text-red-700 ring-red-200'
+                          ? 'bg-red-50 text-red-700'
                           : 'bg-white text-slate-500 ring-slate-200 hover:ring-slate-300'
                       "
                     >
@@ -641,7 +641,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 <div class="flex items-center gap-2">
                   <span class="text-[10px] font-bold text-slate-400">Jazyk:</span>
                   <span
-                    class="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-tight text-white"
+                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                   >
                     {{ selectedLocale }}
                   </span>

@@ -37,13 +37,13 @@ function openDeleteDialog() {
 const getIconBgColor = (type: string) => {
   switch (type) {
     case 'meeting':
-      return 'bg-amber-100 text-amber-600';
+      return 'bg-amber-50 text-amber-700';
     case 'call':
-      return 'bg-emerald-100 text-emerald-600';
+      return 'bg-emerald-50 text-emerald-700';
     case 'email':
-      return 'bg-primary-100 text-primary-600';
+      return 'bg-primary-50 text-primary-700';
     case 'activity':
-      return 'bg-sky-100 text-sky-600';
+      return 'bg-sky-50 text-sky-700';
     default:
       return 'bg-slate-100 text-slate-500';
   }

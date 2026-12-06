@@ -28,8 +28,8 @@ const valueLabel = computed(() => {
 
 const valueClass = computed(() => {
   if (!props.activity.counts_to_league) return 'bg-slate-100 text-slate-400 ring-slate-200';
-  if (props.activity.value < 0) return 'bg-red-50 text-red-700 ring-red-200';
-  return 'bg-primary-50 text-primary-700 ring-primary-200';
+  if (props.activity.value < 0) return 'bg-red-50 text-red-700';
+  return 'bg-primary-50 text-primary-700';
 });
 
 const canIncrease = computed(
@@ -46,7 +46,7 @@ const canIncrease = computed(
       <div class="flex items-center gap-2">
         <span class="truncate text-sm font-semibold text-slate-800">{{ activity.name }}</span>
         <span
-          class="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-bold tabular-nums ring-1 ring-inset"
+          class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium tabular-nums"
           :class="valueClass"
         >
           {{ valueLabel }}
@@ -64,7 +64,7 @@ const canIncrease = computed(
         </span>
         <span
           v-if="!activity.counts_to_league"
-          class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500"
+          class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
         >
           nezapočítává se
         </span>

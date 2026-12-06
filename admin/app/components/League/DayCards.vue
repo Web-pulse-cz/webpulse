@@ -37,14 +37,14 @@ const { formatScore, dayLabel } = useLeague();
         {{ dayLabel(day.date).month }}
       </span>
       <span
-        class="mt-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums"
+        class="mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium tabular-nums"
         :class="
           selected === day.date
             ? 'bg-white/20 text-white'
             : day.total > 0
-              ? 'bg-emerald-100 text-emerald-700'
+              ? 'bg-emerald-50 text-emerald-700'
               : day.total < 0
-                ? 'bg-red-100 text-red-700'
+                ? 'bg-red-50 text-red-700'
                 : 'bg-slate-100 text-slate-400'
         "
       >

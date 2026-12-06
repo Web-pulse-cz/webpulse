@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Neutrální štítek s barevnou tečkou – v tabulkách s mnoha štítky působí klidněji.
+// Štítek v jednotném vzhledu (utils/badge.ts).
 defineProps({
   color: {
     type: String,
@@ -10,10 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <span
-    class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
-  >
-    <PropsBadgeDot :color="color" />
+  <span :class="badgeClass(color)" :style="badgeStyle(color)">
     <slot />
   </span>
 </template>

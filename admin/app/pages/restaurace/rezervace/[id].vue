@@ -56,12 +56,12 @@ const sourceOptions = ref([
 ]);
 
 const statusColors: Record<string, string> = {
-  pending: 'bg-amber-100 text-amber-700',
-  confirmed: 'bg-blue-100 text-blue-700',
-  seated: 'bg-emerald-100 text-emerald-700',
-  completed: 'bg-slate-100 text-slate-600',
-  cancelled: 'bg-red-100 text-red-700',
-  no_show: 'bg-red-50 text-red-500',
+  pending: 'bg-amber-50 text-amber-700',
+  confirmed: 'bg-blue-50 text-blue-700',
+  seated: 'bg-emerald-50 text-emerald-700',
+  completed: 'bg-slate-100 text-slate-700',
+  cancelled: 'bg-red-50 text-red-700',
+  no_show: 'bg-red-50 text-red-700',
 };
 
 async function loadItem() {
@@ -266,7 +266,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
             >
               <div class="flex items-center gap-2">
                 <span
-                  class="rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-bold text-white"
+                  class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
                   >Registrovaný zákazník</span
                 >
                 <NuxtLink
@@ -347,8 +347,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
             </div>
             <div class="mt-3 text-center">
               <span
-                class="inline-block rounded-full px-3 py-1 text-xs font-bold"
-                :class="statusColors[item.status] || 'bg-slate-100 text-slate-600'"
+                class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
+                :class="statusColors[item.status] || 'bg-slate-100 text-slate-700'"
               >
                 {{ statusOptions.find((s) => s.value === item.status)?.name || item.status }}
               </span>

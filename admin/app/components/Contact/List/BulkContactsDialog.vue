@@ -211,7 +211,7 @@ const segmentClass = (active: boolean) =>
                 <div class="mb-6 flex items-center gap-3">
                   <div
                     class="flex size-10 items-center justify-center rounded-xl"
-                    :class="isRemove ? 'bg-red-50 text-red-600' : 'bg-primary-50 text-primary-600'"
+                    :class="isRemove ? 'bg-red-50 text-red-700' : 'bg-primary-50 text-primary-700'"
                   >
                     <UserMinusIcon v-if="isRemove" class="size-6" />
                     <UserPlusIcon v-else class="size-6" />

@@ -620,12 +620,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             contract.title
                           }}</span>
                           <span
-                            class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                             :class="{
-                              'bg-emerald-100 text-emerald-700': contract.status === 'active',
-                              'bg-slate-100 text-slate-600': contract.status === 'draft',
-                              'bg-red-100 text-red-700': contract.status === 'terminated',
-                              'bg-amber-100 text-amber-700': contract.status === 'expired',
+                              'bg-emerald-50 text-emerald-700': contract.status === 'active',
+                              'bg-slate-100 text-slate-700': contract.status === 'draft',
+                              'bg-red-50 text-red-700': contract.status === 'terminated',
+                              'bg-amber-50 text-amber-700': contract.status === 'expired',
                             }"
                           >
                             {{
@@ -638,7 +638,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             }}
                           </span>
                           <span
-                            class="rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-medium text-primary-600"
+                            class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
                           >
                             {{
                               {

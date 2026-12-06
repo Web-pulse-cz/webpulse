@@ -424,10 +424,10 @@ const priorityOptions = ref([
   { value: 'critical', name: 'Kritická' },
 ]);
 const priorityColors: Record<string, string> = {
-  critical: 'bg-red-100 text-red-700',
-  high: 'bg-orange-100 text-orange-700',
-  normal: 'bg-slate-100 text-slate-600',
-  low: 'bg-blue-100 text-blue-600',
+  critical: 'bg-red-50 text-red-700',
+  high: 'bg-orange-50 text-orange-700',
+  normal: 'bg-slate-100 text-slate-700',
+  low: 'bg-blue-50 text-blue-700',
 };
 
 // ─── Files, Contracts & Price Offers (Soubory tab) ──────────────────────────────
@@ -733,7 +733,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   class="cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition"
                   :class="
                     item.tags?.some((t) => (t.id || t) === tag.id)
-                      ? 'bg-primary-100 text-primary-700 ring-1 ring-primary-300'
+                      ? 'bg-primary-50 text-primary-700'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   "
                 >
@@ -825,11 +825,11 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <span class="text-sm font-bold text-slate-900">{{ board.name }}</span>
                   <span
                     v-if="board.is_completed"
-                    class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700"
+                    class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
                     >Dokončený</span
                   >
                   <span
-                    class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500"
+                    class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                     >{{ board.tasks?.length || 0 }}</span
                   >
                 </div>
@@ -859,7 +859,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                         <span class="text-sm font-medium text-slate-900">{{ task.name }}</span>
                         <span
                           v-if="task.priority && task.priority !== 'normal'"
-                          class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                          class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                           :class="priorityColors[task.priority]"
                           >{{ task.priority }}</span
                         >
@@ -883,7 +883,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             v-for="targetBoard in boards.filter((b) => b.id !== board.id)"
                             :key="targetBoard.id"
                             type="button"
-                            class="rounded-md px-2 py-0.5 text-[10px] font-medium text-slate-400 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:text-slate-700"
+                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-700"
                             @click="moveTask(task.id, targetBoard.id)"
                           >
                             &rarr; {{ targetBoard.name }}
@@ -972,7 +972,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   <div class="flex items-center gap-2">
                     <span class="text-sm font-medium text-slate-900">{{ cost.name }}</span>
                     <span
-                      class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
+                      class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                       >{{ cost.category }}</span
                     >
                   </div>
@@ -1038,12 +1038,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             contract.title
                           }}</span>
                           <span
-                            class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                             :class="{
-                              'bg-emerald-100 text-emerald-700': contract.status === 'active',
-                              'bg-slate-100 text-slate-600': contract.status === 'draft',
-                              'bg-red-100 text-red-700': contract.status === 'terminated',
-                              'bg-amber-100 text-amber-700': contract.status === 'expired',
+                              'bg-emerald-50 text-emerald-700': contract.status === 'active',
+                              'bg-slate-100 text-slate-700': contract.status === 'draft',
+                              'bg-red-50 text-red-700': contract.status === 'terminated',
+                              'bg-amber-50 text-amber-700': contract.status === 'expired',
                             }"
                           >
                             {{
@@ -1098,13 +1098,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
                             >{{ offer.code }} — {{ offer.title }}</span
                           >
                           <span
-                            class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                             :class="{
-                              'bg-slate-100 text-slate-600': offer.status === 'draft',
-                              'bg-blue-100 text-blue-700': offer.status === 'sent',
-                              'bg-emerald-100 text-emerald-700': offer.status === 'accepted',
-                              'bg-red-100 text-red-700': offer.status === 'rejected',
-                              'bg-amber-100 text-amber-700': offer.status === 'expired',
+                              'bg-slate-100 text-slate-700': offer.status === 'draft',
+                              'bg-blue-50 text-blue-700': offer.status === 'sent',
+                              'bg-emerald-50 text-emerald-700': offer.status === 'accepted',
+                              'bg-red-50 text-red-700': offer.status === 'rejected',
+                              'bg-amber-50 text-amber-700': offer.status === 'expired',
                             }"
                           >
                             {{

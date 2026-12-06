@@ -822,10 +822,10 @@ const actionButtonClass =
 
                       <span
                         v-else-if="column.type === 'mapped' && column.map"
-                        class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                        class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                         :class="
                           column.map[printText(item, column)]?.class ||
-                          'bg-slate-100 text-slate-600'
+                          'bg-slate-100 text-slate-700'
                         "
                       >
                         {{ column.map[printText(item, column)]?.label || printText(item, column) }}

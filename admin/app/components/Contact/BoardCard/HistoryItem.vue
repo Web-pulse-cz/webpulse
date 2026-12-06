@@ -22,10 +22,10 @@ const priorityLabels: Record<string, string> = {
 };
 
 const priorityColors: Record<string, string> = {
-  critical: 'bg-red-100 text-red-700',
-  high: 'bg-orange-100 text-orange-700',
-  medium: 'bg-slate-100 text-slate-600',
-  low: 'bg-blue-100 text-blue-600',
+  critical: 'bg-red-50 text-red-700',
+  high: 'bg-orange-50 text-orange-700',
+  medium: 'bg-slate-100 text-slate-700',
+  low: 'bg-blue-50 text-blue-700',
 };
 </script>
 
@@ -51,13 +51,13 @@ const priorityColors: Record<string, string> = {
           <div class="flex flex-col justify-center">
             <div class="flex items-center gap-2">
               <span
-                class="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-violet-700"
+                class="inline-flex items-center rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700"
               >
                 Nástěnka
               </span>
               <span
                 v-if="card.section"
-                class="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200"
+                class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
               >
                 {{ card.section.name }}
               </span>
@@ -77,7 +77,7 @@ const priorityColors: Record<string, string> = {
 
         <div class="flex shrink-0 items-center gap-2">
           <span
-            class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
+            class="inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium"
             :class="priorityColors[card.priority]"
           >
             {{ priorityLabels[card.priority] || card.priority }}

@@ -158,9 +158,9 @@ definePageMeta({
           hidden: true,
           sortable: true,
           map: {
-            customer: { label: 'Odběratel', class: 'bg-blue-100 text-blue-700' },
-            supplier: { label: 'Dodavatel', class: 'bg-amber-100 text-amber-700' },
-            both: { label: 'Obojí', class: 'bg-primary-100 text-primary-700' },
+            customer: { label: 'Odběratel', class: 'bg-blue-50 text-blue-700' },
+            supplier: { label: 'Dodavatel', class: 'bg-amber-50 text-amber-700' },
+            both: { label: 'Obojí', class: 'bg-primary-50 text-primary-700' },
           },
         },
       ]"

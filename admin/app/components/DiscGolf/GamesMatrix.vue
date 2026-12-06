@@ -229,7 +229,7 @@ function relativeClass(relative: number | null): string {
                   <td class="whitespace-nowrap px-4 py-3">
                     <span
                       v-if="row.winner"
-                      class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700"
+                      class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700"
                     >
                       <TrophyIcon class="size-3.5" />
                       {{ row.winner.player_name }}

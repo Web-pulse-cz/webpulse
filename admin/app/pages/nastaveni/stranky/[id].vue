@@ -659,7 +659,7 @@ definePageMeta({
                     class="flex shrink-0 items-center justify-center rounded-xl px-3 text-slate-600 shadow-sm ring-1 ring-inset transition-all duration-200"
                     :class="
                       hashCopied
-                        ? 'bg-emerald-50 text-emerald-600 ring-emerald-200'
+                        ? 'bg-emerald-50 text-emerald-700'
                         : 'bg-white ring-slate-300 hover:bg-slate-50 hover:ring-slate-400'
                     "
                     @click="copyHash"

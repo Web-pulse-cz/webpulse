@@ -46,19 +46,19 @@ const statusOptions = ref([
 ]);
 
 const statusColors: Record<string, string> = {
-  available: 'bg-emerald-100 text-emerald-700',
-  occupied: 'bg-red-100 text-red-700',
-  reserved: 'bg-amber-100 text-amber-700',
-  maintenance: 'bg-slate-100 text-slate-600',
+  available: 'bg-emerald-50 text-emerald-700',
+  occupied: 'bg-red-50 text-red-700',
+  reserved: 'bg-amber-50 text-amber-700',
+  maintenance: 'bg-slate-100 text-slate-700',
 };
 
 const reservationStatusColors: Record<string, string> = {
-  pending: 'bg-amber-100 text-amber-700',
-  confirmed: 'bg-blue-100 text-blue-700',
-  seated: 'bg-emerald-100 text-emerald-700',
-  completed: 'bg-slate-100 text-slate-600',
-  cancelled: 'bg-red-100 text-red-700',
-  no_show: 'bg-red-50 text-red-500',
+  pending: 'bg-amber-50 text-amber-700',
+  confirmed: 'bg-blue-50 text-blue-700',
+  seated: 'bg-emerald-50 text-emerald-700',
+  completed: 'bg-slate-100 text-slate-700',
+  cancelled: 'bg-red-50 text-red-700',
+  no_show: 'bg-red-50 text-red-700',
 };
 
 const reservationStatusLabels: Record<string, string> = {
@@ -262,8 +262,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
               </div>
               <div class="mt-3 text-center">
                 <span
-                  class="inline-block rounded-full px-3 py-1 text-xs font-bold"
-                  :class="statusColors[item.status] || 'bg-slate-100 text-slate-600'"
+                  class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
+                  :class="statusColors[item.status] || 'bg-slate-100 text-slate-700'"
                 >
                   {{ statusOptions.find((s) => s.value === item.status)?.name || item.status }}
                 </span>
@@ -334,7 +334,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
                   class="flex size-10 items-center justify-center rounded-lg"
                   :class="
                     res.is_registered_customer
-                      ? 'bg-primary-50 text-primary-600'
+                      ? 'bg-primary-50 text-primary-700'
                       : 'bg-slate-100 text-slate-500'
                   "
                 >
@@ -347,12 +347,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
                     }}</span>
                     <span
                       v-if="res.is_registered_customer"
-                      class="rounded-full bg-primary-100 px-2 py-0.5 text-[10px] font-bold text-primary-700"
+                      class="inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700"
                     >
                       Registrovaný zákazník
                     </span>
                     <span
-                      class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                      class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                       :class="reservationStatusColors[res.status]"
                     >
                       {{ reservationStatusLabels[res.status] || res.status }}

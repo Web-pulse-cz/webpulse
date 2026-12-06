@@ -66,13 +66,13 @@ function onPaste(event: ClipboardEvent) {
       <span
         v-for="(tag, index) in tags"
         :key="tag + index"
-        class="inline-flex items-center gap-1 rounded-md bg-slate-100 py-0.5 pl-2 pr-1 text-[13px] font-medium text-slate-800"
+        :class="[BADGE_BASE, 'bg-slate-100 pr-1 text-slate-700']"
       >
         {{ tag }}
         <button
           v-if="!disabled"
           type="button"
-          class="rounded p-0.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+          class="rounded-full p-0.5 opacity-70 hover:bg-black/5 hover:opacity-100"
           :aria-label="`Odebrat ${tag}`"
           @click.stop="removeTag(index)"
         >

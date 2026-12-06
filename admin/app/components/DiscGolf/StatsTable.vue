@@ -120,7 +120,7 @@ const hasPlayers = computed(() => props.players.length > 0);
           </td>
           <td class="px-4 py-3 text-center">
             <span
-              class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset"
+              class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
               :class="[
                 trendMeta(player.trend).text,
                 trendMeta(player.trend).bg,
