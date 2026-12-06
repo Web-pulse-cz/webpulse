@@ -44,6 +44,45 @@
     --color-border: 228 231 236;
   }
 
+  /* Tmavý mód: šedá škála se otočí (slate-900 = světlý text, slate-50 = tmavý podklad),
+     plochy ztmavnou a akcent se mírně zesvětlí kvůli kontrastu na tmavém. */
+  .dark {
+    color-scheme: dark;
+
+    --color-primary-50: 29 38 70;
+    --color-primary-100: 35 47 92;
+    --color-primary-200: 45 62 124;
+    --color-primary-300: 70 96 180;
+    --color-primary-400: 96 128 240;
+    --color-primary-500: 96 128 247;
+    --color-primary-600: 76 110 245;
+    --color-primary-700: 160 184 252;
+    --color-primary-800: 194 210 254;
+    --color-primary-900: 221 230 255;
+    --color-primary-950: 238 243 255;
+
+    --color-neutral-50: 27 30 36;
+    --color-neutral-100: 34 38 45;
+    --color-neutral-200: 46 51 60;
+    --color-neutral-300: 64 70 81;
+    --color-neutral-400: 118 125 138;
+    --color-neutral-500: 152 158 170;
+    --color-neutral-600: 178 183 193;
+    --color-neutral-700: 205 209 216;
+    --color-neutral-800: 226 229 234;
+    --color-neutral-900: 240 242 245;
+    --color-neutral-950: 248 249 251;
+
+    --color-background: 15 17 21;
+    --color-foreground: 240 242 245;
+    --color-surface: 22 24 29;
+    --color-surface-subtle: 27 30 36;
+    --color-surface-inverted: 240 242 245;
+    --color-muted: 34 38 45;
+    --color-muted-foreground: 152 158 170;
+    --color-border: 46 51 60;
+  }
+
   body,
   html {
     @apply min-h-dvh bg-background font-sans text-foreground antialiased;
@@ -69,7 +108,7 @@
 }
 
 pre {
-  @apply bg-surface-inverted;
+  background-color: #16181d;
   padding: 16px;
   color: #cbd5e1;
   border-radius: 4px;
@@ -91,6 +130,17 @@ pre {
 .apexcharts-tooltip {
   background: #f3f3f3;
   color: #111827;
+}
+
+.dark .apexcharts-tooltip,
+.dark .apexcharts-xaxistooltip {
+  background: rgb(var(--color-surface)) !important;
+  border-color: rgb(var(--color-border)) !important;
+  color: rgb(var(--color-foreground)) !important;
+}
+
+.dark .apexcharts-datalabel {
+  fill: rgb(var(--color-foreground));
 }
 
 .ql-container {
@@ -122,4 +172,42 @@ pre {
 .custom-list-style ol {
   list-style: disc !important;
   margin-left: 36px;
+}
+
+/* Quill v tmavém módu: ikony a výběry nástrojové lišty */
+.dark .ql-snow .ql-stroke {
+  stroke: rgb(var(--color-neutral-700));
+}
+.dark .ql-snow .ql-fill {
+  fill: rgb(var(--color-neutral-700));
+}
+.dark .ql-snow .ql-picker,
+.dark .ql-snow .ql-picker-label {
+  color: rgb(var(--color-neutral-700));
+}
+.dark .ql-snow .ql-picker-options {
+  background-color: rgb(var(--color-surface));
+}
+.dark .ql-editor.ql-blank::before {
+  color: rgb(var(--color-neutral-500));
+}
+
+/* ApexCharts v tmavém módu (barvy popisků a mřížky nastavuje knihovna atributy) */
+.dark .apexcharts-text,
+.dark .apexcharts-text tspan,
+.dark .apexcharts-yaxis-label,
+.dark .apexcharts-xaxis-label {
+  fill: rgb(var(--color-neutral-500)) !important;
+}
+.dark .apexcharts-legend-text {
+  color: rgb(var(--color-neutral-700)) !important;
+}
+.dark .apexcharts-gridline,
+.dark .apexcharts-grid-borders line,
+.dark .apexcharts-xaxis line {
+  stroke: rgb(var(--color-border)) !important;
+}
+.dark .apexcharts-menu {
+  background: rgb(var(--color-surface)) !important;
+  border-color: rgb(var(--color-border)) !important;
 }

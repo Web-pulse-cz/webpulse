@@ -78,7 +78,7 @@ const toolbarOptions = [
         errorMessage
           ? 'border-red-400 focus-within:border-red-500 focus-within:ring-red-500'
           : 'border-slate-300 focus-within:border-primary-500 focus-within:ring-primary-500',
-        'group relative overflow-hidden rounded-xl border bg-white shadow-sm transition-all duration-200 focus-within:ring-2',
+        'group bg-white relative overflow-hidden rounded-xl border shadow-sm transition-all duration-200 focus-within:ring-2',
       ]"
     >
       <ClientOnly>
@@ -108,8 +108,8 @@ const toolbarOptions = [
 <style scoped>
 :deep(.ql-toolbar.ql-snow) {
   border: none !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  background-color: #f8fafc;
+  border-bottom: 1px solid rgb(var(--color-border)) !important;
+  background-color: rgb(var(--color-surface-subtle));
   font-family: inherit;
   padding: 0.75rem;
 }
@@ -118,7 +118,7 @@ const toolbarOptions = [
   border: none !important;
   font-family: inherit;
   font-size: 0.875rem;
-  color: #0f172a;
+  color: rgb(var(--color-foreground));
 }
 
 :deep(.ql-editor) {
@@ -127,7 +127,7 @@ const toolbarOptions = [
 }
 
 :deep(.ql-editor.ql-blank::before) {
-  color: #94a3b8;
+  color: rgb(var(--color-neutral-500));
   font-style: normal;
 }
 

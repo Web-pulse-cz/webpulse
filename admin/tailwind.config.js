@@ -12,8 +12,8 @@ const scale = (name) =>
   );
 
 export default {
-  plugins: [require('@tailwindcss/forms')],
-  // Dark mode intentionally not enabled yet ('class' = no dark: variant applies unless .dark is set).
+  plugins: [require('@tailwindcss/forms'), require('./tailwind.dark.cjs')],
+  // Tmavý mód: třída .dark na <html> (useColorMode). Barvy přepíná style.css + tailwind.dark.cjs.
   darkMode: 'class',
   theme: {
     extend: {

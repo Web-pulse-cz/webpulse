@@ -417,14 +417,14 @@ definePageMeta({
   height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #f8fafc; /* slate-50 */
+  background: rgb(var(--color-neutral-50)); /* slate-50 */
   border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #e2e8f0; /* slate-200 */
+  background: rgb(var(--color-neutral-200)); /* slate-200 */
   border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #cbd5e1; /* slate-300 */
+  background: rgb(var(--color-neutral-300)); /* slate-300 */
 }
 </style>

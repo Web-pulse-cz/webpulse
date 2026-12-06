@@ -530,6 +530,6 @@ function formatAmount(amount: number) {
 <style scoped>
 /* Vylepšený highlight kříže (sloupec + řádek) */
 .highlight {
-  background-color: #f8fafc !important; /* slate-50 */
+  background-color: rgb(var(--color-neutral-50)) !important; /* slate-50 */
 }
 </style>

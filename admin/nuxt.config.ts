@@ -50,6 +50,14 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'cs',
       },
+      script: [
+        {
+          // Tmavý mód bez bliknutí: třída .dark se nastaví dřív, než se stránka vykreslí.
+          tagPosition: 'head',
+          innerHTML:
+            "(function(){try{var m=localStorage.getItem('wp-theme')||'light';if(m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()",
+        },
+      ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

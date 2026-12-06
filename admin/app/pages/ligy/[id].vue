@@ -337,7 +337,7 @@ definePageMeta({ middleware: 'sanctum:auth' });
 .league-rules :deep(h3) {
   margin: 1rem 0 0.5rem;
   font-weight: 600;
-  color: #0f172a;
+  color: rgb(var(--color-neutral-900));
 }
 .league-rules :deep(h1) {
   font-size: 1.25rem;
@@ -360,12 +360,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
   list-style: decimal;
 }
 .league-rules :deep(a) {
-  color: #4f46e5;
+  color: rgb(var(--color-primary-600));
   text-decoration: underline;
 }
 .league-rules :deep(blockquote) {
-  border-left: 3px solid #e2e8f0;
+  border-left: 3px solid rgb(var(--color-neutral-200));
   padding-left: 0.75rem;
-  color: #64748b;
+  color: rgb(var(--color-neutral-500));
 }
 </style>

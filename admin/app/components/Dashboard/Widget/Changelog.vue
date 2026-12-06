@@ -61,10 +61,10 @@ onMounted(loadChangelog);
   background: transparent;
 }
 .dashboard-changelog-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(var(--color-neutral-300));
   border-radius: 10px;
 }
 .dashboard-changelog-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(var(--color-neutral-400));
 }
 </style>
