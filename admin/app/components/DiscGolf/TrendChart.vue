@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { ApexOptions } from 'apexcharts';
+import { CHART_PALETTE, tooltipRow, tooltipTitle } from '~/utils/charts';
 
 interface ChartPoint {
   game_id: number;
@@ -28,9 +28,7 @@ const props = defineProps({
     required: false,
     default: () => [],
   },
-  /**
-   * Sparkline mode: tiny, chromeless inline chart for table rows.
-   */
+  /** Sparkline mode: tiny, chromeless inline chart for table rows. */
   sparkline: {
     type: Boolean,
     required: false,
@@ -42,19 +40,6 @@ const props = defineProps({
     default: 320,
   },
 });
-
-const palette = [
-  '#4f46e5',
-  '#10b981',
-  '#f59e0b',
-  '#ef4444',
-  '#8b5cf6',
-  '#0ea5e9',
-  '#ec4899',
-  '#14b8a6',
-  '#f97316',
-  '#6366f1',
-];
 
 /** Source series (normalize single-points input into a one-series shape). */
 const sourceSeries = computed<SeriesInput[]>(() =>
@@ -83,14 +68,9 @@ const games = computed(() => {
     .sort((a, b) => (a.date === b.date ? a.id - b.id : a.date < b.date ? -1 : 1));
 });
 
-/** Category labels (date) shown on the x-axis — one per game. */
 const categories = computed(() => games.value.map((g) => fmtDate(g.date)));
 
-/**
- * Series aligned to the shared per-game axis: each player gets one value per
- * game (null where they didn't play it). Aligned arrays make the shared
- * tooltip list every player for the hovered game — same as the Growth chart.
- */
+/** Series aligned to the shared per-game axis (null where a player didn't play). */
 const resolvedSeries = computed(() =>
   sourceSeries.value.map((s) => {
     const byGame: Record<number, number> = {};
@@ -99,7 +79,7 @@ const resolvedSeries = computed(() =>
     });
     return {
       name: s.name,
-      data: games.value.map((g) => (g.id in byGame ? byGame[g.id] : null)),
+      data: games.value.map((g) => (g.id in byGame ? byGame[g.id]! : null)),
     };
   }),
 );
@@ -110,81 +90,81 @@ const hasData = computed(() =>
 
 const signed = (val: number) => (val > 0 ? `+${val}` : val === 0 ? 'E' : `${val}`);
 
-const chartOptions = computed<ApexOptions>(() => {
+const option = computed(() => {
   if (props.sparkline) {
     return {
-      chart: {
-        type: 'line',
-        sparkline: { enabled: true },
-        animations: { enabled: false },
-      },
-      xaxis: { categories: categories.value },
-      stroke: { curve: 'straight', width: 2 },
-      colors: [palette[0]],
+      animation: false,
+      grid: { left: 4, right: 4, top: 4, bottom: 4 },
+      xAxis: { type: 'category', show: false, data: categories.value },
+      yAxis: { type: 'value', show: false, inverse: true, scale: true },
       tooltip: {
-        x: { show: false },
-        y: {
-          formatter: (val: number) => signed(val),
-          title: { formatter: () => '' },
-        },
+        trigger: 'axis',
+        axisPointer: { type: 'none' },
+        formatter: (params: { value: number | null }[]) =>
+          params[0]?.value == null ? '' : signed(params[0].value),
       },
-      // size 3 so a player with a single game still shows a visible point
-      markers: { size: 3 },
+      series: [
+        {
+          type: 'line',
+          data: resolvedSeries.value[0]?.data ?? [],
+          color: CHART_PALETTE[0],
+          lineStyle: { width: 2 },
+          // bod i u hráče s jedinou hrou
+          symbolSize: 4,
+          connectNulls: true,
+        },
+      ],
     };
   }
 
+  const multi = resolvedSeries.value.length > 1;
   return {
-    chart: {
-      type: 'line',
-      height: props.height,
-      toolbar: { show: false },
-      zoom: { enabled: false },
-    },
-    colors: palette,
-    stroke: { curve: 'straight', width: 2.5 },
-    markers: { size: 5, hover: { size: 7 } },
-    dataLabels: { enabled: false },
-    legend: { show: resolvedSeries.value.length > 1, position: 'top' },
-    grid: { borderColor: '#e2e8f0', strokeDashArray: 4 },
-    xaxis: {
-      categories: categories.value,
-      labels: { style: { colors: '#94a3b8' } },
-      tooltip: { enabled: false },
-    },
-    yaxis: {
-      reversed: true,
-      labels: {
-        style: { colors: '#94a3b8' },
-        formatter: (val: number) => signed(Math.round(val)),
-      },
-    },
+    legend: multi ? { type: 'scroll', top: 0, left: 0 } : undefined,
+    grid: { left: 8, right: 16, top: multi ? 40 : 12, bottom: 8, containLabel: true },
     tooltip: {
-      shared: true,
-      intersect: false,
-      y: {
-        formatter: (val: number) => (val === null || val === undefined ? '—' : signed(val)),
-      },
+      trigger: 'axis',
+      formatter: (
+        params: { axisValue: string; seriesName: string; value: number | null; color: string }[],
+      ) =>
+        tooltipTitle(params[0]?.axisValue ?? '') +
+        params
+          .map((p) => tooltipRow(p.color, p.seriesName, p.value == null ? '—' : signed(p.value)))
+          .join(''),
     },
+    xAxis: { type: 'category', data: categories.value, boundaryGap: false },
+    yAxis: {
+      type: 'value',
+      inverse: true,
+      axisLabel: { formatter: (val: number) => signed(Math.round(val)) },
+    },
+    series: resolvedSeries.value.map((s, index) => ({
+      name: s.name,
+      type: 'line',
+      data: s.data,
+      color: CHART_PALETTE[index % CHART_PALETTE.length],
+      lineStyle: { width: 2.5 },
+      symbolSize: 7,
+      connectNulls: true,
+      emphasis: { focus: 'series' },
+    })),
   };
 });
 </script>
 
 <template>
   <div>
-    <apexchart
+    <BaseChart
       v-if="hasData"
-      :type="'line'"
+      :option="option"
       :height="sparkline ? 40 : height"
       :width="sparkline ? 120 : '100%'"
-      :options="chartOptions"
-      :series="resolvedSeries"
     />
     <div
       v-else-if="!sparkline"
-      class="flex items-center justify-center py-12 text-sm italic text-slate-400"
+      class="flex items-center justify-center py-12 text-sm italic text-slate-500"
     >
       Zatím není dostatek dat pro graf.
     </div>
-    <span v-else class="text-xs text-slate-300">—</span>
+    <span v-else class="text-xs text-slate-400">—</span>
   </div>
 </template>

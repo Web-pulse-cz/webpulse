@@ -122,27 +122,6 @@ pre {
   }
 }
 
-.apexcharts-datalabel {
-  fill: #111827;
-  font-weight: 100;
-}
-
-.apexcharts-tooltip {
-  background: #f3f3f3;
-  color: #111827;
-}
-
-.dark .apexcharts-tooltip,
-.dark .apexcharts-xaxistooltip {
-  background: rgb(var(--color-surface)) !important;
-  border-color: rgb(var(--color-border)) !important;
-  color: rgb(var(--color-foreground)) !important;
-}
-
-.dark .apexcharts-datalabel {
-  fill: rgb(var(--color-foreground));
-}
-
 .ql-container {
   @apply border border-border;
   height: auto !important;
@@ -190,24 +169,4 @@ pre {
 }
 .dark .ql-editor.ql-blank::before {
   color: rgb(var(--color-neutral-500));
-}
-
-/* ApexCharts v tmavém módu (barvy popisků a mřížky nastavuje knihovna atributy) */
-.dark .apexcharts-text,
-.dark .apexcharts-text tspan,
-.dark .apexcharts-yaxis-label,
-.dark .apexcharts-xaxis-label {
-  fill: rgb(var(--color-neutral-500)) !important;
-}
-.dark .apexcharts-legend-text {
-  color: rgb(var(--color-neutral-700)) !important;
-}
-.dark .apexcharts-gridline,
-.dark .apexcharts-grid-borders line,
-.dark .apexcharts-xaxis line {
-  stroke: rgb(var(--color-border)) !important;
-}
-.dark .apexcharts-menu {
-  background: rgb(var(--color-surface)) !important;
-  border-color: rgb(var(--color-border)) !important;
 }
