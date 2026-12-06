@@ -331,12 +331,12 @@ onBeforeUnmount(() => {
 
     <div
       class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col lg:transition-all lg:duration-200"
-      :class="isSidebarExpanded ? 'lg:w-64' : 'lg:w-20'"
+      :class="isSidebarExpanded ? 'lg:w-[17rem]' : 'lg:w-20'"
       @mouseenter="sidebarCollapsed && (sidebarHovered = true)"
       @mouseleave="sidebarHovered = false"
     >
       <div
-        class="flex grow flex-col gap-y-5 overflow-y-auto border-r border-slate-200 bg-white pb-4 pt-4 transition-shadow duration-200"
+        class="flex grow flex-col gap-y-5 overflow-y-auto border-r border-slate-200 bg-white pb-4 pt-4 transition-shadow duration-200 [scrollbar-color:theme(colors.slate.300)_transparent] [scrollbar-width:thin]"
         :class="[
           'px-3',
           sidebarCollapsed && sidebarHovered ? 'shadow-[8px_0_32px_-8px_rgba(16,24,40,0.18)]' : '',
@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
 
     <div
       class="flex min-h-screen flex-col transition-all duration-200"
-      :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'"
+      :class="sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-[17rem]'"
     >
       <main class="flex-1 pb-12 pt-6">
         <div class="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
