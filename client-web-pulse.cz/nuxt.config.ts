@@ -32,7 +32,7 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1, shrink-to-fit=no',
-      title: 'Freelance webdeveloper',
+      title: 'Weby pro restaurace, řemeslníky a salony',
       titleTemplate: '%s | Martin Hanzl',
       htmlAttrs: {
         lang: 'cs',
@@ -59,6 +59,10 @@ export default defineNuxtConfig({
           rel: 'shortcut icon',
           type: 'image/x-icon',
           href: '/favicon.ico',
+        },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap',
         },
         {
           rel: 'stylesheet',

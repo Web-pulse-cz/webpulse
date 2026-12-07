@@ -303,3 +303,29 @@
 .floaty {
 	animation: floaty 6s ease-in-out infinite;
 }
+
+/* Web Pulse (vlastní web) — modrá + jantar na teplém podkladu, Bricolage Grotesque nadpisy. */
+.demo-root[data-demo='pulse'] {
+	--brand: 47 91 234; /* #2F5BEA */
+	--brand-dark: 14 18 32; /* #0E1220 */
+	--brand-soft: 238 242 253; /* #EEF2FD */
+	--brand-cream: 246 245 241; /* #F6F5F1 */
+	--brand-accent: 244 178 62; /* #F4B23E */
+	--brand-ink: 18 21 28; /* #12151C */
+	--brand-muted: 91 97 112; /* #5B6170 */
+	--brand-pop: var(--brand);
+	font-family: 'Inter', sans-serif;
+	background-color: rgb(var(--brand-cream));
+}
+:where(.demo-root[data-demo='pulse']) h1,
+:where(.demo-root[data-demo='pulse']) h2,
+:where(.demo-root[data-demo='pulse']) h3,
+:where(.demo-root[data-demo='pulse']) h4 {
+	font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+.demo-root[data-demo='pulse'] .font-heading {
+	font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+	letter-spacing: -0.02em;
+}

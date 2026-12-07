@@ -1,24 +1,21 @@
 <script setup lang="ts">
 const PLANS = [
   {
-    title: 'Jednoduchý web',
+    title: 'Web pro podnik',
     price: 'od 15 000 Kč',
     priceSuffix: '',
-    text: 'Prezentace do 5 podstránek — ideální start pro živnostníky a menší firmy.',
-    features: ['Návrh i realizace', 'Responzivní design', 'Základní SEO', 'Hotovo do 2 týdnů'],
+    text: 'Prezentace do 5 stránek s administrací. Ideální pro živnostníky a menší provozy.',
+    features: ['Návrh i realizace', 'Úpravy z mobilu', 'Hotovo do 2 týdnů'],
+    cta: 'Chci ukázku',
     featured: false,
   },
   {
-    title: 'Web na míru',
+    title: 'Web s rezervacemi',
     price: 'od 60 000 Kč',
     priceSuffix: '',
-    text: 'Větší web nebo systém na míru včetně napojení na systémy, které používáte.',
-    features: [
-      'Vše z Jednoduchého webu',
-      'Systém / rezervace / API',
-      'Copywriting ve spolupráci',
-      '3 měsíce podpory zdarma',
-    ],
+    text: 'Vše z webu pro podnik plus online rezervace nebo objednávky a připomínky.',
+    features: ['Rezervace a objednávky', 'SMS a e-mailové připomínky', '3 měsíce podpory zdarma'],
+    cta: 'Chci ukázku',
     featured: true,
     badge: 'Nejčastější volba',
   },
@@ -26,91 +23,68 @@ const PLANS = [
     title: 'Správa webu',
     price: 'od 3 500 Kč',
     priceSuffix: '/ měsíc',
-    text: 'Průběžná péče o váš stávající web — ať ho stavěl kdokoliv.',
-    features: [
-      'Aktualizace a zálohy',
-      'Drobné úpravy v ceně',
-      'Monitoring dostupnosti',
-      'Bez závazku, měsíční výpověď',
-    ],
+    text: 'Průběžná péče o váš web, ať ho stavěl kdokoli.',
+    features: ['Zálohy a aktualizace', 'Drobné úpravy v ceně', 'Výpověď kdykoli'],
+    cta: 'Poptat správu',
     featured: false,
   },
 ];
 </script>
 
 <template>
-  <section id="cenik" class="section bg-brand-cream">
-    <div class="container-x">
-      <div class="reveal mb-14 max-w-[640px]">
-        <span
-          class="mb-4 inline-block rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand"
-        >
-          Ceník
-        </span>
-        <h2 class="mb-3 mt-0 text-[clamp(30px,3vw,44px)]">Férové ceny bez překvapení</h2>
-        <p class="m-0 text-[17px] leading-relaxed text-brand-muted">
-          Každý projekt naceňuji individuálně — tohle jsou orientační startovní ceny.
-        </p>
+  <section id="cenik" class="section border-y border-[#E4E1D8] bg-white">
+    <div class="container-x flex flex-col gap-12">
+      <div class="reveal flex max-w-[680px] flex-col gap-3.5">
+        <span class="text-[13px] font-bold tracking-[0.08em] text-brand">CENÍK</span>
+        <h2 class="m-0 text-[clamp(32px,3.4vw,46px)] leading-[1.08]">Jasné ceny, žádné provize</h2>
       </div>
-      <div class="grid items-stretch gap-6 md:grid-cols-3">
+      <div class="grid items-stretch gap-6 md:grid-cols-3 md:gap-5">
         <div
           v-for="plan in PLANS"
           :key="plan.title"
-          class="reveal flex flex-col gap-5 rounded-4xl px-8 py-10"
-          :class="
-            plan.featured
-              ? 'relative bg-brand-dark shadow-[0_24px_48px_rgb(var(--brand-dark)/0.25)]'
-              : 'bg-white'
-          "
+          class="reveal relative flex flex-col gap-[18px] rounded-[28px] px-8 py-9"
+          :class="plan.featured ? 'bg-brand-ink text-white' : 'border border-[#E4E1D8]'"
         >
           <span
             v-if="plan.badge"
-            class="absolute -top-3.5 left-8 rounded-full bg-brand-accent px-3.5 py-1.5 text-[13px] font-extrabold text-brand-ink"
+            class="absolute -top-3.5 left-8 rounded-full bg-brand-accent px-3.5 py-1.5 text-[13px] font-bold text-brand-ink"
           >
             {{ plan.badge }}
           </span>
-          <h3 class="m-0 text-xl" :class="plan.featured ? '!text-white' : ''">{{ plan.title }}</h3>
-          <!--<div class="flex items-baseline gap-1.5">
-            <strong
-              class="text-4xl font-extrabold"
-              :class="plan.featured ? 'text-white' : 'text-brand-ink'"
+          <h3 class="m-0 text-[22px]" :class="plan.featured ? '!text-white' : ''">
+            {{ plan.title }}
+          </h3>
+          <div>
+            <strong class="font-heading text-[40px] font-extrabold">{{ plan.price }}</strong>
+            <span
+              v-if="plan.priceSuffix"
+              :class="plan.featured ? 'text-[#B7BDCB]' : 'text-brand-muted'"
             >
-              {{ plan.price }}
-            </strong>
-            <span v-if="plan.priceSuffix" class="text-[15px] text-brand-muted">
               {{ plan.priceSuffix }}
             </span>
-          </div>-->
+          </div>
           <p
             class="m-0 text-[15px] leading-relaxed"
-            :class="plan.featured ? 'text-white/65' : 'text-brand-muted'"
+            :class="plan.featured ? 'text-[#B7BDCB]' : 'text-brand-muted'"
           >
             {{ plan.text }}
           </p>
-          <ul
-            class="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]"
-            :class="plan.featured ? 'text-white' : ''"
-          >
+          <ul class="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
             <li v-for="feature in plan.features" :key="feature" class="flex gap-2.5">
-              <span
-                class="font-extrabold"
-                :class="plan.featured ? 'text-brand-accent' : 'text-brand'"
-              >
-                ✓
-              </span>
+              <span :class="plan.featured ? 'text-brand-accent' : 'text-brand'">✓</span>
               {{ feature }}
             </li>
           </ul>
           <a
             href="#kontakt"
-            class="mt-auto rounded-full text-center font-bold transition-colors"
+            class="mt-auto rounded-full py-3.5 text-center font-semibold transition-colors"
             :class="
               plan.featured
-                ? 'bg-brand-accent px-6 py-3.5 font-extrabold text-brand-ink hover:bg-white'
-                : 'border-2 border-brand px-6 py-3 text-brand hover:bg-brand hover:text-white'
+                ? 'bg-brand-accent font-bold text-brand-ink hover:bg-white'
+                : 'border-[1.5px] border-brand-ink text-brand-ink hover:bg-brand-ink hover:text-white'
             "
           >
-            Poptat
+            {{ plan.cta }}
           </a>
         </div>
       </div>

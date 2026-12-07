@@ -2,29 +2,40 @@
 import { ref } from 'vue';
 
 const LINKS = [
-  { label: 'Služby', to: '#sluzby' },
-  { label: 'Vlastní CMS', to: '#cms' },
-  { label: 'Portfolio', to: '#portfolio' },
+  { label: 'Pro koho', to: '#obory' },
+  { label: 'Co web umí', to: '#funkce' },
   { label: 'Ceník', to: '#cenik' },
-  { label: 'FAQ', to: '#faq' },
+  { label: 'O mně', to: '#o-mne' },
 ];
 
 const mobileOpen = ref(false);
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-brand-soft bg-white/90 backdrop-blur-xl">
-    <div class="container-x flex h-[72px] items-center justify-between">
-      <a href="#uvod" class="flex items-center gap-2.5 text-lg font-extrabold text-brand-ink">
-        <span
-          class="grid size-9 place-items-center rounded-[10px] bg-brand text-[15px] font-extrabold text-white"
-        >
-          MH
+  <header class="sticky top-0 z-50 border-b border-[#E4E1D8] bg-brand-cream/90 backdrop-blur-xl">
+    <div class="container-x flex h-[72px] items-center justify-between gap-6">
+      <a href="#uvod" class="flex items-center gap-2.5 text-lg font-bold text-brand-ink">
+        <span class="grid size-9 place-items-center rounded-[10px] bg-brand-ink">
+          <svg
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
         </span>
-        Martin Hanzl
+        <span class="font-heading">Web Pulse</span>
       </a>
 
-      <nav class="hidden items-center gap-7 text-[15px] font-semibold lg:flex">
+      <nav
+        class="hidden items-center gap-7 text-[15px] font-medium lg:flex"
+        aria-label="Hlavní menu"
+      >
         <a
           v-for="link in LINKS"
           :key="link.to"
@@ -35,16 +46,16 @@ const mobileOpen = ref(false);
         </a>
         <a
           href="#kontakt"
-          class="rounded-full bg-brand px-[22px] py-2.5 font-bold text-white transition-colors hover:bg-brand-dark"
+          class="rounded-full bg-brand-ink px-5 py-2.5 font-semibold text-white transition-colors hover:bg-brand"
         >
-          Nezávazná poptávka
+          Chci ukázku zdarma
         </a>
       </nav>
 
       <button
         type="button"
-        class="grid size-10 place-items-center rounded-xl text-brand-ink lg:hidden"
-        aria-label="Otevřít menu"
+        class="grid size-11 place-items-center rounded-xl text-brand-ink lg:hidden"
+        :aria-label="mobileOpen ? 'Zavřít menu' : 'Otevřít menu'"
         @click="mobileOpen = !mobileOpen"
       >
         <span class="material-symbols-outlined">{{ mobileOpen ? 'close' : 'menu' }}</span>
@@ -53,23 +64,23 @@ const mobileOpen = ref(false);
 
     <nav
       v-if="mobileOpen"
-      class="flex flex-col gap-1 border-t border-brand-soft bg-white px-5 py-4 text-[15px] font-semibold lg:hidden"
+      class="flex flex-col gap-1 border-t border-[#E4E1D8] bg-brand-cream px-5 py-4 text-[15px] font-semibold lg:hidden"
     >
       <a
         v-for="link in LINKS"
         :key="link.to"
         :href="link.to"
-        class="rounded-xl px-3 py-2.5 text-brand-ink transition-colors hover:bg-brand-soft"
+        class="rounded-xl px-3 py-2.5 text-brand-ink transition-colors hover:bg-white"
         @click="mobileOpen = false"
       >
         {{ link.label }}
       </a>
       <a
         href="#kontakt"
-        class="mt-2 rounded-full bg-brand px-[22px] py-2.5 text-center font-bold text-white"
+        class="mt-2 rounded-full bg-brand-ink px-5 py-3 text-center font-semibold text-white"
         @click="mobileOpen = false"
       >
-        Nezávazná poptávka
+        Chci ukázku zdarma
       </a>
     </nav>
   </header>
