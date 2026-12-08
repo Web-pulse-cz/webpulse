@@ -104,7 +104,7 @@ useHead(() => ({ title: 'O nás — Savoria' }));
             style="font-variation-settings: 'FILL' 1"
             >format_quote</span
           >
-          <blockquote class="mt-4 text-3xl uppercase leading-snug tracking-wide sm:text-4xl">
+          <blockquote class="font-serif-display mt-4 text-3xl font-light leading-snug sm:text-4xl">
             Dobré jídlo je základ opravdového štěstí. My ho servírujeme na každém talíři.
           </blockquote>
           <figcaption class="mt-8 flex flex-col items-center gap-1">
@@ -170,7 +170,7 @@ useHead(() => ({ title: 'O nás — Savoria' }));
               >star</span
             >
           </div>
-          <p class="text-5xl font-bold uppercase tracking-wide text-brand sm:text-6xl">
+          <p class="font-serif-display text-5xl font-light text-brand sm:text-6xl">
             <ThemeCounter :to="25000" suffix="+" />
           </p>
           <p class="text-lg uppercase tracking-[0.2em] text-white/70">spokojených hostů</p>
@@ -199,9 +199,7 @@ useHead(() => ({ title: 'O nás — Savoria' }));
             >
               <span class="material-symbols-outlined text-3xl">emoji_events</span>
             </span>
-            <span class="text-3xl font-bold uppercase tracking-wide text-brand-accent">{{
-              a.year
-            }}</span>
+            <span class="font-serif-display text-3xl text-brand-accent">{{ a.year }}</span>
             <h3 class="text-lg uppercase leading-tight tracking-wide">{{ a.title }}</h3>
           </div>
         </div>

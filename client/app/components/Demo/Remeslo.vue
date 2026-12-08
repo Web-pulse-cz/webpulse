@@ -1,16 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import type { DemoDefinition } from '~/../app/composables/useDemos';
 import { useStockImages } from '~/../app/composables/useStockImages';
 
-defineProps<{ demo: DemoDefinition }>();
+const props = defineProps<{ demo: DemoDefinition }>();
+const telHref = computed(() => `tel:${props.demo.phone.replace(/\s/g, '')}`);
 const ph = useStockImages().get('remeslo');
-
-const aboutCounters = [
-  { to: 3500, suffix: '+', label: 'dokončených zakázek' },
-  { to: 15, suffix: '', label: 'let praxe' },
-  { to: 24, suffix: '/7', label: 'havarijní servis' },
-];
 
 const services = [
   {
@@ -116,436 +111,520 @@ const blogPosts = [
 
 // Before / After comparison slider
 const pos = ref(55);
+
+const guarantees = [
+  { icon: 'request_quote', title: 'Cena předem', text: 'Písemně, než začneme.' },
+  { icon: 'schedule', title: 'Havárie do 2 hodin', text: 'Ostatní do 3 pracovních dnů.' },
+  { icon: 'verified', title: 'Záruka 3 roky', text: 'Na práci i materiál.' },
+  { icon: 'cleaning_services', title: 'Uklizeno po nás', text: 'Zakrýváme, vysáváme, odvážíme.' },
+];
+
+const steps = [
+  {
+    title: 'Zavoláte nebo napíšete',
+    text: 'Popíšete problém, klidně pošlete fotku. Ozveme se ještě ten den.',
+  },
+  {
+    title: 'Prohlídka a pevná cena',
+    text: 'Přijedeme, změříme a pošleme rozpočet. Prohlídka je zdarma.',
+  },
+  {
+    title: 'Práce v domluvený den',
+    text: 'Dorazíme včas, s materiálem. Pracoviště zakryjeme a po sobě uklidíme.',
+  },
+  {
+    title: 'Předání a revize',
+    text: 'Vše odzkoušíme, předáme dokumentaci a u elektra i revizní zprávu.',
+  },
+];
+
+const areas = [
+  'Brno-město',
+  'Brno-venkov',
+  'Kuřim',
+  'Šlapanice',
+  'Modřice',
+  'Rosice',
+  'Tišnov',
+  'Blansko',
+  'Vyškov',
+  'Slavkov u Brna',
+];
 </script>
 
 <template>
-  <div>
-    <!-- 1. HERO / BANNER -->
-    <section class="relative overflow-hidden bg-brand-cream">
-      <span
-        class="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-brand-soft/60 blur-3xl"
-      />
-      <span
-        class="pointer-events-none absolute -bottom-32 right-0 size-80 rounded-full bg-brand-accent/20 blur-3xl"
-      />
-      <div class="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:py-32">
-        <div class="reveal-left flex flex-col items-start gap-6">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-brand"
+  <div class="bg-brand-cream text-brand-ink">
+    <!-- 1. HERO -->
+    <section class="relative overflow-hidden">
+      <div
+        class="container-x grid gap-12 pb-16 pt-32 lg:grid-cols-12 lg:items-center lg:pb-24 lg:pt-44"
+      >
+        <div class="lg:col-span-6">
+          <p
+            class="reveal inline-flex items-center gap-2 rounded-full bg-brand-dark px-4 py-2 text-sm font-semibold text-white"
           >
-            <span class="material-symbols-outlined text-base">electrical_services</span>
-            Elektro &middot; voda &middot; topení &middot; plyn
-          </span>
-          <h1 class="text-4xl font-bold leading-tight text-brand-ink sm:text-5xl lg:text-[56px]">
-            Řemeslo, na které se spolehnete
-          </h1>
-          <p class="max-w-xl text-lg leading-relaxed text-brand-muted">
-            Elektroinstalace, voda, topení i plyn — od drobné opravy po kompletní rekonstrukci.
-            Přijedeme včas, po sobě uklidíme a práci vám vždy odzkoušíme.
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <ThemeButton to="#contact" variant="solid" size="lg">Nezávazná poptávka</ThemeButton>
-            <ThemeButton to="#contact" variant="outline" size="lg">Zavolat</ThemeButton>
-          </div>
-        </div>
-
-        <div class="reveal-right relative">
-          <div class="overflow-hidden rounded-[2.5rem] shadow-2xl shadow-brand/20">
-            <img
-              :src="ph.hero"
-              alt="Řemeslníci při práci"
-              class="h-[26rem] w-full object-cover sm:h-[32rem]"
-            />
-          </div>
-          <div
-            class="absolute -bottom-6 -left-6 flex items-center gap-3 rounded-2xl bg-white px-6 py-4 shadow-xl"
-          >
-            <span
-              class="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand"
-            >
-              <span class="material-symbols-outlined">workspace_premium</span>
-            </span>
-            <div>
-              <p class="text-2xl font-bold leading-none text-brand-ink">
-                <ThemeCounter :to="15" /> let
-              </p>
-              <p class="text-sm text-brand-muted">praxe v oboru</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ABOUT -->
-    <section class="bg-white py-24">
-      <div class="container-x grid items-center gap-14 lg:grid-cols-2">
-        <div class="reveal-left relative">
-          <div class="overflow-hidden rounded-3xl shadow-xl">
-            <img
-              :src="ph.aboutMain"
-              alt="Elektrikář při práci"
-              class="h-[28rem] w-full object-cover"
-            />
-          </div>
-          <div
-            class="absolute -bottom-8 -right-4 hidden w-48 overflow-hidden rounded-2xl border-8 border-white shadow-xl sm:block"
-          >
-            <img
-              :src="ph.aboutSecondary"
-              alt="Nářadí řemeslníka"
-              class="h-40 w-full object-cover"
-            />
-          </div>
-        </div>
-
-        <div class="reveal-right flex flex-col items-start gap-6">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-brand"
-          >
-            <span class="size-1.5 rounded-full bg-current" />
-            O nás
-          </span>
-          <h2 class="text-3xl font-bold leading-tight text-brand-ink sm:text-4xl">
-            Jedna firma pro elektřinu i vodu
-          </h2>
-          <p class="text-lg leading-relaxed text-brand-muted">
-            Jsme parta řemeslníků, která zvládne elektroinstalace, vodu, topení i plyn pod jednou
-            střechou. Nemusíte shánět tři různé firmy — domluvíte se s námi a je hotovo. Pracujeme
-            spolehlivě, čistě a za férovou cenu.
-          </p>
-
-          <div class="grid w-full grid-cols-3 gap-4">
-            <div
-              v-for="c in aboutCounters"
-              :key="c.label"
-              class="rounded-2xl bg-brand-cream px-4 py-5 text-center transition-colors duration-300 hover:bg-brand-soft"
-            >
-              <p class="text-2xl font-bold text-brand sm:text-3xl">
-                <ThemeCounter :to="c.to" :suffix="c.suffix" />
-              </p>
-              <p class="mt-1 text-sm leading-snug text-brand-muted">{{ c.label }}</p>
-            </div>
-          </div>
-
-          <ThemeButton to="#contact" variant="solid" size="lg">Poptat práci</ThemeButton>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SERVICES -->
-    <section class="bg-brand-cream py-24">
-      <div class="container-x">
-        <ThemeSectionHeading
-          subtitle="Naše služby"
-          title="Vše kolem domu i firmy — pod jednou střechou"
-          text="Od zásuvky po kotel. Postaráme se o elektřinu, vodu, topení i plyn — profesionálně a s revizí."
-          align="center"
-        />
-
-        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <div
-            v-for="s in services"
-            :key="s.title"
-            class="reveal group flex flex-col gap-4 rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-          >
-            <span
-              class="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white"
-            >
-              <span class="material-symbols-outlined text-2xl">{{ s.icon }}</span>
-            </span>
-            <h3 class="text-xl font-bold text-brand-ink">{{ s.title }}</h3>
-            <p class="text-[15px] leading-relaxed text-brand-muted">{{ s.text }}</p>
-            <NuxtLink
-              to="#contact"
-              class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
-            >
-              Více
-              <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. WHY CHOOSE US -->
-    <section class="bg-white py-24">
-      <div class="container-x grid items-center gap-14 lg:grid-cols-2">
-        <div class="reveal-left flex flex-col items-start gap-6">
-          <span
-            class="inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-1.5 text-sm font-semibold uppercase tracking-wider text-brand"
-          >
-            <span class="size-1.5 rounded-full bg-current" />
-            Proč my
-          </span>
-          <h2 class="text-3xl font-bold leading-tight text-brand-ink sm:text-4xl">
-            Přijedeme včas a uklidíme po sobě
-          </h2>
-          <p class="text-lg leading-relaxed text-brand-muted">
-            Spojujeme řemeslnou zručnost s pořádkem a spolehlivostí. Víte předem, kolik zaplatíte, a
-            práci vždy předáme odzkoušenou, čistou a s revizí.
-          </p>
-
-          <ul class="flex w-full flex-col gap-3">
-            <li
-              v-for="f in chooseFeatures"
-              :key="f"
-              class="flex items-center gap-3 rounded-xl bg-brand-cream px-4 py-3"
-            >
+            <span class="relative flex size-2">
               <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+                class="absolute inline-flex size-full animate-ping rounded-full bg-brand-accent opacity-75"
+              />
+              <span class="relative inline-flex size-2 rounded-full bg-brand-accent" />
+            </span>
+            Dnes ještě volné termíny · Brno a okolí
+          </p>
+          <h1 class="font-wide reveal mt-7 text-5xl leading-[0.98] sm:text-6xl lg:text-[76px]">
+            Elektřina, voda, topení.
+            <span class="text-brand">Jeden telefon.</span>
+          </h1>
+          <p class="reveal mt-7 max-w-xl text-lg leading-relaxed text-brand-muted">
+            Elektrikáři a instalatéři pod jednou střechou. Od kapajícího kohoutku po kompletní
+            rekonstrukci — s cenou předem a zárukou 3 roky.
+          </p>
+          <div class="reveal mt-9 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-4 font-bold text-white transition-colors hover:bg-brand-dark"
+            >
+              Nezávazná poptávka
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </a>
+            <a
+              :href="telHref"
+              class="inline-flex items-center gap-3 rounded-xl bg-white px-6 py-4 font-bold ring-1 ring-inset ring-brand-ink/15 transition-colors hover:ring-brand-ink"
+            >
+              <span class="material-symbols-outlined text-brand">call</span>
+              {{ demo.phone }}
+            </a>
+          </div>
+          <div class="reveal mt-10 flex items-center gap-4 text-sm">
+            <div class="flex text-brand-accent">
+              <span
+                v-for="n in 5"
+                :key="n"
+                class="material-symbols-outlined text-[20px]"
+                style="font-variation-settings: 'FILL' 1"
+                aria-hidden="true"
+                >star</span
               >
-                <span class="material-symbols-outlined text-lg">check</span>
-              </span>
-              <span class="font-semibold text-brand-ink">{{ f }}</span>
-            </li>
-          </ul>
-
-          <ThemeButton to="#contact" variant="solid" size="lg">Domluvit termín</ThemeButton>
+            </div>
+            <p class="text-brand-muted">
+              <strong class="text-brand-ink">4,9 z 5</strong> · přes 3 500 dokončených zakázek
+            </p>
+          </div>
         </div>
 
-        <div class="reveal-right relative">
-          <div class="overflow-hidden rounded-3xl shadow-xl">
-            <img
-              :src="ph.choose"
-              alt="Kvalitně provedená instalace"
-              class="h-[30rem] w-full object-cover"
-            />
-          </div>
-          <div
-            class="absolute -left-5 top-8 hidden items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl sm:flex"
+        <div class="reveal relative lg:col-span-6">
+          <img
+            :src="ph.hero"
+            alt="Řemeslníci při práci"
+            class="aspect-[4/5] w-full rounded-3xl object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+          <!-- Havarijní karta -->
+          <a
+            :href="telHref"
+            class="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-2xl bg-brand-accent p-5 text-brand-dark shadow-xl transition-transform hover:-translate-y-0.5 sm:left-auto sm:right-6 sm:w-80 lg:-left-10 lg:right-auto"
           >
             <span
-              class="flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand"
+              class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-brand-accent"
             >
-              <span class="material-symbols-outlined">verified</span>
+              <span class="material-symbols-outlined">emergency</span>
             </span>
+            <span>
+              <span class="block text-sm font-semibold">Havárie? Nonstop linka</span>
+              <span class="block text-xl font-extrabold">{{ demo.phone }}</span>
+            </span>
+          </a>
+          <div
+            class="absolute right-4 top-4 rounded-2xl bg-white/95 px-5 py-4 shadow-lg backdrop-blur"
+          >
+            <p class="font-wide text-3xl font-extrabold leading-none">
+              <ThemeCounter :to="15" /> let
+            </p>
+            <p class="mt-1 text-sm text-brand-muted">v oboru</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Záruky -->
+      <div class="border-y border-brand-ink/10 bg-white">
+        <div class="container-x grid grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="(g, i) in guarantees"
+            :key="g.title"
+            class="reveal flex items-start gap-4 py-7"
+            :class="[
+              i % 2 === 1 ? 'pl-5 lg:pl-0' : '',
+              i > 0 ? 'lg:border-l lg:border-brand-ink/10 lg:pl-8' : '',
+            ]"
+          >
+            <span class="material-symbols-outlined text-[28px] text-brand">{{ g.icon }}</span>
             <div>
-              <p class="font-bold leading-none text-brand-ink">Záruka</p>
-              <p class="text-sm text-brand-muted">na práci i materiál</p>
+              <p class="font-bold">{{ g.title }}</p>
+              <p class="mt-0.5 text-sm text-brand-muted">{{ g.text }}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. PRICING -->
-    <section class="bg-brand-cream py-24">
+    <!-- 2. SLUŽBY -->
+    <section class="py-24 lg:py-28">
       <div class="container-x">
-        <ThemeSectionHeading
-          subtitle="Ceník"
-          title="Férové ceny bez skrytých poplatků"
-          text="Vyberte si rozsah podle zakázky. Přesnou cenu vždy potvrdíme po prohlídce nebo podle fotky."
-          align="center"
-        />
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="reveal text-sm font-bold uppercase tracking-[0.18em] text-brand">Služby</p>
+            <h2 class="reveal mt-4 text-4xl leading-[1.05] sm:text-5xl">
+              Všechno kolem domu i firmy
+            </h2>
+          </div>
+          <p class="reveal max-w-sm text-brand-muted">
+            Od zásuvky po kotel. Nemusíte shánět tři firmy — domluvíte se s námi a je hotovo.
+          </p>
+        </div>
 
-        <div class="mt-14 grid items-stretch gap-8 lg:grid-cols-3">
-          <div
-            v-for="p in pricing"
-            :key="p.name"
-            class="reveal relative flex flex-col gap-6 rounded-3xl p-8 shadow-sm transition-all duration-300"
+        <div
+          class="mt-14 grid gap-px overflow-hidden rounded-3xl bg-brand-ink/10 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <article
+            v-for="(s, i) in services"
+            :key="s.title"
+            class="reveal group relative flex flex-col p-8 transition-colors"
             :class="
-              p.featured
-                ? 'bg-brand text-white shadow-2xl ring-2 ring-brand-accent lg:scale-105'
-                : 'bg-white hover:-translate-y-2 hover:shadow-xl'
+              s.icon === 'emergency'
+                ? 'bg-brand-dark text-white'
+                : 'bg-white hover:bg-brand-soft/60'
             "
           >
-            <span
-              v-if="p.featured"
-              class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-accent px-4 py-1 text-xs font-bold uppercase tracking-wider text-brand-dark"
-            >
-              Nejoblíbenější
-            </span>
-
-            <div>
-              <h3 class="text-xl font-bold" :class="p.featured ? 'text-white' : 'text-brand-ink'">
-                {{ p.name }}
-              </h3>
-              <p
-                class="mt-2 text-sm leading-relaxed"
-                :class="p.featured ? 'text-white/80' : 'text-brand-muted'"
-              >
-                {{ p.desc }}
-              </p>
-            </div>
-
-            <div class="flex items-end gap-2">
-              <span class="text-4xl font-bold" :class="p.featured ? 'text-white' : 'text-brand'">
-                {{ p.price }}
-              </span>
-            </div>
-
-            <ul
-              class="flex flex-col gap-3 border-t pt-6"
-              :class="p.featured ? 'border-white/20' : 'border-brand-soft'"
-            >
-              <li
-                v-for="feat in p.features"
-                :key="feat"
-                class="flex items-start gap-3 text-[15px]"
-                :class="p.featured ? 'text-white/90' : 'text-brand-muted'"
-              >
-                <span
-                  class="material-symbols-outlined mt-0.5 text-lg"
-                  :class="p.featured ? 'text-brand-accent' : 'text-brand'"
-                >
-                  check
-                </span>
-                {{ feat }}
-              </li>
-            </ul>
-
-            <div class="mt-auto pt-2">
-              <ThemeButton to="#contact" :variant="p.featured ? 'accent' : 'outline'" size="md">
-                Poptat
-              </ThemeButton>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. BEFORE / AFTER -->
-    <section class="bg-white py-24">
-      <div class="container-x">
-        <ThemeSectionHeading
-          subtitle="Před a po"
-          title="Výsledek mluví sám za sebe"
-          text="Posuňte jezdec a podívejte se na rozdíl před zásahem a po něm."
-          align="center"
-        />
-
-        <div class="reveal mx-auto mt-14 max-w-4xl">
-          <div class="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-xl">
-            <img
-              :src="ph.work[0]"
-              alt="Stav před zásahem"
-              class="absolute inset-0 size-full object-cover"
-            />
-            <img
-              :src="ph.work[1]"
-              alt="Stav po zásahu"
-              class="absolute inset-0 size-full object-cover"
-              :style="{ clipPath: `inset(0 ${100 - pos}% 0 0)` }"
-            />
-
-            <span
-              class="absolute left-4 top-4 rounded-full bg-brand-ink/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"
-            >
-              Před
-            </span>
-            <span
-              class="absolute right-4 top-4 rounded-full bg-brand/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"
-            >
-              Po
-            </span>
-
-            <!-- divider line + handle knob -->
-            <span
-              class="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)]"
-              :style="{ left: `${pos}%` }"
-            >
+            <div class="flex items-start justify-between">
               <span
-                class="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand shadow-lg ring-1 ring-brand/10"
+                class="flex size-14 items-center justify-center rounded-2xl"
+                :class="
+                  s.icon === 'emergency'
+                    ? 'bg-brand-accent text-brand-dark'
+                    : 'bg-brand-cream text-brand'
+                "
               >
-                <span class="material-symbols-outlined text-xl">drag_indicator</span>
+                <span class="material-symbols-outlined text-[30px]">{{ s.icon }}</span>
               </span>
-            </span>
-          </div>
-
-          <div class="mt-6 flex items-center gap-4">
-            <span class="material-symbols-outlined text-brand-muted">construction</span>
-            <input
-              v-model="pos"
-              type="range"
-              min="0"
-              max="100"
-              class="h-2 w-full cursor-pointer appearance-none rounded-full bg-brand-soft accent-brand"
-              aria-label="Posuvník porovnání před a po"
-            />
-            <span class="material-symbols-outlined text-brand">bolt</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. BLOG -->
-    <section class="bg-brand-cream py-24">
-      <div class="container-x">
-        <div class="reveal flex flex-wrap items-end justify-between gap-6">
-          <ThemeSectionHeading
-            subtitle="Blog"
-            title="Rady a tipy pro váš dům"
-            align="left"
-            max="max-w-xl"
-          />
-          <NuxtLink
-            to="#contact"
-            class="inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
-          >
-            Zobrazit blog
-            <span class="material-symbols-outlined text-base">arrow_forward</span>
-          </NuxtLink>
-        </div>
-
-        <div class="mt-14 grid gap-8 md:grid-cols-3">
-          <article
-            v-for="post in blogPosts"
-            :key="post.title"
-            class="reveal group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-          >
-            <div class="relative overflow-hidden">
-              <img
-                :src="post.image"
-                :alt="post.title"
-                class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
               <span
-                class="absolute left-4 top-4 rounded-full bg-brand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white"
+                class="font-wide text-sm font-bold"
+                :class="s.icon === 'emergency' ? 'text-white/40' : 'text-brand-ink/30'"
+                >{{ String(i + 1).padStart(2, '0') }}</span
               >
-                {{ post.category }}
-              </span>
             </div>
-            <div class="flex flex-1 flex-col gap-3 p-7">
-              <span class="flex items-center gap-2 text-sm text-brand-muted">
-                <span class="material-symbols-outlined text-base">calendar_month</span>
-                {{ post.date }}
-              </span>
-              <h3 class="text-lg font-bold leading-snug text-brand-ink">{{ post.title }}</h3>
-              <NuxtLink
-                to="#contact"
-                class="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+            <h3 class="mt-8 text-2xl" :class="s.icon === 'emergency' ? 'text-white' : ''">
+              {{ s.title }}
+            </h3>
+            <p
+              class="mt-3 leading-relaxed"
+              :class="s.icon === 'emergency' ? 'text-white/70' : 'text-brand-muted'"
+            >
+              {{ s.text }}
+            </p>
+            <NuxtLink
+              :to="`/demo/${demo.slug}/sluzby`"
+              class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold"
+              :class="s.icon === 'emergency' ? 'text-brand-accent' : 'text-brand'"
+            >
+              Více o službě
+              <span
+                class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1"
+                >arrow_forward</span
               >
-                Číst dál
-                <span class="material-symbols-outlined text-base">arrow_forward</span>
-              </NuxtLink>
-            </div>
+            </NuxtLink>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. CTA BAND -->
-    <section class="relative overflow-hidden">
-      <ThemeParallax :image="ph.facts" :speed="0.25">
-        <div class="absolute inset-0 bg-brand-ink/80" />
-      </ThemeParallax>
-      <div class="container-x relative flex flex-col items-center gap-6 py-24 text-center">
-        <h2 class="reveal max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl">
-          Nefunguje elektřina nebo teče voda? Ozvěte se ještě dnes
-        </h2>
-        <p class="reveal max-w-2xl text-lg leading-relaxed text-white/80">
-          Přijedeme na prohlídku, navrhneme řešení a řekneme přesnou cenu předem — bez závazku.
-        </p>
-        <ThemeButton to="#contact" variant="accent" size="lg">Objednat řemeslníka</ThemeButton>
+    <!-- 3. JAK TO PROBÍHÁ -->
+    <section class="bg-brand-dark py-24 text-white lg:py-28">
+      <div class="container-x">
+        <div class="grid gap-14 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="reveal text-sm font-bold uppercase tracking-[0.18em] text-brand-accent">
+              Jak to probíhá
+            </p>
+            <h2 class="reveal mt-4 text-4xl leading-[1.05] text-white sm:text-5xl">
+              Bez překvapení. Od telefonu po předání.
+            </h2>
+            <ul class="reveal mt-10 space-y-3">
+              <li
+                v-for="f in chooseFeatures"
+                :key="f"
+                class="flex items-center gap-3 text-white/80"
+              >
+                <span class="material-symbols-outlined text-[22px] text-brand-accent"
+                  >check_circle</span
+                >
+                {{ f }}
+              </li>
+            </ul>
+            <img
+              :src="ph.choose"
+              alt="Instalatérská práce"
+              class="reveal mt-10 hidden aspect-[16/10] w-full rounded-2xl object-cover lg:block"
+              loading="lazy"
+            />
+          </div>
+
+          <ol class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <li
+              v-for="(st, i) in steps"
+              :key="st.title"
+              class="reveal flex flex-col rounded-2xl bg-white/[0.06] p-7 ring-1 ring-inset ring-white/10"
+            >
+              <span class="font-wide text-5xl font-extrabold text-brand-accent">{{ i + 1 }}</span>
+              <h3 class="mt-6 text-xl text-white">{{ st.title }}</h3>
+              <p class="mt-2 leading-relaxed text-white/65">{{ st.text }}</p>
+            </li>
+            <li class="reveal rounded-2xl bg-brand p-7 sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-5">
+                <div>
+                  <h3 class="text-2xl text-white">Prohlídka a rozpočet zdarma</h3>
+                  <p class="mt-1 text-white/80">Platíte až za odvedenou práci.</p>
+                </div>
+                <a
+                  href="#contact"
+                  class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-brand-ink transition-colors hover:bg-brand-dark hover:text-white"
+                >
+                  Domluvit prohlídku
+                  <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </a>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
-    <!-- 9. CONTACT -->
-    <ThemeSectionContact
-      :demo="demo"
-      subtitle="Kontakt"
-      title="Pojďme naplánovat vaši zakázku"
-      text="Napište nám, co potřebujete a kde. Ozveme se s termínem a cenovou nabídkou."
-    />
+    <!-- 4. PŘED A PO -->
+    <section class="py-24 lg:py-28">
+      <div class="container-x">
+        <div class="grid items-center gap-14 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="reveal text-sm font-bold uppercase tracking-[0.18em] text-brand">Před a po</p>
+            <h2 class="reveal mt-4 text-4xl leading-[1.05] sm:text-5xl">Výsledek mluví za nás</h2>
+            <p class="reveal mt-6 text-lg leading-relaxed text-brand-muted">
+              Rozvaděč v rodinném domě v Kuřimi: z plastové krabice z 80. let na nový rozvaděč s
+              proudovými chrániči a přepěťovou ochranou. Hotovo za jeden den.
+            </p>
+            <NuxtLink
+              :to="`/demo/${demo.slug}/reference`"
+              class="reveal mt-8 inline-flex items-center gap-2 font-bold text-brand"
+            >
+              Další reference
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </NuxtLink>
+          </div>
+
+          <div class="reveal lg:col-span-8">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-3xl">
+              <img
+                :src="ph.work[0]"
+                alt="Stav před zásahem"
+                class="absolute inset-0 size-full object-cover"
+                loading="lazy"
+              />
+              <img
+                :src="ph.work[1]"
+                alt="Stav po zásahu"
+                class="absolute inset-0 size-full object-cover"
+                :style="{ clipPath: `inset(0 ${100 - pos}% 0 0)` }"
+                loading="lazy"
+              />
+              <span
+                class="absolute left-4 top-4 rounded-lg bg-brand-dark px-3 py-1.5 text-xs font-bold text-white"
+                >Po</span
+              >
+              <span
+                class="absolute right-4 top-4 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-brand-ink"
+                >Před</span
+              >
+              <span
+                class="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-brand-accent"
+                :style="{ left: `${pos}%` }"
+              >
+                <span
+                  class="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-accent text-brand-dark shadow-lg"
+                >
+                  <span class="material-symbols-outlined">code</span>
+                </span>
+              </span>
+              <input
+                v-model.number="pos"
+                type="range"
+                min="0"
+                max="100"
+                aria-label="Porovnat stav před a po"
+                class="absolute inset-0 size-full cursor-ew-resize opacity-0"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CENÍK -->
+    <section class="bg-white py-24 lg:py-28">
+      <div class="container-x">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal text-sm font-bold uppercase tracking-[0.18em] text-brand">
+            Orientační ceník
+          </p>
+          <h2 class="reveal mt-4 text-4xl leading-[1.05] sm:text-5xl">Férové ceny, žádné triky</h2>
+          <p class="reveal mt-5 text-lg text-brand-muted">
+            Přesnou cenu vždy potvrdíme písemně po prohlídce nebo podle fotek.
+          </p>
+        </div>
+
+        <div class="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
+          <div
+            v-for="p in pricing"
+            :key="p.name"
+            class="reveal relative flex flex-col rounded-3xl p-8"
+            :class="p.featured ? 'bg-brand-dark text-white' : 'bg-brand-cream'"
+          >
+            <span
+              v-if="p.featured"
+              class="absolute right-6 top-6 rounded-full bg-brand-accent px-3 py-1 text-xs font-bold text-brand-dark"
+              >Nejčastější</span
+            >
+            <h3 class="text-xl" :class="p.featured ? 'text-white' : ''">{{ p.name }}</h3>
+            <p class="mt-2 text-sm" :class="p.featured ? 'text-white/65' : 'text-brand-muted'">
+              {{ p.desc }}
+            </p>
+            <p
+              class="font-wide mt-8 text-4xl font-extrabold"
+              :class="p.featured ? 'text-brand-accent' : 'text-brand-ink'"
+            >
+              {{ p.price }}
+            </p>
+            <ul
+              class="mt-8 flex-1 space-y-3 border-t pt-8"
+              :class="p.featured ? 'border-white/10' : 'border-brand-ink/10'"
+            >
+              <li
+                v-for="feat in p.features"
+                :key="feat"
+                class="flex items-center gap-3 text-[15px]"
+              >
+                <span
+                  class="material-symbols-outlined text-[20px]"
+                  :class="p.featured ? 'text-brand-accent' : 'text-brand'"
+                  >check</span
+                >
+                <span :class="p.featured ? 'text-white/85' : ''">{{ feat }}</span>
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold transition-colors"
+              :class="
+                p.featured
+                  ? 'bg-brand text-white hover:bg-white hover:text-brand-ink'
+                  : 'bg-white text-brand-ink ring-1 ring-inset ring-brand-ink/15 hover:ring-brand-ink'
+              "
+            >
+              Poptat
+              <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KDE PŮSOBÍME + HAVARIJNÍ PÁS -->
+    <section class="py-24 lg:py-28">
+      <div class="container-x">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="reveal rounded-3xl bg-white p-8 sm:p-10 lg:col-span-7">
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand">Kde působíme</p>
+            <h2 class="mt-4 text-3xl leading-[1.1] sm:text-4xl">Brno a okolí do 40 km</h2>
+            <p class="mt-4 text-brand-muted">
+              Doprava v rámci Brna je zdarma, okolí účtujeme 12 Kč/km.
+            </p>
+            <ul class="mt-8 flex flex-wrap gap-2">
+              <li
+                v-for="a in areas"
+                :key="a"
+                class="rounded-full bg-brand-cream px-4 py-2 text-sm font-semibold"
+              >
+                {{ a }}
+              </li>
+            </ul>
+          </div>
+          <a
+            :href="telHref"
+            class="reveal group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-brand-accent p-8 text-brand-dark sm:p-10 lg:col-span-5"
+          >
+            <span class="material-symbols-outlined text-[44px]">emergency</span>
+            <div class="mt-10">
+              <h2 class="text-3xl leading-[1.1] sm:text-4xl">Teče voda nebo vypadl proud?</h2>
+              <p class="mt-3 font-medium">Nonstop pohotovost, i o víkendu a svátcích.</p>
+              <p class="font-wide mt-6 flex items-center gap-3 text-3xl font-extrabold">
+                {{ demo.phone }}
+                <span
+                  class="material-symbols-outlined transition-transform group-hover:translate-x-1"
+                  >arrow_forward</span
+                >
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BLOG -->
+    <section class="bg-white py-24 lg:py-28">
+      <div class="container-x">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="reveal text-sm font-bold uppercase tracking-[0.18em] text-brand">Poradna</p>
+            <h2 class="reveal mt-4 text-4xl leading-[1.05] sm:text-5xl">Rady a tipy pro váš dům</h2>
+          </div>
+          <NuxtLink
+            :to="`/demo/${demo.slug}/blog`"
+            class="reveal inline-flex items-center gap-2 font-bold text-brand"
+          >
+            Všechny články
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+          </NuxtLink>
+        </div>
+        <div class="mt-12 grid gap-8 md:grid-cols-3">
+          <NuxtLink
+            v-for="post in blogPosts"
+            :key="post.title"
+            :to="`/demo/${demo.slug}/blog`"
+            class="reveal group"
+          >
+            <div class="overflow-hidden rounded-2xl">
+              <img
+                :src="post.image"
+                :alt="post.title"
+                class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <p class="mt-5 flex items-center gap-3 text-sm">
+              <span class="rounded-md bg-brand-soft px-2 py-0.5 font-bold text-brand">{{
+                post.category
+              }}</span>
+              <span class="text-brand-muted">{{ post.date }}</span>
+            </p>
+            <h3 class="mt-3 text-xl leading-snug group-hover:text-brand">{{ post.title }}</h3>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KONTAKT -->
+    <div class="bg-white">
+      <ThemeSectionContact
+        :demo="demo"
+        subtitle="Kontakt"
+        title="Pojďme naplánovat vaši zakázku"
+        text="Napište, co potřebujete a kde. Ozveme se ještě dnes s termínem prohlídky."
+      />
+    </div>
   </div>
 </template>

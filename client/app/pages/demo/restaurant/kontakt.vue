@@ -38,7 +38,7 @@ useHead(() => ({ title: 'Kontakt — Savoria' }));
             >
               <span class="material-symbols-outlined text-4xl">location_on</span>
             </span>
-            <span class="text-2xl uppercase tracking-wide text-brand-ink">{{
+            <span class="font-serif-display text-3xl italic text-brand-ink">{{
               demo.brandName
             }}</span>
             <span class="text-brand-muted">{{ demo.address }}</span>

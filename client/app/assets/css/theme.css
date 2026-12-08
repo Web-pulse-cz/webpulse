@@ -4,8 +4,10 @@
    `data-demo="lawn|remeslo|landscaping"` to recolor the whole subtree.
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Fustat:wght@200..800&display=swap');
-/* Restaurant demo fonts (Crafto): Bebas Neue display + Schibsted Grotesk body. */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Schibsted+Grotesk:wght@400..800&display=swap');
+/* Restaurant demo fonts: Fraunces (editorial serif) + Hanken Grotesk body. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@300..800&display=swap');
+/* Trades demo font: Archivo (variable width) for headings and body. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap');
 /* Lawyer demo fonts (Crafto): Playfair Display serif + DM Sans body. */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=DM+Sans:wght@400..700&display=swap');
 /* Freelancer demo font (Crafto): Inter. */
@@ -45,15 +47,26 @@
 	background-color: #fff;
 }
 
-/* Trades (electrician + plumber) — strong blue with amber accent. */
+/* Trades (electrician + plumber) — workshop orange on warm concrete,
+   Archivo (wide, heavy) headings. */
 .demo-root[data-demo='remeslo'] {
-	--brand: 21 101 192; /* #1565C0 electric blue */
-	--brand-dark: 13 42 77; /* #0D2A4D deep navy */
-	--brand-soft: 227 240 252; /* #E3F0FC light blue tint */
-	--brand-cream: 244 247 250; /* #F4F7FA cool off-white */
-	--brand-accent: 255 179 0; /* #FFB300 amber */
-	--brand-ink: 15 30 46; /* #0F1E2E navy text */
-	--brand-muted: 90 104 120; /* #5A6878 slate */
+	--brand: 214 72 15; /* #D6480F safety orange (white text = AA) */
+	--brand-dark: 18 20 23; /* #121417 workshop black */
+	--brand-soft: 252 233 222; /* #FCE9DE orange tint */
+	--brand-cream: 243 241 236; /* #F3F1EC warm concrete */
+	--brand-accent: 255 194 26; /* #FFC21A signal yellow */
+	--brand-ink: 18 20 23; /* #121417 */
+	--brand-muted: 92 96 102; /* #5C6066 */
+	font-family: 'Archivo', 'Inter', sans-serif;
+}
+.demo-root[data-demo='remeslo'] :is(h1, h2, h3, h4) {
+	font-family: 'Archivo', 'Inter', sans-serif;
+	font-stretch: 112%;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+.demo-root[data-demo='remeslo'] .font-wide {
+	font-stretch: 118%;
 }
 
 .demo-root[data-demo='landscaping'] {
@@ -68,29 +81,39 @@
 	--brand-pop: var(--brand-accent);
 }
 
-/* Restaurant (Crafto) — warm gold on charcoal/cream, Bebas Neue display. */
+/* Restaurant — terracotta on warm paper, Fraunces serif headings. */
 .demo-root[data-demo='restaurant'] {
-	--brand: 211 145 33; /* #d39121 gold */
-	--brand-dark: 40 39 37; /* #282725 charcoal */
-	--brand-soft: 244 236 226; /* #F4ECE2 warm tint */
-	--brand-cream: 249 246 243; /* #f9f6f3 */
-	--brand-accent: 213 31 15; /* #d51f0f red */
-	--brand-ink: 40 39 37; /* #282725 */
-	--brand-muted: 141 137 135; /* #8d8987 */
-	/* Icons/links/highlights pop in gold. */
+	--brand: 190 92 52; /* #BE5C34 terracotta */
+	--brand-dark: 23 28 24; /* #171C18 deep forest-black */
+	--brand-soft: 236 228 214; /* #ECE4D6 linen */
+	--brand-cream: 246 242 234; /* #F6F2EA warm paper */
+	--brand-accent: 190 92 52; /* terracotta */
+	--brand-ink: 27 29 25; /* #1B1D19 */
+	--brand-muted: 110 106 97; /* #6E6A61 */
+	/* Icons/links/highlights pop in terracotta. */
 	--brand-pop: var(--brand);
-	font-family: 'Schibsted Grotesk', 'Inter', sans-serif;
+	--brand-olive: 116 122 84; /* #747A54 olive (secondary) */
+	font-family: 'Hanken Grotesk', 'Inter', sans-serif;
 }
-/* Restaurant headings use the condensed display face. */
-:where(.demo-root[data-demo='restaurant']) h1,
-:where(.demo-root[data-demo='restaurant']) h2,
-:where(.demo-root[data-demo='restaurant']) h3,
-:where(.demo-root[data-demo='restaurant']) h4,
-:where(.demo-root[data-demo='restaurant']) h5,
-:where(.demo-root[data-demo='restaurant']) h6 {
-	font-family: 'Bebas Neue', 'Fustat', sans-serif;
-	letter-spacing: 0.02em;
+/* Restaurant headings: editorial serif in sentence case. Overrides the
+   uppercase/tracking utilities that inner pages put on headings. */
+.demo-root[data-demo='restaurant'] :is(h1, h2, h3, h4, h5, h6) {
+	font-family: 'Fraunces', Georgia, serif;
+	font-optical-sizing: auto;
 	font-weight: 400;
+	letter-spacing: -0.015em;
+	text-transform: none;
+}
+.demo-root[data-demo='restaurant'] :is(h1, h2) {
+	letter-spacing: -0.03em;
+	line-height: 1.06;
+}
+.demo-root[data-demo='restaurant'] .font-serif-display {
+	font-family: 'Fraunces', Georgia, serif;
+	font-optical-sizing: auto;
+}
+.demo-root[data-demo='restaurant'] .text-olive {
+	color: rgb(var(--brand-olive));
 }
 
 /* Lawyer (Crafto) — bronze on navy/cream, Playfair Display serif headings. */

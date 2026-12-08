@@ -30,7 +30,7 @@ const telHref = computed(() => `tel:${props.demo.phone.replace(/\s/g, '')}`);
 // On /demo routes the logo/CTA point into the demo; on the real site they point
 // at the real routes.
 const route = useRoute();
-const isDemo = computed(() => route.path.startsWith('/demo'));
+const isDemo = computed(() => /^\/(?:[a-z]{2}\/)?demo(?:\/|$)/.test(route.path));
 const homeTo = computed(() => (isDemo.value ? `/demo/${props.demo.slug}` : '/'));
 const contactTo = computed(() => (isDemo.value ? `/demo/${props.demo.slug}/kontakt` : '/kontakt'));
 
@@ -170,14 +170,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
       >
         <!-- Logo with trade mark -->
         <NuxtLink :to="homeTo" class="flex items-center gap-3">
-          <span
-            class="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand ring-4 ring-brand/10"
-          >
+          <span class="flex size-11 items-center justify-center rounded-xl bg-brand text-white">
             <span class="material-symbols-outlined text-[26px]">electrical_services</span>
           </span>
           <span class="flex flex-col leading-tight">
             <span
-              class="text-[22px] font-bold tracking-tight"
+              class="font-wide text-[22px] font-extrabold tracking-tight"
               :class="lightText ? 'text-white' : 'text-brand-ink'"
               >{{ demo.brandName }}</span
             >
@@ -234,13 +232,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
       <!-- Bebas wordmark logo -->
       <NuxtLink :to="homeTo" class="flex flex-col leading-none">
         <span
-          class="text-[26px] uppercase tracking-wide"
+          class="font-serif-display text-[28px] font-normal italic tracking-tight"
           :class="lightText ? 'text-white' : 'text-brand-ink'"
           >{{ demo.brandName }}</span
         >
-        <span class="mt-0.5 text-[11px] uppercase tracking-[0.3em] text-brand">{{
-          demo.industry
-        }}</span>
       </NuxtLink>
 
       <!-- Desktop nav -->
@@ -249,7 +244,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
           v-for="link in links"
           :key="link.to"
           :to="link.to"
-          class="text-sm uppercase tracking-wide transition-colors hover:text-brand"
+          class="text-[15px] font-medium transition-colors hover:text-brand"
           :class="lightText ? 'text-white/85' : 'text-brand-ink/80'"
         >
           {{ link.label }}
@@ -268,14 +263,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
         </a>
         <NuxtLink
           :to="contactTo"
-          class="hidden items-center gap-2 rounded-full border px-6 py-2.5 text-xs uppercase tracking-wide transition-all hover:-translate-y-0.5 sm:inline-flex"
-          :class="
-            lightText
-              ? 'border-white/40 text-white hover:border-brand hover:bg-brand'
-              : 'border-brand text-brand hover:bg-brand hover:text-white'
-          "
+          class="hidden items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:inline-flex"
         >
-          <span class="material-symbols-outlined text-[18px]">restaurant</span>
           Rezervovat stůl
         </NuxtLink>
         <button
@@ -573,7 +562,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
             class="rounded-xl px-4 py-3 text-base transition-colors"
             :class="
               variant === 'restaurant'
-                ? 'font-medium uppercase tracking-wide text-white hover:bg-white/10 hover:text-brand'
+                ? 'font-medium text-white hover:bg-white/10 hover:text-brand'
                 : variant === 'lawyer'
                   ? 'tracking-wide text-white hover:bg-white/10 hover:text-brand'
                   : variant === 'freelancer'

@@ -39,7 +39,7 @@ const variant = computed(() => props.demo.slug);
 // On /demo routes the logo/services link into the demo; on the real site they
 // point at the real routes.
 const route = useRoute();
-const isDemo = computed(() => route.path.startsWith('/demo'));
+const isDemo = computed(() => /^\/(?:[a-z]{2}\/)?demo(?:\/|$)/.test(route.path));
 const homeTo = computed(() => (isDemo.value ? `/demo/${props.demo.slug}` : '/'));
 const contactTo = computed(() => (isDemo.value ? `/demo/${props.demo.slug}/kontakt` : '/kontakt'));
 const serviceTo = (s: string) =>
@@ -216,7 +216,7 @@ const lawyerHours = [
         <div class="max-w-md">
           <h3 class="text-2xl font-bold text-brand-ink sm:text-3xl">Zůstaňte v obraze</h3>
           <p class="mt-2 text-brand-muted">
-            Tipy k péči o stromy a novinky z oboru jednou měsíčně.
+            Rady k elektřině, vodě a topení a sezónní akce. Jednou měsíčně.
           </p>
         </div>
         <form class="flex w-full max-w-md flex-col gap-3 sm:flex-row" @submit.prevent="subscribe">
@@ -329,13 +329,13 @@ const lawyerHours = [
     <div class="container-x pt-20">
       <!-- Newsletter band (clean, pill input + gold button) -->
       <div
-        class="reveal mb-16 flex flex-col gap-6 rounded-3xl border border-brand/20 bg-white p-8 text-center shadow-sm sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:text-left"
+        class="reveal mb-16 flex flex-col gap-6 rounded-2xl bg-brand-dark p-8 text-center text-white sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:text-left"
       >
         <div class="max-w-md">
-          <h3 class="text-2xl uppercase tracking-wide text-brand-ink sm:text-3xl">
-            Odebírejte novinky a nabídky
-          </h3>
-          <p class="mt-2 text-brand-muted">Sezónní menu, akce a události jednou měsíčně.</p>
+          <h3 class="text-3xl text-white sm:text-4xl">Novinky z kuchyně</h3>
+          <p class="mt-2 text-white/65">
+            Nové sezónní menu, degustační večery a akce. Jednou měsíčně.
+          </p>
         </div>
         <form class="flex w-full max-w-md flex-col gap-3 sm:flex-row" @submit.prevent="subscribe">
           <input
@@ -343,7 +343,7 @@ const lawyerHours = [
             type="email"
             required
             placeholder="Váš e-mail"
-            class="w-full rounded-full border border-brand/20 bg-brand-cream px-5 py-3.5 text-brand-ink placeholder:text-brand-muted focus:border-brand focus:ring-2 focus:ring-brand/30"
+            class="w-full rounded-full border border-white/15 bg-white/10 px-5 py-3.5 text-white placeholder:text-white/50 focus:border-brand focus:ring-2 focus:ring-brand/40"
           />
           <button
             type="submit"
@@ -361,12 +361,10 @@ const lawyerHours = [
         <!-- O restauraci -->
         <div>
           <NuxtLink :to="homeTo" class="flex flex-col leading-none">
-            <span class="text-2xl uppercase tracking-wide text-brand-ink">{{
-              demo.brandName
-            }}</span>
-            <span class="mt-1 text-[11px] uppercase tracking-[0.3em] text-brand">{{
-              demo.industry
-            }}</span>
+            <span
+              class="font-serif-display text-[30px] font-normal italic tracking-tight text-brand-ink"
+              >{{ demo.brandName }}</span
+            >
           </NuxtLink>
           <p class="mt-5 text-sm leading-relaxed text-brand-muted">{{ aboutText }}</p>
           <div class="mt-6 flex gap-3">

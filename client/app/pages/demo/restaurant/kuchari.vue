@@ -64,7 +64,7 @@ useHead(() => ({ title: 'Kuchaři — Savoria' }));
               „Vaření je pro mě řemeslo i vášeň. Každý talíř, který opustí kuchyni, musí vyprávět
               příběh," říká náš šéfkuchař.
             </p>
-            <p class="mt-8 text-3xl uppercase tracking-[0.2em] text-brand-ink">
+            <p class="font-serif-display mt-8 text-3xl italic text-brand-ink">
               {{ featured.name }}
             </p>
           </div>
@@ -140,7 +140,7 @@ useHead(() => ({ title: 'Kuchaři — Savoria' }));
               class="size-14 rounded-full object-cover ring-2 ring-brand-dark/20"
             />
             <div class="text-left">
-              <p class="text-lg font-bold uppercase tracking-wide">{{ featured.name }}</p>
+              <p class="font-serif-display text-xl">{{ featured.name }}</p>
               <p class="text-sm opacity-70">{{ featured.role }}</p>
             </div>
           </div>

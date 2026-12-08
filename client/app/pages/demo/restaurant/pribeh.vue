@@ -131,7 +131,7 @@ useHead(() => ({ title: 'Náš příběh — Savoria' }));
               <span class="h-px flex-1 bg-brand/30" />
             </div>
             <div class="mt-5">
-              <span class="text-4xl font-bold uppercase tracking-wide text-brand sm:text-5xl">{{
+              <span class="font-serif-display text-4xl font-light text-brand sm:text-5xl">{{
                 step.year
               }}</span>
               <h3 class="mt-3 text-2xl uppercase tracking-wide">{{ step.title }}</h3>
@@ -160,13 +160,13 @@ useHead(() => ({ title: 'Náš příběh — Savoria' }));
             class="reveal flex flex-col items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center transition-transform duration-300 hover:-translate-y-1"
           >
             <span class="material-symbols-outlined text-4xl text-brand">emoji_events</span>
-            <span class="text-3xl font-bold uppercase tracking-wide text-brand">{{ a.year }}</span>
+            <span class="font-serif-display text-3xl text-brand">{{ a.year }}</span>
             <h3 class="text-lg uppercase leading-tight tracking-wide text-white">{{ a.title }}</h3>
           </div>
         </div>
 
         <div class="reveal mt-16 flex flex-col items-center gap-2 text-center">
-          <p class="text-5xl font-bold uppercase tracking-wide text-brand sm:text-6xl">
+          <p class="font-serif-display text-5xl font-light text-brand sm:text-6xl">
             <ThemeCounter :to="25000" suffix="+" />
           </p>
           <p class="text-lg uppercase tracking-[0.2em] text-white/70">spokojených hostů</p>

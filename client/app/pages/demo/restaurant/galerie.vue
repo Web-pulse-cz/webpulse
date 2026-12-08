@@ -83,7 +83,7 @@ useHead(() => ({ title: 'Galerie — Savoria' }));
                 <span class="material-symbols-outlined text-3xl">zoom_in</span>
               </span>
               <div class="px-6 text-center">
-                <p class="text-xl uppercase tracking-wide text-white">{{ item.title }}</p>
+                <p class="font-serif-display text-xl text-white">{{ item.title }}</p>
                 <p class="mt-1 text-sm font-semibold uppercase tracking-wider text-brand-accent">
                   {{ item.category }}
                 </p>

@@ -11,7 +11,8 @@ import { useScrollReveal } from '~/../app/composables/useScrollReveal';
 const props = withDefaults(defineProps<{ slug?: string }>(), { slug: 'lawn' });
 
 const route = useRoute();
-const isDemo = computed(() => route.path.startsWith('/demo'));
+// i18n může cestu předřadit jazykem (/en/demo/…)
+const isDemo = computed(() => /^\/(?:[a-z]{2}\/)?demo(?:\/|$)/.test(route.path));
 
 const { getDemo, nav, siteNav } = useDemos();
 const demo = computed(() => getDemo(props.slug)!);
