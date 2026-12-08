@@ -21,6 +21,14 @@ class Kernel extends ConsoleKernel
                 Log::error('Email queue command failed');
             });
 
+        $schedule->command('reservations:send-reminders')
+            ->everyFifteenMinutes()
+            ->withoutOverlapping()
+            ->runInBackground()
+            ->onFailure(function () {
+                Log::error('Reservation reminders command failed');
+            });
+
         $schedule->command('currency:sync-rates')
             ->everyTenMinutes()
             ->withoutOverlapping()

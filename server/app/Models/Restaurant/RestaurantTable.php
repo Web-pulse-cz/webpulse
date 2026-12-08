@@ -42,6 +42,67 @@ class RestaurantTable extends Model
     }
 
     /**
+     * Stav stolu podle aktuálního času (počítá se při každém čtení, nezastarává).
+     * Ruční stav „maintenance“ má přednost.
+     */
+    public function getLiveStatusAttribute(): string
+    {
+        if ($this->status === 'maintenance') {
+            return 'maintenance';
+        }
+
+        $now = now();
+        $today = $now->toDateString();
+        $currentTime = $now->format('H:i:s');
+        $soonTime = $now->copy()->addMinutes(30)->format('H:i:s');
+
+        $base = Reservation::query()
+            ->where('date', $today)
+            ->where(function ($q) {
+                $q->where('table_id', $this->id)
+                    ->orWhereHas('extraTables', fn ($t) => $t->where('restaurant_tables.id', $this->id));
+            });
+
+        if ((clone $base)->where('status', 'seated')->exists()) {
+            return 'occupied';
+        }
+
+        $reservedNow = (clone $base)
+            ->whereIn('status', ['pending', 'confirmed'])
+            ->where(function ($q) use ($currentTime, $soonTime) {
+                // probíhá právě teď, nebo začíná do 30 minut
+                $q->where(function ($q) use ($currentTime) {
+                    $q->where('time_from', '<=', $currentTime)
+                        ->where(function ($q) use ($currentTime) {
+                            $q->whereNull('time_to')->orWhere('time_to', '>', $currentTime);
+                        });
+                })->orWhere(function ($q) use ($currentTime, $soonTime) {
+                    $q->where('time_from', '>', $currentTime)->where('time_from', '<=', $soonTime);
+                });
+            })
+            ->exists();
+
+        if ($reservedNow) {
+            return 'reserved';
+        }
+
+        $siteIds = $this->sites()->pluck('sites.id');
+        $blocked = TableBlock::query()
+            ->where('date', $today)
+            ->where(function ($q) use ($siteIds) {
+                $q->where('table_id', $this->id)
+                    ->orWhere(fn ($q) => $q->whereNull('table_id')->whereIn('site_id', $siteIds));
+            })
+            ->where(function ($q) use ($currentTime) {
+                $q->whereNull('time_from')
+                    ->orWhere(fn ($q) => $q->where('time_from', '<=', $currentTime)->where('time_to', '>', $currentTime));
+            })
+            ->exists();
+
+        return $blocked ? 'blocked' : 'available';
+    }
+
+    /**
      * Auto-update status based on current reservations.
      */
     public function refreshStatus(): void

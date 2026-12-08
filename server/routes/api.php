@@ -91,7 +91,9 @@ use App\Http\Controllers\Admin\Project\TagController;
 use App\Http\Controllers\Admin\Quiz\QuizController;
 use App\Http\Controllers\Admin\Reservation\ReservationController as ApartmentReservationController;
 use App\Http\Controllers\Admin\Restaurant\ReservationController;
+use App\Http\Controllers\Admin\Restaurant\ReservationSettingController;
 use App\Http\Controllers\Admin\Restaurant\RestaurantTableController;
+use App\Http\Controllers\Admin\Restaurant\TableBlockController;
 use App\Http\Controllers\Admin\Review\ReviewController;
 use App\Http\Controllers\Admin\Season\SeasonController;
 use App\Http\Controllers\Admin\Service\ServiceBookingController;
@@ -396,7 +398,11 @@ Route::group([
     Route::group([
         'prefix' => 'reservation',
     ], function () {
-        Route::post('{lang?}', [ClientRestaurantReservationController::class, 'store']);
+        Route::get('settings/{lang?}', [ClientRestaurantReservationController::class, 'settings']);
+        Route::get('availability/{lang?}', [ClientRestaurantReservationController::class, 'availability'])->middleware('throttle:60,1');
+        Route::get('cancel/{token}/{lang?}', [ClientRestaurantReservationController::class, 'showByToken'])->middleware('throttle:30,1');
+        Route::post('cancel/{token}/{lang?}', [ClientRestaurantReservationController::class, 'cancel'])->middleware('throttle:10,1');
+        Route::post('{lang?}', [ClientRestaurantReservationController::class, 'store'])->middleware('throttle:6,1');
     });
 });
 
@@ -1449,9 +1455,19 @@ Route::group([
             Route::group([
                 'prefix' => 'reservation',
             ], function () {
+                Route::get('day', [ReservationController::class, 'day']);
+                Route::get('suggest', [ReservationController::class, 'suggest']);
+                Route::get('guest', [ReservationController::class, 'guest']);
+                Route::get('stats', [ReservationController::class, 'stats']);
+                Route::get('settings', [ReservationSettingController::class, 'show']);
+                Route::post('settings', [ReservationSettingController::class, 'store']);
+                Route::get('block', [TableBlockController::class, 'index']);
+                Route::post('block', [TableBlockController::class, 'store']);
+                Route::delete('block/{id}', [TableBlockController::class, 'destroy'])->where('id', '[0-9]+');
+
                 Route::get('', [ReservationController::class, 'index']);
                 Route::get('{id}', [ReservationController::class, 'show'])->where('id', '[0-9]+');
-                Route::post('{id?}', [ReservationController::class, 'store']);
+                Route::post('{id?}', [ReservationController::class, 'store'])->where('id', '[0-9]+');
                 Route::post('{id}/status', [ReservationController::class, 'updateStatus'])->where('id', '[0-9]+');
                 Route::delete('{id}', [ReservationController::class, 'destroy'])->where('id', '[0-9]+');
             });

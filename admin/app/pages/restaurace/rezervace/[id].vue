@@ -1,26 +1,54 @@
 <script setup lang="ts">
-import { inject, ref } from 'vue';
+import { computed, inject, ref, watch } from 'vue';
+import _ from 'lodash';
 import { Form } from 'vee-validate';
-import { CalendarDaysIcon, UserIcon, ChatBubbleLeftIcon } from '@heroicons/vue/24/outline';
+import {
+  CalendarDaysIcon,
+  UserIcon,
+  ChatBubbleLeftIcon,
+  ExclamationTriangleIcon,
+  SparklesIcon,
+} from '@heroicons/vue/24/outline';
 
 const { $toast } = useNuxtApp();
 const selectedSiteHash = ref(inject('selectedSiteHash', ''));
 const route = useRoute();
 const router = useRouter();
+const { request, tables: loadTablesRaw } = useReservationApi();
 const { formRef, validateForm } = useFormValidation();
 const loading = ref(false);
+const isNew = computed(() => route.params.id === 'pridat');
 
-const pageTitle = ref(route.params.id === 'pridat' ? 'Nová rezervace' : 'Detail rezervace');
+const pageTitle = ref(isNew.value ? 'Nová rezervace' : 'Detail rezervace');
 const breadcrumbs = ref([
   { name: 'Rezervace', link: '/restaurace/rezervace', current: false },
   { name: pageTitle.value, link: '/restaurace/rezervace/pridat', current: true },
 ]);
 
-const tables = ref([]);
+const rawTables = ref<any[]>([]);
+const tables = computed(() =>
+  rawTables.value.map((t: any) => ({
+    value: t.id,
+    name:
+      'Stůl ' +
+      t.number +
+      (t.name ? ' — ' + t.name : '') +
+      ' (' +
+      t.seats +
+      ' míst)' +
+      (check.value && !check.value.free_table_ids?.includes(t.id) ? ' · obsazeno' : ''),
+  })),
+);
+const extraTableOptions = computed(() =>
+  rawTables.value
+    .filter((t: any) => t.id !== item.value.table_id)
+    .map((t: any) => ({ id: t.id, name: 'Stůl ' + t.number + ' (' + t.seats + ' míst)' })),
+);
 
-const item = ref({
+const item = ref<any>({
   id: null,
   table_id: null,
+  extra_table_ids: [] as number[],
   date: '',
   time_from: '',
   time_to: '',
@@ -32,51 +60,71 @@ const item = ref({
   guests_count: 2,
   customer_id: null,
   is_registered_customer: false,
-  status: 'pending',
-  source: 'manual',
+  status: 'confirmed',
+  source: 'phone',
   note: '',
 });
 
+const notifyGuest = ref(false);
 const { markClean } = useDirtyGuard(item);
 
-const statusOptions = ref([
-  { value: 'pending', name: 'Čeká na potvrzení' },
-  { value: 'confirmed', name: 'Potvrzeno' },
-  { value: 'seated', name: 'Usazení' },
-  { value: 'completed', name: 'Dokončeno' },
-  { value: 'cancelled', name: 'Zrušeno' },
-  { value: 'no_show', name: 'Nedorazili' },
-]);
+const sourceOptions = RESERVATION_SOURCE_OPTIONS;
+const statusOptions = RESERVATION_STATUS_OPTIONS;
 
-const sourceOptions = ref([
-  { value: 'manual', name: 'Manuální' },
-  { value: 'web', name: 'Web' },
-  { value: 'phone', name: 'Telefon' },
-  { value: 'email', name: 'E-mail' },
-]);
+/* ── Kontrola dostupnosti a návrh stolu ── */
+const check = ref<any>(null);
+const confirmWarnings = ref<string[]>([]);
 
-const statusColors: Record<string, string> = {
-  pending: 'bg-amber-50 text-amber-700',
-  confirmed: 'bg-blue-50 text-blue-700',
-  seated: 'bg-emerald-50 text-emerald-700',
-  completed: 'bg-slate-100 text-slate-700',
-  cancelled: 'bg-red-50 text-red-700',
-  no_show: 'bg-red-50 text-red-700',
-};
+const runCheck = _.debounce(async () => {
+  if (!item.value.date || !item.value.time_from || !item.value.guests_count) {
+    check.value = null;
+    return;
+  }
+  try {
+    const query: Record<string, any> = {
+      date: item.value.date,
+      time_from: item.value.time_from,
+      guests: item.value.guests_count,
+    };
+    if (item.value.time_to) query.time_to = item.value.time_to;
+    if (item.value.id) query.exclude_id = item.value.id;
+    const ids = [item.value.table_id, ...(item.value.extra_table_ids || [])].filter(Boolean);
+    if (ids.length) query['table_ids[]'] = ids;
+    check.value = await request('/suggest', { query });
+  } catch {
+    check.value = null;
+  }
+}, 300);
 
+watch(
+  () => [
+    item.value.date,
+    item.value.time_from,
+    item.value.time_to,
+    item.value.guests_count,
+    item.value.table_id,
+    (item.value.extra_table_ids || []).join(','),
+  ],
+  () => runCheck(),
+);
+
+function applySuggestion() {
+  const s = check.value?.suggestion;
+  if (!s) return;
+  item.value.table_id = s.table_id;
+  item.value.extra_table_ids = s.extra_table_ids || [];
+}
+
+const lowCapacity = computed(
+  () => check.value && item.value.table_id && check.value.seats < Number(item.value.guests_count),
+);
+
+/* ── Načtení a uložení ── */
 async function loadItem() {
-  const client = useSanctumClient();
   loading.value = true;
-  await client('/api/admin/food/reservation/' + route.params.id, {
-    method: 'GET',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      'X-Site-Hash': selectedSiteHash.value,
-    },
-  })
-    .then((r) => {
-      item.value = r;
+  await request('/' + route.params.id)
+    .then((r: any) => {
+      item.value = { ...r, extra_table_ids: r.extra_table_ids || [] };
       pageTitle.value = r.guest_full_name + ' — ' + r.date;
       breadcrumbs.value[1] = {
         name: pageTitle.value,
@@ -90,87 +138,76 @@ async function loadItem() {
     });
 }
 
-async function loadTables() {
-  const client = useSanctumClient();
-  await client('/api/admin/food/table', {
-    method: 'GET',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      'X-Site-Hash': selectedSiteHash.value,
-    },
-  })
-    .then((r) => {
-      const d = r?.data || r;
-      tables.value = d.map((t: any) => ({
-        value: t.id,
-        name: 'Stůl ' + t.number + (t.name ? ' — ' + t.name : '') + ' (' + t.seats + ' míst)',
-      }));
-    })
-    .catch(() => {});
-}
-
-async function saveItem(redirect = true) {
+async function saveItem(redirect = true, force = false) {
   if (!(await validateForm())) return;
-  const client = useSanctumClient();
   loading.value = true;
-  await client(
-    route.params.id === 'pridat'
-      ? '/api/admin/food/reservation'
-      : '/api/admin/food/reservation/' + route.params.id,
-    {
+  try {
+    const r: any = await request(isNew.value ? '' : '/' + route.params.id, {
       method: 'POST',
-      body: JSON.stringify(item.value),
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-        'X-Site-Hash': selectedSiteHash.value,
+      body: {
+        ...item.value,
+        guest_last_name: item.value.guest_last_name || null,
+        notify_guest: notifyGuest.value && !!item.value.guest_email,
+        force,
       },
-    },
-  )
-    .then((r) => {
-      markClean();
-      $toast.show({ summary: 'Hotovo', detail: 'Rezervace uložena.', severity: 'success' });
-      if (!redirect && route.params.id === 'pridat') router.push('/restaurace/rezervace/' + r.id);
-      else if (redirect) router.push('/restaurace/rezervace');
-      else loadItem();
-    })
-    .catch((e) => {
-      const msg = e?.data?.message || 'Nepodařilo se uložit rezervaci.';
-      $toast.show({ summary: 'Chyba', detail: msg, severity: 'error' });
-    })
-    .finally(() => {
-      loading.value = false;
     });
-}
-
-async function updateStatus(newStatus: string) {
-  const client = useSanctumClient();
-  await client('/api/admin/food/reservation/' + route.params.id + '/status', {
-    method: 'POST',
-    body: JSON.stringify({ status: newStatus }),
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      'X-Site-Hash': selectedSiteHash.value,
-    },
-  }).then((r) => {
-    item.value = r;
-    $toast.show({ summary: 'Hotovo', detail: 'Stav rezervace aktualizován.', severity: 'success' });
-  });
-}
-
-useHead({
-  title: pageTitle,
-});
-onMounted(() => {
-  loadTables();
-  if (route.params.id !== 'pridat') {
-    loadItem();
-  } else if (route.query.table_id) {
-    item.value.table_id = Number(route.query.table_id);
+    confirmWarnings.value = [];
+    markClean();
+    $toast.show({ summary: 'Hotovo', detail: 'Rezervace uložena.', severity: 'success' });
+    if (!redirect && isNew.value) router.push('/restaurace/rezervace/' + r.id);
+    else if (redirect) router.push('/restaurace/rezervace?datum=' + item.value.date);
+    else loadItem();
+  } catch (e: any) {
+    if ((e?.status ?? e?.response?.status) === 409 && e?.data?.requires_confirmation) {
+      confirmWarnings.value = e.data.warnings || [];
+      pendingRedirect.value = redirect;
+    } else {
+      $toast.show({
+        summary: 'Chyba',
+        detail: e?.data?.message || 'Nepodařilo se uložit rezervaci.',
+        severity: 'error',
+      });
+    }
+  } finally {
+    loading.value = false;
   }
-  if (route.params.id === 'pridat') markClean();
+}
+const pendingRedirect = ref(false);
+
+const statusBusy = ref(false);
+async function updateStatus(newStatus: string) {
+  statusBusy.value = true;
+  try {
+    const r: any = await request('/' + route.params.id + '/status', {
+      method: 'POST',
+      body: { status: newStatus, notify_guest: notifyGuest.value },
+    });
+    item.value = { ...r, extra_table_ids: r.extra_table_ids || [] };
+    markClean();
+    $toast.show({ summary: 'Hotovo', detail: 'Stav rezervace aktualizován.', severity: 'success' });
+  } catch {
+    $toast.show({ summary: 'Chyba', detail: 'Stav se nepodařilo změnit.', severity: 'error' });
+  } finally {
+    statusBusy.value = false;
+  }
+}
+
+watch(selectedSiteHash, async () => {
+  rawTables.value = await loadTablesRaw();
+});
+
+useHead({ title: pageTitle });
+onMounted(async () => {
+  rawTables.value = await loadTablesRaw();
+  if (!isNew.value) {
+    await loadItem();
+  } else {
+    item.value.date = (route.query.date as string) || isoDate();
+    item.value.time_from = (route.query.time as string) || '';
+    if (route.query.table_id) item.value.table_id = Number(route.query.table_id);
+    markClean();
+  }
+  runCheck();
 });
 definePageMeta({ middleware: 'sanctum:auth' });
 </script>
@@ -186,39 +223,59 @@ definePageMeta({ middleware: 'sanctum:auth' });
       @save="saveItem"
     />
     <div
-      v-if="loading && !item.id && route.params.id !== 'pridat'"
+      v-if="loading && !item.id && !isNew"
       class="grid animate-pulse grid-cols-1 gap-8 lg:grid-cols-12"
       aria-busy="true"
     >
-      <div class="space-y-4 rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
+      <div class="bg-white space-y-4 rounded-xl p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-9">
         <div class="h-5 w-1/3 rounded bg-slate-200"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-10 rounded bg-slate-100"></div>
         <div class="h-24 rounded bg-slate-100"></div>
       </div>
-      <div class="h-64 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
+      <div class="bg-white h-64 rounded-xl shadow-sm ring-1 ring-slate-200 lg:col-span-3"></div>
     </div>
     <Form v-else ref="formRef" @submit="() => saveItem(false)">
       <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <div class="col-span-1 space-y-8 lg:col-span-9">
+          <!-- Potvrzení kolize -->
+          <div
+            v-if="confirmWarnings.length"
+            class="bg-amber-50 text-amber-900 ring-amber-200 rounded-xl p-5 text-sm ring-1"
+            role="alert"
+          >
+            <div class="flex items-center gap-2 font-semibold">
+              <ExclamationTriangleIcon class="size-5" aria-hidden="true" />
+              Rezervace koliduje
+            </div>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              <li v-for="(w, i) in confirmWarnings" :key="i">{{ w }}</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <BaseButton
+                type="button"
+                variant="warning"
+                :loading="loading"
+                @click="saveItem(pendingRedirect, true)"
+              >
+                Přesto uložit
+              </BaseButton>
+              <BaseButton type="button" variant="secondary" @click="confirmWarnings = []">
+                Upravit rezervaci
+              </BaseButton>
+            </div>
+          </div>
+
           <LayoutContainer>
             <div class="mb-6 flex items-center gap-3">
               <div
-                class="flex size-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
+                class="bg-amber-50 text-amber-600 flex size-8 items-center justify-center rounded-lg"
               >
                 <CalendarDaysIcon class="size-5" />
               </div>
               <LayoutTitle class="!mb-0">Rezervace</LayoutTitle>
             </div>
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-              <BaseFormSelect
-                v-model="item.table_id"
-                label="Stůl"
-                name="table_id"
-                rules="required"
-                :options="tables"
-                class="col-span-full sm:col-span-1"
-              />
               <BaseFormInput
                 v-model="item.date"
                 label="Datum"
@@ -233,7 +290,12 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 name="time_from"
                 rules="required"
               />
-              <BaseFormInput v-model="item.time_to" label="Čas do" type="time" name="time_to" />
+              <BaseFormInput
+                v-model="item.time_to"
+                label="Čas do (nepovinné)"
+                type="time"
+                name="time_to"
+              />
               <BaseFormInput
                 v-model="item.guests_count"
                 label="Počet hostů"
@@ -242,11 +304,82 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 :min="1"
               />
               <BaseFormSelect
+                v-model="item.table_id"
+                label="Stůl"
+                name="table_id"
+                rules="required"
+                :options="tables"
+              />
+              <BaseFormMultiSelect
+                v-model="item.extra_table_ids"
+                name="extra_table_ids"
+                label="Spojit se stoly"
+                placeholder="Bez spojení"
+                :options="extraTableOptions"
+              />
+              <BaseFormSelect
                 v-model="item.source"
                 label="Zdroj"
                 name="source"
                 :options="sourceOptions"
               />
+            </div>
+
+            <!-- Výsledek kontroly -->
+            <div v-if="check" class="mt-6 space-y-2 text-sm">
+              <div
+                v-if="check.outside_opening_hours"
+                class="rounded-lg bg-slate-100 px-4 py-2.5 text-slate-700"
+              >
+                Čas je mimo otevírací dobu.
+              </div>
+              <div
+                v-if="check.conflicts?.length"
+                class="bg-red-50 text-red-800 ring-red-200 rounded-lg px-4 py-2.5 ring-1"
+              >
+                <strong>Stůl je v tu dobu obsazený:</strong>
+                <span v-for="(c, i) in check.conflicts" :key="i" class="block">{{ c.label }}</span>
+              </div>
+              <div
+                v-if="lowCapacity"
+                class="bg-amber-50 text-amber-900 ring-amber-200 rounded-lg px-4 py-2.5 ring-1"
+              >
+                Vybrané stoly mají jen {{ check.seats }} míst pro {{ item.guests_count }} hostů.
+              </div>
+              <div
+                v-if="
+                  check.suggestion &&
+                  (check.conflicts?.length || lowCapacity || !item.table_id) &&
+                  check.suggestion.table_id !== item.table_id
+                "
+                class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-50 px-4 py-2.5 text-primary-900"
+              >
+                <span class="flex items-center gap-2">
+                  <SparklesIcon class="size-4" aria-hidden="true" />
+                  Volný a vhodný: stůl {{ check.suggestion.label }}
+                </span>
+                <BaseButton type="button" size="sm" variant="primary" @click="applySuggestion">
+                  Použít
+                </BaseButton>
+              </div>
+              <div
+                v-else-if="
+                  item.table_id &&
+                  !check.conflicts?.length &&
+                  !lowCapacity &&
+                  !check.outside_opening_hours
+                "
+                class="bg-emerald-50 text-emerald-800 rounded-lg px-4 py-2.5"
+              >
+                Stůl je v tento čas volný.
+                <template v-if="check.time_to">Počítáme do {{ check.time_to }}.</template>
+              </div>
+              <div
+                v-else-if="!check.suggestion && !item.table_id"
+                class="rounded-lg bg-slate-100 px-4 py-2.5 text-slate-700"
+              >
+                Na tento čas není volný žádný vhodný stůl.
+              </div>
             </div>
           </LayoutContainer>
 
@@ -260,28 +393,6 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <LayoutTitle class="!mb-0">Údaje hosta</LayoutTitle>
             </div>
 
-            <div
-              v-if="item.is_registered_customer"
-              class="mb-4 rounded-xl bg-primary-50 p-4 ring-1 ring-primary-200"
-            >
-              <div class="flex items-center gap-2">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
-                  ><span
-                    class="size-1.5 shrink-0 rounded-full bg-primary-500"
-                    aria-hidden="true"
-                  />Registrovaný zákazník</span
-                >
-                <NuxtLink
-                  v-if="item.customer_id"
-                  :to="'/zakaznici/' + item.customer_id"
-                  class="text-xs font-medium text-primary-600 hover:text-primary-500"
-                >
-                  Zobrazit profil &rarr;
-                </NuxtLink>
-              </div>
-            </div>
-
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <BaseFormInput
                 v-model="item.guest_first_name"
@@ -291,9 +402,8 @@ definePageMeta({ middleware: 'sanctum:auth' });
               />
               <BaseFormInput
                 v-model="item.guest_last_name"
-                label="Příjmení"
+                label="Příjmení (nepovinné)"
                 name="guest_last_name"
-                rules="required"
               />
               <div class="flex gap-3">
                 <BaseFormInput
@@ -316,6 +426,13 @@ definePageMeta({ middleware: 'sanctum:auth' });
                 name="guest_email"
               />
             </div>
+            <label
+              v-if="item.guest_email"
+              class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-slate-700"
+            >
+              <input v-model="notifyGuest" type="checkbox" class="rounded text-primary-600" />
+              Poslat hostovi e-mail (potvrzení při uložení, změna stavu)
+            </label>
           </LayoutContainer>
 
           <LayoutContainer>
@@ -352,60 +469,39 @@ definePageMeta({ middleware: 'sanctum:auth' });
               <span
                 class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                 ><span
-                  :class="[
-                    BADGE_DOT_BASE,
-                    badgeDot(statusColors[item.status] || 'bg-slate-100 text-slate-700'),
-                  ]"
+                  class="size-1.5 shrink-0 rounded-full"
+                  :class="(RESERVATION_STATUS as any)[item.status]?.dot"
                   aria-hidden="true"
                 />
-                {{ statusOptions.find((s) => s.value === item.status)?.name || item.status }}
+                {{ (RESERVATION_STATUS as any)[item.status]?.label || item.status }}
               </span>
             </div>
 
             <div v-if="item.id" class="mt-4 space-y-2 border-t border-slate-100 pt-4">
               <p class="text-[10px] font-bold text-slate-400">Rychlá akce</p>
-              <button
-                v-if="item.status === 'pending'"
-                type="button"
-                class="w-full rounded-lg bg-blue-600 px-3 py-2 text-xs font-medium text-white hover:bg-blue-500"
-                @click="updateStatus('confirmed')"
-              >
-                Potvrdit
-              </button>
-              <button
-                v-if="item.status === 'confirmed'"
-                type="button"
-                class="w-full rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white hover:bg-emerald-500"
-                @click="updateStatus('seated')"
-              >
-                Usadit
-              </button>
-              <button
-                v-if="item.status === 'seated'"
-                type="button"
-                class="w-full rounded-lg bg-slate-600 px-3 py-2 text-xs font-medium text-white hover:bg-slate-500"
-                @click="updateStatus('completed')"
-              >
-                Dokončit
-              </button>
-              <button
-                v-if="['pending', 'confirmed'].includes(item.status)"
-                type="button"
-                class="w-full rounded-lg bg-red-100 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-200"
-                @click="updateStatus('cancelled')"
-              >
-                Zrušit
-              </button>
-              <button
-                v-if="['pending', 'confirmed'].includes(item.status)"
-                type="button"
-                class="w-full rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-500 hover:bg-red-100"
-                @click="updateStatus('no_show')"
-              >
-                Nedorazili
-              </button>
+              <RestaurantReservationStatusActions
+                :status="item.status"
+                :busy="statusBusy"
+                size="lg"
+                class="flex-col !items-stretch"
+                @change="updateStatus"
+              />
+              <p v-if="item.guest_email" class="pt-1 text-[11px] text-slate-500">
+                E-mail hostovi při potvrzení/zrušení:
+                {{ notifyGuest ? 'ano' : 'ne' }} (přepínač u údajů hosta)
+              </p>
             </div>
+            <p v-if="item.reminder_sent_at" class="mt-3 text-xs text-slate-500">
+              Připomínka odeslána {{ item.reminder_sent_at }}
+            </p>
           </LayoutContainer>
+
+          <RestaurantReservationGuestCard
+            :phone="item.guest_phone"
+            :email="item.guest_email"
+            :customer-id="item.customer_id"
+            :exclude-id="item.id"
+          />
         </div>
       </div>
     </Form>

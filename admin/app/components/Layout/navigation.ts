@@ -360,10 +360,15 @@ export const menuSections: MenuSectionDef[] = [
       {
         key: 'restaurace_rezervace',
         name: 'Rezervace',
-        link: '/restaurace/rezervace',
         icon: CalendarDaysIcon,
         current: false,
         slug: 'reservations',
+        submenu: [
+          { name: 'Přehled dne', link: '/restaurace/rezervace', current: false },
+          { name: 'Provozní režim', link: '/restaurace/rezervace/provoz', current: false },
+          { name: 'Statistiky', link: '/restaurace/rezervace/statistiky', current: false },
+          { name: 'Nastavení', link: '/restaurace/rezervace/nastaveni', current: false },
+        ],
       },
     ],
   },

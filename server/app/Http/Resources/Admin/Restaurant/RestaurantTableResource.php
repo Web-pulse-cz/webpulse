@@ -17,6 +17,7 @@ class RestaurantTableResource extends JsonResource
             'location' => $this->location,
             'description' => $this->description,
             'status' => $this->status,
+            'live_status' => $this->live_status,
             'position' => $this->position,
             'upcoming_reservations' => ReservationResource::collection($this->whenLoaded('upcomingReservations')),
             'today_reservations' => ReservationResource::collection($this->whenLoaded('todayReservations')),

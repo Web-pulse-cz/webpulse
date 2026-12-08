@@ -344,11 +344,11 @@ onBeforeUnmount(stopDishAuto);
     </section>
 
     <!-- 6. CTA / RESERVATION -->
-    <ThemeSectionContact
+    <ThemeSectionReservation
       :demo="props.demo"
       subtitle="Rezervace"
       title="Rezervujte si stůl"
-      text="Ozvěte se nám nebo vyplňte formulář — potvrdíme vám rezervaci co nejdříve."
+      text="Vyberte den, počet osob a čas — volné stoly vidíte hned a rezervaci máte za minutu."
     />
   </div>
 </template>

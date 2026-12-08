@@ -11,7 +11,6 @@ class ReservationResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'table_id' => $this->table_id,
             'date' => $this->date?->format('Y-m-d'),
             'time_from' => $this->time_from,
             'time_to' => $this->time_to,
@@ -19,6 +18,7 @@ class ReservationResource extends JsonResource
             'guest_last_name' => $this->guest_last_name,
             'guests_count' => $this->guests_count,
             'status' => $this->status,
+            'can_cancel' => in_array($this->status, ['pending', 'confirmed'], true) && $this->startsAt()->isFuture(),
         ];
     }
 }

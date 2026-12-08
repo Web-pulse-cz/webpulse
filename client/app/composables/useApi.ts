@@ -5,6 +5,7 @@ import { usePageApi } from '~/../api/page';
 import { useLogoApi } from '~/../api/logo';
 import { useFaqApi } from '~/../api/faq';
 import { useQuizApi } from '~/../api/quiz';
+import { useReservationApi } from '~/../api/reservation';
 import { useLoadingStore } from '~/../stores/loading';
 
 export function useApi() {
@@ -42,6 +43,7 @@ export function useApi() {
   const logo = useLogoApi(wrapSilent);
   const faq = useFaqApi(wrapWithLoading);
   const quiz = useQuizApi(wrapWithLoading);
+  const reservation = useReservationApi(wrapSilent);
 
   return {
     global,
@@ -51,5 +53,6 @@ export function useApi() {
     logo,
     faq,
     quiz,
+    reservation,
   };
 }

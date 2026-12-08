@@ -48,11 +48,11 @@ useHead(() => ({ title: 'Kontakt — Savoria' }));
     </section>
 
     <!-- CONTACT FORM -->
-    <ThemeSectionContact
+    <ThemeSectionReservation
       :demo="demo"
       subtitle="Rezervace"
       title="Rezervujte si stůl"
-      text="Napište nám termín a počet osob — potvrdíme rezervaci co nejdříve."
+      text="Vyberte den, počet osob a čas — volné stoly vidíte hned. Pro větší skupiny nám zavolejte."
     />
 
     <!-- CONTACT DETAILS -->
