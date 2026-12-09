@@ -125,36 +125,50 @@ export default defineNuxtConfig({
 
   i18n: {
     lazy: true,
+    baseUrl: 'https://www.web-pulse.cz',
     defaultLocale: 'cs',
     compilation: {
       strictMessage: false,
     },
     strategy: 'prefix_except_default',
     customRoutes: 'config',
-    detectBrowserLanguage: true,
+    // Jazyk prohlížeče se použije jen při první návštěvě úvodní stránky „/“.
+    // Odkaz přímo na /de, /en… návštěvníka nepřesměruje a ruční volba
+    // v přepínači se zapamatuje v cookie.
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+      alwaysRedirect: false,
+    },
     locales: [
       {
         code: 'cs',
+        language: 'cs-CZ',
         name: 'Čeština',
         file: 'cs.ts',
       },
       {
         code: 'sk',
+        language: 'sk-SK',
         name: 'Slovenčina',
         file: 'sk.ts',
       },
       {
         code: 'en',
-        name: 'English',
+        language: 'en-GB',
+        name: 'English (UK)',
         file: 'en.ts',
       },
       {
         code: 'de',
+        language: 'de-DE',
         name: 'Deutsch',
         file: 'de.ts',
       },
       {
         code: 'pl',
+        language: 'pl-PL',
         name: 'Polski',
         file: 'pl.ts',
       },

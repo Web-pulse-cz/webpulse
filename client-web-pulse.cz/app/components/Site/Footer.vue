@@ -1,18 +1,14 @@
 <script setup lang="ts">
-const LINKS = [
-  { label: 'Pro koho', to: '#obory' },
-  { label: 'Ceník', to: '#cenik' },
-  { label: 'Kontakt', to: '#kontakt' },
-];
+const copy = useSiteCopy();
 </script>
 
 <template>
   <footer class="bg-brand-dark py-8">
     <div class="container-x flex flex-wrap items-center justify-between gap-4 text-sm">
-      <span class="text-[#B7BDCB]">© 2026 Martin Hanzl · Web Pulse · IČO 11634031 · Praha</span>
+      <span class="text-[#B7BDCB]">{{ copy.footer.company }}</span>
       <div class="flex gap-6 font-semibold">
         <a
-          v-for="link in LINKS"
+          v-for="link in copy.footer.links"
           :key="link.to"
           :href="link.to"
           class="text-[#DDE2EC] transition-colors hover:text-brand-accent"

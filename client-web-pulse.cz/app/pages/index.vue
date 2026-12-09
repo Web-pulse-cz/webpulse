@@ -1,28 +1,37 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useHead } from '#app';
 import { useScrollReveal } from '~/../app/composables/useScrollReveal';
 
 definePageMeta({ layout: false });
 
-const title = 'Weby pro restaurace, řemeslníky a salony';
-const description =
-  'Weby pro malé podniky v Praze. Rezervace, denní menu, objednávky i poptávky na jednom místě — měníte je z mobilu, zbytek běží sám. Bez provizí a bez agentury.';
+const copy = useSiteCopy();
+const { locale } = useI18n();
+// lang na <html>, hreflang alternativy a kanonická URL pro každý jazyk
+const i18nHead = useLocaleHead({ seo: true });
+const pageUrl = computed(() =>
+  locale.value === 'cs' ? 'https://www.web-pulse.cz' : `https://www.web-pulse.cz/${locale.value}`,
+);
 
-useHead({
-  title,
+useHead(() => ({
+  title: copy.value.meta.title,
+  htmlAttrs: { lang: i18nHead.value.htmlAttrs?.lang },
+  link: [...(i18nHead.value.link ?? [])],
   meta: [
-    { name: 'description', content: description },
-    { property: 'og:title', content: `Web Pulse — ${title}` },
-    { property: 'og:description', content: description },
+    ...(i18nHead.value.meta ?? []),
+    { name: 'description', content: copy.value.meta.description },
+    { property: 'og:title', content: `Web Pulse — ${copy.value.meta.title}` },
+    { property: 'og:description', content: copy.value.meta.description },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: 'https://web-pulse.cz' },
+    { property: 'og:url', content: pageUrl.value },
+    { property: 'og:locale', content: copy.value.meta.ogLocale },
     { property: 'og:image', content: 'https://web-pulse.cz/images/og.png' },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: `Web Pulse — ${title}` },
-    { name: 'twitter:description', content: description },
+    { name: 'twitter:title', content: `Web Pulse — ${copy.value.meta.title}` },
+    { name: 'twitter:description', content: copy.value.meta.description },
     { name: 'twitter:image', content: 'https://web-pulse.cz/images/og.png' },
   ],
-});
+}));
 
 useScrollReveal();
 </script>

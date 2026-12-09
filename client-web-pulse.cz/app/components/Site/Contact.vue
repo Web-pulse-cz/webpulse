@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue';
 import { useApi } from '~/../app/composables/useApi';
 
 const api = useApi();
+const copy = useSiteCopy();
 const toast = useToast();
 const { locale } = useI18n();
 
@@ -37,7 +38,7 @@ const onSubmit = async () => {
         fullname: form.fullname,
         phone: form.phone,
         email: form.email,
-        text: `Podnik: ${form.business || '—'}\n\n${form.message}`,
+        text: `${copy.value.contact.businessPrefix}: ${form.business || '—'}\n\n${form.message}`,
       },
       locale.value,
     );
@@ -45,8 +46,8 @@ const onSubmit = async () => {
     trackLeadConversion();
   } catch (error) {
     toast.error({
-      title: 'Chyba',
-      message: 'Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo mi zavolejte.',
+      title: copy.value.contact.errorTitle,
+      message: copy.value.contact.errorText,
       position: 'topRight',
     });
     console.error('Error submitting demand form:', error);
@@ -61,10 +62,10 @@ const onSubmit = async () => {
     <div class="container-x grid items-start gap-14 lg:grid-cols-[1fr_1.1fr]">
       <div class="reveal reveal-left flex flex-col gap-5">
         <h2 class="m-0 text-[clamp(34px,3.8vw,52px)] leading-[1.05] !text-white">
-          Chcete vidět, jak by mohl vypadat váš web?
+          {{ copy.contact.title }}
         </h2>
         <p class="m-0 text-pretty text-lg leading-relaxed text-[#E1E8FD]">
-          Nechte mi číslo. Ozvu se do 48 hodin a do 3 dnů vám pošlu ukázku zdarma.
+          {{ copy.contact.text }}
         </p>
         <div class="mt-2 flex flex-col gap-3 text-[17px] font-semibold">
           <a href="tel:+420773284824" class="text-white hover:text-brand-accent">
@@ -83,71 +84,71 @@ const onSubmit = async () => {
           >
             ✓
           </span>
-          <h3 class="m-0 text-2xl">Děkuji, ozvu se!</h3>
+          <h3 class="m-0 text-2xl">{{ copy.contact.successTitle }}</h3>
           <p class="m-0 leading-relaxed text-brand-muted">
-            Do 48 hodin vám zavolám a domluvíme se na ukázce.
+            {{ copy.contact.successText }}
           </p>
         </div>
 
         <form v-else class="flex flex-col gap-[18px]" @submit.prevent="onSubmit">
           <div class="grid gap-4 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5 text-sm font-semibold">
-              Jméno
+              {{ copy.contact.name }}
               <input
                 v-model="form.fullname"
                 required
                 name="jmeno"
                 type="text"
                 autocomplete="name"
-                placeholder="Jana Nováková"
+                :placeholder="copy.contact.namePlaceholder"
                 :class="inputClass"
               />
             </label>
             <label class="flex flex-col gap-1.5 text-sm font-semibold">
-              Telefon
+              {{ copy.contact.phone }}
               <input
                 v-model="form.phone"
                 required
                 name="telefon"
                 type="tel"
                 autocomplete="tel"
-                placeholder="+420 …"
+                :placeholder="copy.contact.phonePlaceholder"
                 :class="inputClass"
               />
             </label>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5 text-sm font-semibold">
-              E‑mail
+              {{ copy.contact.email }}
               <input
                 v-model="form.email"
                 required
                 name="email"
                 type="email"
                 autocomplete="email"
-                placeholder="vas@email.cz"
+                :placeholder="copy.contact.emailPlaceholder"
                 :class="inputClass"
               />
             </label>
             <label class="flex flex-col gap-1.5 text-sm font-semibold">
-              Název podniku nebo odkaz na Google
+              {{ copy.contact.business }}
               <input
                 v-model="form.business"
                 name="podnik"
                 type="text"
-                placeholder="Restaurace U Lípy"
+                :placeholder="copy.contact.businessPlaceholder"
                 :class="inputClass"
               />
             </label>
           </div>
           <label class="flex flex-col gap-1.5 text-sm font-semibold">
-            Co by vám web měl ušetřit?
+            {{ copy.contact.message }}
             <textarea
               v-model="form.message"
               required
               name="zprava"
               rows="3"
-              placeholder="Např. telefonování kvůli rezervacím"
+              :placeholder="copy.contact.messagePlaceholder"
               :class="[inputClass, 'resize-y']"
             />
           </label>
@@ -156,10 +157,10 @@ const onSubmit = async () => {
             :disabled="sending"
             class="cursor-pointer rounded-full border-none bg-brand-ink px-8 py-4 text-base font-bold text-white transition-colors hover:bg-brand disabled:cursor-wait disabled:opacity-70"
           >
-            {{ sending ? 'Odesílám…' : 'Chci ukázku zdarma' }}
+            {{ sending ? copy.contact.sending : copy.contact.submit }}
           </button>
           <p class="m-0 text-center text-[13px] text-brand-muted">
-            Žádný spam. Údaje použiju jen k odpovědi na poptávku.
+            {{ copy.contact.privacy }}
           </p>
         </form>
       </div>
