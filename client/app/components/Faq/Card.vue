@@ -24,7 +24,7 @@ defineProps<faqProps>();
       </DisclosureButton>
     </dt>
     <DisclosurePanel as="dd" class="mt-2 pr-12">
-      <p class="text-base/7 text-gray-600" v-html="faq.answer" />
+      <p class="text-base/7 text-gray-600" v-html="sanitizeHtml(faq.answer)" />
     </DisclosurePanel>
   </Disclosure>
 </template>

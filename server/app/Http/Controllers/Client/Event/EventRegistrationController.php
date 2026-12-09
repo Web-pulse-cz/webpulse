@@ -37,7 +37,11 @@ class EventRegistrationController extends Controller
         DB::beginTransaction();
         try {
             $eventRegistration = new EventRegistration;
-            $eventRegistration->fill($request->all());
+            $eventRegistration->fill($request->only([
+                'event_id', 'email', 'firstname', 'lastname', 'phone',
+                'note', 'ico', 'dic', 'company', 'street', 'city',
+                'zip', 'country_id',
+            ]));
             $eventRegistration->save();
 
             DB::commit();

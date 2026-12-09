@@ -64,13 +64,16 @@ class TaskController extends Controller
         return Response::json(ProjectTaskResource::collection($query->get()));
     }
 
-    public function show(int $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
         $task = ProjectTask::with([
             'user', 'category', 'board', 'globalBoard', 'assignees',
             'project', 'comments.user', 'timeEntries.user',
         ])
             ->withCount('comments')
+            ->where('site_id', $siteId)
             ->find($id);
 
         if (! $task) {
@@ -85,7 +88,7 @@ class TaskController extends Controller
         $siteId = $this->handleSite($request->header('X-Site-Hash'));
 
         if ($id) {
-            $task = ProjectTask::find($id);
+            $task = ProjectTask::where('site_id', $siteId)->find($id);
             if (! $task) {
                 App::abort(404);
             }
@@ -143,7 +146,9 @@ class TaskController extends Controller
 
     public function move(Request $request, int $id): JsonResponse
     {
-        $task = ProjectTask::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
+        $task = ProjectTask::where('site_id', $siteId)->find($id);
         if (! $task) {
             App::abort(404);
         }
@@ -179,9 +184,14 @@ class TaskController extends Controller
         ));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $task = ProjectTask::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = ProjectTask::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereIn('site_id', $allowedSiteIds);
+        }
+        $task = $query->find($id);
         if (! $task) {
             App::abort(404);
         }

@@ -139,6 +139,7 @@ definePageMeta({
               <a
                 :href="item.url"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="group flex items-center gap-2 text-slate-600 transition-colors hover:text-primary-600"
               >
                 <LinkIcon class="size-4 text-slate-400 group-hover:text-primary-600" />

@@ -100,7 +100,12 @@ class ReservationController extends Controller
     public function store(Request $request, ?int $id = null)
     {
         if ($id) {
-            $item = Reservation::find($id);
+            $allowedSiteIds = $this->userAllowedSiteIds($request);
+            $query = Reservation::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $item = $query->find($id);
             if (! $item) {
                 App::abort(404);
             }
@@ -147,9 +152,14 @@ class ReservationController extends Controller
         }
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $item = Reservation::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = Reservation::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }

@@ -17,21 +17,24 @@ class NewsletterController extends Controller
         $this->handleLanguage($lang);
         $siteId = $this->handleSite($request->header('X-Site-Hash'));
 
-        /*$validator = $validator = Validator::make($request->all(), [
-            'email' => 'required|email|unique:newsletters,email',
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email|max:255|unique:newsletters,email',
+            'firstname' => 'nullable|string|max:255',
+            'lastname' => 'nullable|string|max:255',
+            'addressing' => 'nullable|string|max:255',
         ]);
 
         if ($validator->fails()) {
             return Response::json([
                 'message' => $validator->errors()->first(),
             ], 422);
-        }*/
+        }
 
         DB::beginTransaction();
         try {
             $newsletter = new Newsletter;
 
-            $newsletter->fill($request->all());
+            $newsletter->fill($validator->validated());
             $newsletter->locale = $lang ?? app()->getLocale();
 
             $newsletter->save();

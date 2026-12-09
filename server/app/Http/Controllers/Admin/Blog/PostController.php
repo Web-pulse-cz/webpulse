@@ -72,7 +72,12 @@ class PostController extends Controller
     public function store(Request $request, ?int $id = null): JsonResponse
     {
         if ($id) {
-            $post = Post::find($id);
+            $allowedSiteIds = $this->userAllowedSiteIds($request);
+            $query = Post::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $post = $query->find($id);
             if (! $post) {
                 App::abort(404);
             }
@@ -142,13 +147,18 @@ class PostController extends Controller
         return Response::json(PostResource::make($post));
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         if (! $id) {
             App::abort(400);
         }
 
-        $post = Post::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = Post::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $post = $query->find($id);
         if (! $post) {
             App::abort(404);
         }

@@ -93,7 +93,7 @@ const localePath = useLocalePath();
     <p
       v-if="props.quiz.description"
       class="mb-4 line-clamp-3 font-quicksand text-xs leading-5 text-gray-500"
-      v-html="props.quiz.description"
+      v-html="sanitizeHtml(props.quiz.description)"
     />
 
     <div v-if="quiz.tags_array?.length" class="mb-4 flex flex-wrap gap-1.5">

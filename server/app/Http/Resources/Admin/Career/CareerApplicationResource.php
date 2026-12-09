@@ -36,7 +36,7 @@ class CareerApplicationResource extends JsonResource
             'applied_at' => $this->created_at->format('Y-m-d H:i:s'),
             'user' => [
                 'id' => $this->user ? $this->user->id : null,
-                'name' => $this->user ? `${$this->user->firstname} ${$this->user->lastname}` : null,
+                'name' => $this->user ? "{$this->user->firstname} {$this->user->lastname}" : null,
                 'email' => $this->user ? $this->user->email : null,
             ],
         ];

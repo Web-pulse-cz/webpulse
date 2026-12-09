@@ -87,7 +87,7 @@ class FilemanagerController extends Controller
             'height' => 'nullable|integer|min:1',
             'mode' => 'required|string|in:'.implode(',', self::ALLOWED_MODES),
             'crop_position' => 'required|string|in:'.implode(',', self::ALLOWED_POSITIONS),
-            'path' => 'required|string|max:128',
+            'path' => ['required', 'string', 'max:128', 'regex:/^(?!.*\.\.)[A-Za-z0-9_\-\/]+$/'],
             'position' => 'nullable|integer|min:0',
             'sites' => 'array',
             'sites.*' => 'integer|exists:sites,id',

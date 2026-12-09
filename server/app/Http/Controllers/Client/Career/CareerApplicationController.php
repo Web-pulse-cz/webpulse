@@ -45,7 +45,11 @@ class CareerApplicationController extends Controller
         try {
             $careerApplication = new CareerApplication;
             $careerApplication->career_id = $request->input('career_id');
-            $careerApplication->fill($request->all());
+            $careerApplication->fill($request->only([
+                'firstname', 'lastname', 'email', 'phone',
+                'cover_letter', 'resume', 'salary_expectation',
+                'availability', 'source',
+            ]));
             $careerApplication->locale = $lang;
 
             $careerApplication->save();

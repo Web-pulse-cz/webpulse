@@ -35,6 +35,6 @@ const matchingReview = computed(() =>
       </h5>
     </div>
 
-    <div class="text-left" v-html="perex"></div>
+    <div class="text-left" v-html="sanitizeHtml(perex)"></div>
   </NuxtLink>
 </template>

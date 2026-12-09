@@ -193,9 +193,11 @@ class InvoiceController extends Controller
         return Response::json(InvoiceResource::make($invoice));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $invoice = Invoice::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
+        $invoice = Invoice::whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $invoice) {
             App::abort(404);
         }

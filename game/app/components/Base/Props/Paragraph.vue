@@ -49,5 +49,5 @@ const baseClass = computed(() => {
   <p v-if="html === ''" :class="baseClass">
     <slot />
   </p>
-  <p v-else :class="baseClass" v-html="html" />
+  <p v-else :class="baseClass" v-html="sanitizeHtml(html)" />
 </template>

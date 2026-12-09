@@ -74,7 +74,9 @@ class GameController extends Controller
 
     public function update(Request $request, int $id): JsonResponse
     {
-        $item = Game::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
+        $item = Game::whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $item) {
             App::abort(404);
         }
@@ -88,9 +90,14 @@ class GameController extends Controller
         return Response::json(GameResource::make($item));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $item = Game::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = Game::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }

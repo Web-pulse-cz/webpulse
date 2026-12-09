@@ -67,6 +67,14 @@ class UserGroupController extends Controller
 
     public function store(Request $request, ?int $id = null): JsonResponse
     {
+        // Creating/editing a group means changing its `permissions` JSON and
+        // site assignment — i.e. granting access. Only a superadmin may do
+        // this, otherwise any authenticated user could edit their own group
+        // (or any group) to grant themselves arbitrary permissions.
+        if ($request->user()?->user_group_id !== 1) {
+            App::abort(403);
+        }
+
         if ($id) {
             $userGroup = UserGroup::find($id);
             if (! $userGroup) {
@@ -125,8 +133,12 @@ class UserGroupController extends Controller
         return Response::json(UserGroupResource::make($userGroup));
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
+        if ($request->user()?->user_group_id !== 1) {
+            App::abort(403);
+        }
+
         if (! $id) {
             App::abort(400);
         }

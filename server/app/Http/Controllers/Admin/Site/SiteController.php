@@ -56,6 +56,14 @@ class SiteController extends Controller
 
     public function store(Request $request, ?int $id = null): JsonResponse
     {
+        // Creating/renaming a site, reassigning its users, or rotating its
+        // Fakturoid secret is a tenant-level operation — only a superadmin
+        // may perform it. (index()/show() intentionally stay open to every
+        // authenticated user for the site switcher.)
+        if ($request->user()?->user_group_id !== 1) {
+            App::abort(403);
+        }
+
         if ($id) {
             $site = Site::find($id);
 
@@ -131,8 +139,12 @@ class SiteController extends Controller
         return Response::json(SiteResource::make($site));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
+        if ($request->user()?->user_group_id !== 1) {
+            App::abort(403);
+        }
+
         if (! $id) {
             App::abort(400);
         }

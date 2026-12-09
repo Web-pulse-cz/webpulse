@@ -71,10 +71,20 @@ class UserController extends Controller
 
     public function store(Request $request, ?int $id = null): JsonResponse
     {
+        $actor = $request->user();
+        $actorIsSuperadmin = $actor?->user_group_id === 1;
+
         if ($id) {
             $user = User::find($id);
             if (! $user) {
                 App::abort(404);
+            }
+
+            // Only a superadmin may modify another superadmin account, and a
+            // regular user may only manage accounts within their own site(s)
+            // (or their own account).
+            if (! $actorIsSuperadmin && $user->id !== $actor?->id && ($user->user_group_id === 1 || ! $this->userSharesSiteWithActor($request, $user))) {
+                App::abort(403);
             }
         } else {
             $user = new User;
@@ -92,6 +102,13 @@ class UserController extends Controller
             return Response::json(['errors' => $validator->errors()], 422);
         }
 
+        // Only a superadmin may grant the superadmin group (id 1) — otherwise
+        // any authenticated user could promote themselves (or anyone else)
+        // to superadmin via this endpoint.
+        if (! $actorIsSuperadmin && (int) $request->get('user_group_id') === 1) {
+            App::abort(403);
+        }
+
         try {
             DB::beginTransaction();
 
@@ -99,7 +116,10 @@ class UserController extends Controller
                 $user->password = Hash::make($request->get('new_password'));
             }
 
-            $user->fill($request->all());
+            $user->fill($request->only([
+                'firstname', 'lastname', 'avatar', 'email',
+                'phone_prefix', 'phone', 'street', 'city', 'zip',
+            ]));
             if (! $id) {
                 $user->invitation_token = $this->generateUnqiueToken();
             }
@@ -116,7 +136,7 @@ class UserController extends Controller
         return Response::json(UserResource::make($user));
     }
 
-    public function show(int $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
         if (! $id) {
             App::abort(400);
@@ -125,12 +145,17 @@ class UserController extends Controller
         $user = User::find($id);
         if (! $user) {
             App::abort(404);
+        }
+
+        $actor = $request->user();
+        if ($actor?->user_group_id !== 1 && $user->id !== $actor?->id && ($user->user_group_id === 1 || ! $this->userSharesSiteWithActor($request, $user))) {
+            App::abort(403);
         }
 
         return Response::json(UserResource::make($user));
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         if (! $id) {
             App::abort(400);
@@ -141,9 +166,46 @@ class UserController extends Controller
             App::abort(404);
         }
 
+        $actor = $request->user();
+        if ($actor?->user_group_id !== 1 && ($user->user_group_id === 1 || ! $this->userSharesSiteWithActor($request, $user))) {
+            App::abort(403);
+        }
+
         $user->delete();
 
         return Response::json();
+    }
+
+    /**
+     * Whether the target user's group is assigned to at least one site the
+     * acting (non-superadmin) user's group also has access to. Mirrors the
+     * scoping index() already applies via X-Site-Hash, so a regular user
+     * can only view/edit/delete users from sites they themselves can access
+     * — closing the IDOR where show()/store()/destroy() previously allowed
+     * fetching any user by id regardless of site.
+     *
+     * Legacy groups with no sites assigned are treated as unrestricted, to
+     * stay consistent with CheckUserGroupSiteAccess's own fallback.
+     */
+    private function userSharesSiteWithActor(Request $request, User $target): bool
+    {
+        $actor = $request->user();
+        if (! $actor || ! $actor->userGroup) {
+            return false;
+        }
+
+        $actorSiteIds = $actor->userGroup->sites()->pluck('site_id')->toArray();
+        if (empty($actorSiteIds)) {
+            return true;
+        }
+
+        if (! $target->userGroup) {
+            return false;
+        }
+
+        $targetSiteIds = $target->userGroup->sites()->pluck('site_id')->toArray();
+
+        return count(array_intersect($actorSiteIds, $targetSiteIds)) > 0;
     }
 
     private function generateUnqiueToken(): string

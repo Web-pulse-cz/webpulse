@@ -37,7 +37,12 @@ trait HasFiles
         }
 
         $validator = Validator::make($request->all(), [
-            'file' => 'required|file|max:20480',
+            // Server-side content-based MIME check (Laravel's `mimes` rule guesses
+            // the type from the actual file content, not the client extension) —
+            // keeps this generic attachment upload restricted to the document/
+            // image types the admin UI actually offers, and blocks executable
+            // files (.php, .phtml, .html, …) from ever landing on a public disk.
+            'file' => 'required|file|max:20480|mimes:pdf,doc,docx,xls,xlsx,csv,txt,rtf,odt,ppt,pptx,png,jpg,jpeg,gif,webp',
         ]);
 
         if ($validator->fails()) {

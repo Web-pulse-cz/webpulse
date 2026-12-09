@@ -46,8 +46,10 @@ class TaskBoardController extends Controller
 
     public function store(Request $request, ?int $id = null): JsonResponse
     {
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
         if ($id) {
-            $board = TaskBoard::find($id);
+            $board = TaskBoard::whereRelation('sites', 'site_id', $siteId)->find($id);
             if (! $board) {
                 App::abort(404);
             }
@@ -87,9 +89,14 @@ class TaskBoardController extends Controller
         return Response::json(TaskBoardResource::make($board->fresh('sites')));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $board = TaskBoard::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = TaskBoard::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $board = $query->find($id);
         if (! $board) {
             App::abort(404);
         }

@@ -81,7 +81,7 @@ function fmtDate(d: string) {
               >
                 {{ p.name }}
               </h3>
-              <p class="mt-3 line-clamp-2 text-[15px] text-brand-muted" v-html="p.perex" />
+              <p class="mt-3 line-clamp-2 text-[15px] text-brand-muted" v-html="sanitizeHtml(p.perex)" />
               <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand"
                 >Číst více
                 <span class="material-symbols-outlined text-[18px]">arrow_forward</span></span

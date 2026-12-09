@@ -156,6 +156,7 @@ Route::post('webhook/fakturoid', [FakturoidWebhookController::class, 'handle']);
 
 Route::group([
     'prefix' => 'filemanager',
+    'middleware' => ['auth:sanctum'],
 ], function () {
     Route::get('formats', [FilemanagerController::class, 'getImageFormats']);
     Route::group([
@@ -182,14 +183,14 @@ Route::group([
 ], function () {
     Route::get('{lang?}', [ClientServiceController::class, 'index']);
     Route::get('{id}/booking-slots', [ClientServiceBookingController::class, 'slots'])->where('id', '[0-9]+');
-    Route::post('{id}/booking', [ClientServiceBookingController::class, 'store'])->where('id', '[0-9]+');
+    Route::post('{id}/booking', [ClientServiceBookingController::class, 'store'])->where('id', '[0-9]+')->middleware('throttle:10,1');
     Route::get('{id}/{lang?}', [ClientServiceController::class, 'show'])->where('id', '[0-9]+');
 });
 
 Route::group([
     'prefix' => 'demand',
 ], function () {
-    Route::post('{lang?}', [ClientDemandController::class, 'store']);
+    Route::post('{lang?}', [ClientDemandController::class, 'store'])->middleware('throttle:10,1');
 });
 
 Route::group([
@@ -244,7 +245,7 @@ Route::group([
 Route::group([
     'prefix' => 'newsletter',
 ], function () {
-    Route::post('{lang?}', [ClientNewsletterController::class, 'store']);
+    Route::post('{lang?}', [ClientNewsletterController::class, 'store'])->middleware('throttle:10,1');
 });
 
 Route::group([
@@ -272,7 +273,7 @@ Route::group([
     Route::group([
         'prefix' => 'registration',
     ], function () {
-        Route::post('{lang?}', [ClientEventRegistrationController::class, 'store']);
+        Route::post('{lang?}', [ClientEventRegistrationController::class, 'store'])->middleware('throttle:10,1');
     });
 
     Route::get('{lang?}', [ClientEventController::class, 'index']);
@@ -285,7 +286,7 @@ Route::group([
     Route::group([
         'prefix' => 'application',
     ], function () {
-        Route::post('{lang?}', [ClientCareerApplicationController::class, 'store']);
+        Route::post('{lang?}', [ClientCareerApplicationController::class, 'store'])->middleware('throttle:10,1');
     });
 
     Route::get('{lang?}', [ClientCareerController::class, 'index']);
@@ -297,7 +298,7 @@ Route::group([
 ], function () {
     Route::get('', [ClientQuizController::class, 'index']);
     Route::get('{id}', [ClientQuizController::class, 'show'])->where('id', '[0-9]+');
-    Route::post('{id}', [ClientQuizController::class, 'store'])->where('id', '[0-9]+');
+    Route::post('{id}', [ClientQuizController::class, 'store'])->where('id', '[0-9]+')->middleware('throttle:10,1');
     Route::get('filter', [ClientQuizController::class, 'filters']);
 });
 
@@ -321,7 +322,7 @@ Route::group([
     Route::group([
         'prefix' => 'reservation',
     ], function () {
-        Route::post('{lang?}', [ClientApartmentReservationController::class, 'store']);
+        Route::post('{lang?}', [ClientApartmentReservationController::class, 'store'])->middleware('throttle:10,1');
     });
 
     Route::get('{lang?}', [ClientApartmentController::class, 'index']);
@@ -414,18 +415,19 @@ Route::group([
 Route::group([
     'prefix' => 'admin',
 ], function () {
-    Route::post('register', [RegisterController::class, 'index']);
+    Route::post('register', [RegisterController::class, 'index'])->middleware(['auth:sanctum', 'throttle:10,1']);
 
     // Login, logout, and refresh token routes
     Route::group([
         'prefix' => 'auth',
     ], function () {
-        Route::post('login', [LoginController::class, 'login']);
+        // Brute-force protection: 5 attempts / minute per IP+email, on top of the generic api limiter.
+        Route::post('login', [LoginController::class, 'login'])->middleware('throttle:5,1');
         Route::post('logout', [LoginController::class, 'logout'])->middleware('auth:sanctum');
         Route::get('refresh', [LoginController::class, 'refresh'])->middleware('auth:sanctum');
         Route::get('me', [LoginController::class, 'me'])->middleware('auth:sanctum');
-        Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
-        Route::post('reset-password', [ForgotPasswordController::class, 'resetPassword']);
+        Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword'])->middleware('throttle:5,1');
+        Route::post('reset-password', [ForgotPasswordController::class, 'resetPassword'])->middleware('throttle:10,1');
     });
 
     // User routes

@@ -108,7 +108,7 @@ onBeforeUnmount(pause);
               <p
                 class="mt-3 line-clamp-3 text-[15px] leading-relaxed"
                 :class="dark ? 'text-white/60' : 'text-brand-muted'"
-                v-html="s.perex"
+                v-html="sanitizeHtml(s.perex)"
               />
               <span
                 class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-pop transition-all group-hover:gap-3"

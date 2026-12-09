@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Apartment;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\Apartment\ApartmentBlockResource;
+use App\Models\Apartment\Apartment;
 use App\Models\Apartment\ApartmentBlock;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,12 @@ class ApartmentBlockController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+
         $query = ApartmentBlock::query()->with('apartment');
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('apartment.sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
 
         if ($request->filled('apartment_id')) {
             $query->where('apartment_id', $request->get('apartment_id'));
@@ -27,9 +33,15 @@ class ApartmentBlockController extends Controller
         return Response::json(ApartmentBlockResource::collection($query->get()));
     }
 
-    public function show(int $id): JsonResponse
+    public function show(Request $request, int $id): JsonResponse
     {
-        $item = ApartmentBlock::with('apartment')->find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+
+        $query = ApartmentBlock::with('apartment');
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('apartment.sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }
@@ -39,8 +51,14 @@ class ApartmentBlockController extends Controller
 
     public function store(Request $request, ?int $id = null)
     {
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+
         if ($id) {
-            $item = ApartmentBlock::find($id);
+            $query = ApartmentBlock::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('apartment.sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $item = $query->find($id);
             if (! $item) {
                 App::abort(404);
             }
@@ -60,6 +78,15 @@ class ApartmentBlockController extends Controller
             return Response::json($validator->errors(), 400);
         }
 
+        if ($allowedSiteIds !== null) {
+            $apartmentAllowed = Apartment::whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds))
+                ->where('id', $request->get('apartment_id'))
+                ->exists();
+            if (! $apartmentAllowed) {
+                return Response::json(['message' => 'Apartmán nepatří k webům, ke kterým máte přístup.'], 404);
+            }
+        }
+
         DB::beginTransaction();
         try {
             $item->fill($request->all());
@@ -75,9 +102,15 @@ class ApartmentBlockController extends Controller
         }
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $item = ApartmentBlock::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+
+        $query = ApartmentBlock::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('apartment.sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }

@@ -79,7 +79,12 @@ class BuildingController extends Controller
     public function store(Request $request, ?int $id = null)
     {
         if ($id) {
-            $building = Building::find($id);
+            $allowedSiteIds = $this->userAllowedSiteIds($request);
+            $query = Building::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $building = $query->find($id);
             if (! $building) {
                 App::abort(404);
             }
@@ -119,9 +124,14 @@ class BuildingController extends Controller
         }
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $building = Building::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = Building::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $building = $query->find($id);
         if (! $building) {
             App::abort(404);
         }

@@ -150,7 +150,7 @@ useHead(() => {
           <p
             v-if="quizData?.description"
             class="mx-auto max-w-xl font-quicksand text-sm leading-6 text-gray-600"
-            v-html="quizData?.description"
+            v-html="sanitizeHtml(quizData?.description)"
           />
         </div>
 
@@ -236,7 +236,7 @@ useHead(() => {
           <p
             v-if="currentQuestion?.name"
             class="mb-8 text-center text-lg font-semibold text-primaryDark lg:text-xl"
-            v-html="currentQuestion?.name"
+            v-html="sanitizeHtml(currentQuestion?.name)"
           />
           <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:gap-4">
             <button

@@ -136,13 +136,13 @@ definePageMeta({ layout: false });
             v-if="reviewData?.perex"
             class="mb-8 text-lg leading-relaxed"
             :class="dark ? 'text-white/70' : 'text-brand-muted'"
-            v-html="reviewData.perex"
+            v-html="sanitizeHtml(reviewData.perex)"
           ></div>
 
           <div
             class="review-text leading-relaxed"
             :class="dark ? 'text-white/70' : 'text-brand-ink'"
-            v-html="reviewData.text"
+            v-html="sanitizeHtml(reviewData.text)"
           ></div>
 
           <!-- Gallery -->
@@ -211,7 +211,7 @@ definePageMeta({ layout: false });
                 <p
                   class="mt-3 line-clamp-3 text-[15px]"
                   :class="dark ? 'text-white/60' : 'text-brand-muted'"
-                  v-html="review.perex"
+                  v-html="sanitizeHtml(review.perex)"
                 />
               </div>
             </NuxtLink>

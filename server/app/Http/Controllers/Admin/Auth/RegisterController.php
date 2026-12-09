@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Response;
@@ -16,6 +17,14 @@ class RegisterController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        // This endpoint creates a new admin/login account and is not a public
+        // self-signup flow — only an already-authenticated superadmin (user
+        // group 1) may invite/create new accounts here. (Route now also
+        // requires auth:sanctum — see routes/api.php.)
+        if ($request->user()?->user_group_id !== 1) {
+            App::abort(403);
+        }
+
         $data = $request->all();
 
         $validator = Validator::make($data, [

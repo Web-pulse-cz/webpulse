@@ -68,7 +68,12 @@ class PostCategoryController extends Controller
     public function store(Request $request, ?int $id = null): JsonResponse
     {
         if ($id) {
-            $postCategory = PostCategory::find($id);
+            $allowedSiteIds = $this->userAllowedSiteIds($request);
+            $query = PostCategory::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $postCategory = $query->find($id);
             if (! $postCategory) {
                 App::abort(404);
             }
@@ -126,13 +131,18 @@ class PostCategoryController extends Controller
         return Response::json(PostCategoryResource::make($postCategory));
     }
 
-    public function destroy(int $id)
+    public function destroy(Request $request, int $id)
     {
         if (! $id) {
             App::abort(400);
         }
 
-        $postCategory = PostCategory::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = PostCategory::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $postCategory = $query->find($id);
         if (! $postCategory) {
             App::abort(404);
         }

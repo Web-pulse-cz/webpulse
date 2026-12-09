@@ -94,7 +94,11 @@ async function deleteItem(id: number) {
   const client = useSanctumClient();
   await client('/api/admin/contract/' + id, {
     method: 'DELETE',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      'X-Site-Hash': selectedSiteHash.value,
+    },
   })
     .then(() => {
       $toast.show({ summary: 'Smazáno', severity: 'success' });

@@ -96,14 +96,16 @@ class FileManagerService
 
             foreach ($files as $file) {
                 $extension = strtolower($file->getClientOriginalExtension());
-                $filename = $keepName ? $file->getClientOriginalName() : uniqid('', true).'.'.$extension;
+                // basename() strips any directory components from the client-supplied
+                // original filename so it can't be used for path traversal (e.g. "../../x.php").
+                $filename = $keepName ? basename($file->getClientOriginalName()) : uniqid('', true).'.'.$extension;
                 $isSvg = in_array($extension, self::SVG_EXTENSIONS, true) || $file->getMimeType() === 'image/svg+xml';
 
                 foreach ($imageFormats as $configFormat) {
                     $this->ensureDirectoryExists($configFormat['path']);
 
                     if ($isSvg) {
-                        copy($file->getRealPath(), $configFormat['path'].'/'.$filename);
+                        $this->writeSanitizedSvg($file->getRealPath(), $configFormat['path'].'/'.$filename);
 
                         continue;
                     }
@@ -120,6 +122,8 @@ class FileManagerService
                 $uploadedImages[] = $filename;
             }
         } elseif ($url) {
+            $this->assertUrlIsSafeToFetch($url);
+
             $imageContents = file_get_contents($url);
             if ($imageContents === false) {
                 throw new \Exception('Failed to fetch image from URL.');
@@ -141,7 +145,7 @@ class FileManagerService
                 $this->ensureDirectoryExists($configFormat['path']);
 
                 if ($isSvg) {
-                    copy($tempFilePath, $configFormat['path'].'/'.$filename);
+                    $this->writeSanitizedSvg($tempFilePath, $configFormat['path'].'/'.$filename);
 
                     continue;
                 }
@@ -161,6 +165,76 @@ class FileManagerService
         }
 
         return $uploadedImages;
+    }
+
+    /**
+     * Guards against SSRF/LFI via the `url` upload parameter: only plain
+     * http(s) URLs resolving to a public IP address are allowed. This blocks
+     * local file access (file://), and requests to loopback, link-local
+     * (incl. cloud metadata endpoints) and private network ranges.
+     */
+    private function assertUrlIsSafeToFetch(string $url): void
+    {
+        $parts = parse_url($url);
+        $scheme = strtolower($parts['scheme'] ?? '');
+        $host = $parts['host'] ?? '';
+
+        if (! in_array($scheme, ['http', 'https'], true) || $host === '') {
+            throw new \Exception('Invalid image URL: only http/https URLs are allowed.');
+        }
+
+        $ip = filter_var($host, FILTER_VALIDATE_IP) ? $host : gethostbyname($host);
+
+        if (
+            $ip === $host && ! filter_var($host, FILTER_VALIDATE_IP)
+            || ! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)
+        ) {
+            throw new \Exception('Invalid image URL: host is not a public address.');
+        }
+    }
+
+    /**
+     * SVG files bypass Intervention Image (which can't rasterize/re-encode
+     * them without losing vector data) and are copied as-is. Since SVG is an
+     * XML/HTML-adjacent format, an uploaded file can embed <script>, event
+     * handler attributes or javascript: URIs that execute if the file is ever
+     * opened directly (image/svg+xml renders inline in a browser tab, unlike
+     * <img src="...">). Strip the dangerous constructs before writing to a
+     * publicly served path.
+     *
+     * This is a best-effort regex-based mitigation, not a full XML-aware
+     * sanitizer — it materially raises the bar against the common payloads
+     * but a dedicated library (e.g. enshrined/svg-sanitize) is recommended
+     * for a defense-grade solution.
+     */
+    private function writeSanitizedSvg(string $sourcePath, string $destinationPath): void
+    {
+        $contents = file_get_contents($sourcePath);
+        if ($contents === false) {
+            throw new \Exception('Unable to read uploaded SVG file.');
+        }
+
+        file_put_contents($destinationPath, $this->sanitizeSvg($contents));
+    }
+
+    private function sanitizeSvg(string $svg): string
+    {
+        // Strip <script>...</script> blocks entirely.
+        $svg = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $svg) ?? $svg;
+
+        // Strip other elements that can carry executable/embedded content.
+        $svg = preg_replace('#<(foreignObject|iframe|embed|object)\b[^>]*>.*?</\1>#is', '', $svg) ?? $svg;
+        $svg = preg_replace('#<(foreignObject|iframe|embed|object)\b[^>]*/?>#is', '', $svg) ?? $svg;
+
+        // Strip on* event handler attributes (onload, onclick, onmouseover, …).
+        $svg = preg_replace('#\son\w+\s*=\s*"(?:[^"\\\\]|\\\\.)*"#i', '', $svg) ?? $svg;
+        $svg = preg_replace("#\son\w+\s*=\s*'(?:[^'\\\\]|\\\\.)*'#i", '', $svg) ?? $svg;
+
+        // Neutralize javascript:/data: URIs used in href / xlink:href attributes.
+        $svg = preg_replace('#((?:xlink:)?href\s*=\s*)"(?:\s*javascript:|\s*data:text/html)[^"]*"#i', '$1"#"', $svg) ?? $svg;
+        $svg = preg_replace("#((?:xlink:)?href\s*=\s*)'(?:\s*javascript:|\s*data:text/html)[^']*'#i", "$1'#'", $svg) ?? $svg;
+
+        return $svg;
     }
 
     private function ensureDirectoryExists(string $path): void

@@ -209,7 +209,7 @@ useHead(() => ({
               <p
                 class="mt-3 line-clamp-3 text-[15px]"
                 :class="dark ? 'text-white/60' : 'text-brand-muted'"
-                v-html="p.perex"
+                v-html="sanitizeHtml(p.perex)"
               />
               <span
                 class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-pop"

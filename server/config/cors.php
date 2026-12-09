@@ -19,7 +19,18 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    /*
+    | Explicit whitelist of origins allowed to make credentialed requests.
+    | Combining a '*' wildcard with supports_credentials => true is a real
+    | CORS vulnerability (any origin can then read authenticated responses),
+    | so this must be a concrete list. Configure it via CORS_ALLOWED_ORIGINS
+    | in .env as a comma-separated list (no trailing slashes), e.g.:
+    | CORS_ALLOWED_ORIGINS=https://admin.web-pulse.cz,https://web-pulse.cz,https://client-web-pulse.cz,https://luxuryroses.cz
+    */
+    'allowed_origins' => array_filter(array_map(
+        'trim',
+        explode(',', env('CORS_ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost:3001,http://localhost:3002'))
+    )),
 
     'allowed_origins_patterns' => [],
 

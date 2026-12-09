@@ -98,7 +98,7 @@ useHead(() => ({
           <div
             class="article-content text-lg leading-relaxed"
             :class="[dark ? 'article-content--dark text-white/70' : 'text-brand-ink']"
-            v-html="pageData.text"
+            v-html="sanitizeHtml(pageData.text)"
           ></div>
         </article>
 

@@ -77,7 +77,8 @@ class PriceOfferController extends Controller
     public function store(Request $request, ?int $id = null): JsonResponse
     {
         if ($id) {
-            $offer = PriceOffer::find($id);
+            $siteId = $this->handleSite($request->header('X-Site-Hash'));
+            $offer = PriceOffer::whereRelation('sites', 'site_id', $siteId)->find($id);
             if (! $offer) {
                 App::abort(404);
             }
@@ -176,9 +177,11 @@ class PriceOfferController extends Controller
         return Response::json(PriceOfferResource::make($offer));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $offer = PriceOffer::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
+        $offer = PriceOffer::whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $offer) {
             App::abort(404);
         }
@@ -192,7 +195,8 @@ class PriceOfferController extends Controller
 
     public function accept(Request $request, int $id): JsonResponse
     {
-        $offer = PriceOffer::with('items')->find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+        $offer = PriceOffer::with('items')->whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $offer) {
             App::abort(404);
         }
@@ -271,9 +275,10 @@ class PriceOfferController extends Controller
         ]);
     }
 
-    public function reject(int $id): JsonResponse
+    public function reject(Request $request, int $id): JsonResponse
     {
-        $offer = PriceOffer::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+        $offer = PriceOffer::whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $offer) {
             App::abort(404);
         }

@@ -160,7 +160,7 @@ useHead(() => ({
           <div
             class="article-content text-lg leading-relaxed"
             :class="dark ? 'is-dark text-white/70' : 'text-brand-muted'"
-            v-html="postData.text"
+            v-html="sanitizeHtml(postData.text)"
           />
         </article>
 

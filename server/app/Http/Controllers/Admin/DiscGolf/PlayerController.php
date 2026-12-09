@@ -62,8 +62,10 @@ class PlayerController extends Controller
 
     public function store(Request $request, ?int $id = null)
     {
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
         if ($id) {
-            $item = Player::find($id);
+            $item = Player::whereRelation('sites', 'site_id', $siteId)->find($id);
             if (! $item) {
                 App::abort(404);
             }
@@ -96,9 +98,14 @@ class PlayerController extends Controller
         }
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $item = Player::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = Player::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }

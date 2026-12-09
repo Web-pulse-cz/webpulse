@@ -114,6 +114,7 @@ async function deleteItem(id: number) {
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
+      'X-Site-Hash': selectedSiteHash.value,
     },
   })
     .then(() => {
@@ -143,6 +144,7 @@ async function bulkDeleteItems(ids: number[]) {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
+          'X-Site-Hash': selectedSiteHash.value,
         },
       }),
     ),

@@ -29,7 +29,7 @@ const formattedDate = computed(() => dayjs(props.post.created_at).format('DD. MM
           <h2 class="leading-9 text-white">
             {{ post.name }}
           </h2>
-          <div class="text-base font-normal leading-relaxed" v-html="post.perex"></div>
+          <div class="text-base font-normal leading-relaxed" v-html="sanitizeHtml(post.perex)"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 text-white">

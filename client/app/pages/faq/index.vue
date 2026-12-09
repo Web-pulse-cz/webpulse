@@ -126,7 +126,7 @@ useHead({
                 v-show="openKey === `${activeCat}-${i}`"
                 class="px-6 pb-6 text-[15px] leading-relaxed"
                 :class="dark ? 'text-white/60' : 'text-brand-muted'"
-                v-html="faq.answer"
+                v-html="sanitizeHtml(faq.answer)"
               />
             </div>
 

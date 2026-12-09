@@ -78,7 +78,8 @@ class ContractController extends Controller
     public function store(Request $request, ?int $id = null): JsonResponse
     {
         if ($id) {
-            $contract = Contract::find($id);
+            $siteId = $this->handleSite($request->header('X-Site-Hash'));
+            $contract = Contract::whereRelation('sites', 'site_id', $siteId)->find($id);
             if (! $contract) {
                 App::abort(404);
             }
@@ -150,9 +151,11 @@ class ContractController extends Controller
         return Response::json(ContractResource::make($contract));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $contract = Contract::find($id);
+        $siteId = $this->handleSite($request->header('X-Site-Hash'));
+
+        $contract = Contract::whereRelation('sites', 'site_id', $siteId)->find($id);
         if (! $contract) {
             App::abort(404);
         }

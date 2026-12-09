@@ -74,7 +74,12 @@ class ApartmentTypeController extends Controller
     public function store(Request $request, ?int $id = null)
     {
         if ($id) {
-            $item = ApartmentType::find($id);
+            $allowedSiteIds = $this->userAllowedSiteIds($request);
+            $query = ApartmentType::query();
+            if ($allowedSiteIds !== null) {
+                $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+            }
+            $item = $query->find($id);
             if (! $item) {
                 App::abort(404);
             }
@@ -114,9 +119,14 @@ class ApartmentTypeController extends Controller
         }
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(Request $request, int $id): JsonResponse
     {
-        $item = ApartmentType::find($id);
+        $allowedSiteIds = $this->userAllowedSiteIds($request);
+        $query = ApartmentType::query();
+        if ($allowedSiteIds !== null) {
+            $query->whereHas('sites', fn ($q) => $q->whereIn('site_id', $allowedSiteIds));
+        }
+        $item = $query->find($id);
         if (! $item) {
             App::abort(404);
         }

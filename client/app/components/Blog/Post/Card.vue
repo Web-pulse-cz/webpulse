@@ -49,7 +49,7 @@ const props = defineProps<BlogPostCardProps>();
             {{ props.post.name }}
           </h3>
 
-          <p class="text-sm text-slate-600" v-html="props.post.perex" />
+          <p class="text-sm text-slate-600" v-html="sanitizeHtml(props.post.perex)" />
         </div>
       </NuxtLink>
     </div>

@@ -19,25 +19,17 @@ class FilemanagerController extends Controller
 
     public function getImageFormats(Request $request): JsonResponse
     {
-        if (! $request->has('securityKey') || $request->get('securityKey') !== 'your_security_key_here') {
-            return Response::json(['error' => 'Unauthorized'], 401);
-        }
-
         return Response::json($this->fileManagerService->getImageFormats($request->get('type', null), $request->get('format', null)));
     }
 
     public function uploadImages(Request $request): JsonResponse
     {
-        if (! $request->has('securityKey') || $request->get('securityKey') !== 'your_security_key_here') {
-            return Response::json(['error' => 'Unauthorized'], 401);
-        }
-
         $validator = Validator::make($request->all(), [
             'type' => 'required|string', // e.g., 'product', 'blog', etc.
             'format' => 'nullable|string', // e.g., 'thumbnail', 'full', etc.
             'images' => 'nullable|array|max:30',
             'images.*' => 'file|mimes:jpeg,png,jpg,gif,svg,webp,avif|max:8192',
-            'url' => 'nullable|string|max:2048',
+            'url' => 'nullable|string|max:2048|regex:/^https?:\/\//i',
         ]);
 
         if ($validator->fails()) {

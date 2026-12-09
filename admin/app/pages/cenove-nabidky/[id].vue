@@ -246,7 +246,11 @@ async function rejectOffer() {
 
   await client('/api/admin/price-offer/' + route.params.id + '/reject', {
     method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      'X-Site-Hash': selectedSiteHash.value,
+    },
   })
     .then(() => {
       $toast.show({ summary: 'Hotovo', detail: 'Nabídka byla zamítnuta.', severity: 'success' });

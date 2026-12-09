@@ -38,7 +38,7 @@ defineProps<{
         leave-to-class="opacity-0 -translate-y-2 max-h-0"
       >
         <DisclosurePanel v-if="open" as="dd" class="mt-2 overflow-hidden pr-12">
-          <p class="text-base/7 text-gray-600" v-html="faq.answer" />
+          <p class="text-base/7 text-gray-600" v-html="sanitizeHtml(faq.answer)" />
         </DisclosurePanel>
       </Transition>
     </Disclosure>
