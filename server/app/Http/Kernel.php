@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\CheckModulePermission;
 use App\Http\Middleware\CheckUserGroupSiteAccess;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
@@ -89,5 +90,6 @@ class Kernel extends HttpKernel
         'throttle' => ThrottleRequests::class,
         'verified' => EnsureEmailIsVerified::class,
         'check.group.site' => CheckUserGroupSiteAccess::class,
+        'module' => CheckModulePermission::class,
     ];
 }

@@ -1,7 +1,9 @@
+import { findRouteRule } from '~/components/Layout/navigation';
+
 export function usePermissions(siteHashOverride?: Ref<string>) {
   const user = useSanctumUser();
-  const injectedSiteHash = inject<Ref<string>>('selectedSiteHash', ref(''));
-  const selectedSiteHash = siteHashOverride ?? injectedSiteHash;
+  // inject() jen bez overridu — usePermissions se volá i z route middleware (mimo setup).
+  const selectedSiteHash = siteHashOverride ?? inject<Ref<string>>('selectedSiteHash', ref(''));
 
   function getUserGroup() {
     if (!user?.value) return null;
@@ -86,8 +88,27 @@ export function usePermissions(siteHashOverride?: Ref<string>) {
     return perm?.permissions?.delete === true;
   }
 
+  /**
+   * Modul musí být povolený na vybrané stránce (enabled_modules) A ve skupině (view).
+   * Stejná logika jako viditelnost položky v menu.
+   */
+  function canAccessModule(slug?: string, onlyUserId?: number): boolean {
+    if (onlyUserId && (user.value as any)?.id !== onlyUserId) return false;
+    if (!slug) return true;
+    return moduleBelongsToSite(slug) && canView(slug);
+  }
+
+  /** URL bez odpovídající položky v menu (/, /profil…) je volně přístupná. */
+  function canAccessPath(path: string): boolean {
+    const rule = findRouteRule(path);
+    if (!rule) return true;
+    return canAccessModule(rule.slug, rule.onlyUserId);
+  }
+
   return {
     getUserGroup,
+    canAccessModule,
+    canAccessPath,
     groupBelongsToSite,
     moduleBelongsToSite,
     canView,

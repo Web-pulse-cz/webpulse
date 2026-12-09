@@ -474,10 +474,12 @@ Route::group([
         // User routes
         Route::group([
             'prefix' => 'user',
+            'middleware' => ['module:users'],
         ], function () {
             // User group routes
             Route::group([
                 'prefix' => 'group',
+                'middleware' => ['module:users'],
             ], function () {
                 Route::get('', [UserGroupController::class, 'index']);
                 Route::get('{id}', [UserGroupController::class, 'show'])->where('id', '[0-9]+');
@@ -487,6 +489,7 @@ Route::group([
 
             Route::group([
                 'prefix' => 'activity',
+                'middleware' => ['module:users_has_activities'],
             ], function () {
                 Route::get('', [UserActivityController::class, 'index']);
                 Route::get('{id}', [UserActivityController::class, 'show'])->where('id', '[0-9]+');
@@ -503,10 +506,12 @@ Route::group([
         // Contact routes
         Route::group([
             'prefix' => 'contact',
+            'middleware' => ['module:contacts'],
         ], function () {
             // Contact phase routes
             Route::group([
                 'prefix' => 'phase',
+                'middleware' => ['module:contacts'],
             ], function () {
                 Route::get('', [ContactPhaseController::class, 'index']);
                 Route::get('{id}', [ContactPhaseController::class, 'show'])->where('id', '[0-9]+');
@@ -517,6 +522,7 @@ Route::group([
             // Contact source routes
             Route::group([
                 'prefix' => 'source',
+                'middleware' => ['module:contacts'],
             ], function () {
                 Route::get('', [ContactSourceController::class, 'index']);
                 Route::get('{id}', [ContactSourceController::class, 'show'])->where('id', '[0-9]+');
@@ -527,6 +533,7 @@ Route::group([
             // Contact task routes
             Route::group([
                 'prefix' => 'task',
+                'middleware' => ['module:contacts'],
             ], function () {
                 Route::get('', [ContactTaskController::class, 'index']);
                 Route::get('{id}', [ContactTaskController::class, 'show'])->where('id', '[0-9]+');
@@ -537,6 +544,7 @@ Route::group([
             // Contact list routes
             Route::group([
                 'prefix' => 'list',
+                'middleware' => ['module:contacts'],
             ], function () {
                 Route::get('', [ContactListController::class, 'index']);
                 Route::get('{id}', [ContactListController::class, 'show'])->where('id', '[0-9]+');
@@ -549,6 +557,7 @@ Route::group([
             // Contact board routes (Trello-like nástěnka)
             Route::group([
                 'prefix' => 'board',
+                'middleware' => ['module:contact_board_sections'],
             ], function () {
                 Route::group([
                     'prefix' => 'section',
@@ -583,6 +592,7 @@ Route::group([
         ], function () {
             Route::group([
                 'prefix' => 'blueprint',
+                'middleware' => ['module:message_blueprints'],
             ], function () {
                 Route::get('', [MessageBlueprintController::class, 'index']);
                 Route::get('{id}', [MessageBlueprintController::class, 'show'])->where('id', '[0-9]+');
@@ -594,6 +604,7 @@ Route::group([
         // Activity routes
         Route::group([
             'prefix' => 'activity',
+            'middleware' => ['module:activities'],
         ], function () {
             Route::get('', [ActivityController::class, 'index']);
             Route::get('{id}', [ActivityController::class, 'show'])->where('id', '[0-9]+');
@@ -604,6 +615,7 @@ Route::group([
         // Cashflow routes
         Route::group([
             'prefix' => 'cashflow',
+            'middleware' => ['module:cashflows'],
         ], function () {
             // Cashflow category routes
             Route::group([
@@ -630,6 +642,7 @@ Route::group([
         // Tax-rate routes
         Route::group([
             'prefix' => 'tax-rate',
+            'middleware' => ['module:tax_rates'],
         ], function () {
             Route::get('', [TaxRateController::class, 'index']);
             Route::get('{id}', [TaxRateController::class, 'show'])->where('id', '[0-9]+');
@@ -640,6 +653,7 @@ Route::group([
         // Language routes
         Route::group([
             'prefix' => 'language',
+            'middleware' => ['module:languages'],
         ], function () {
             Route::get('', [LanguageController::class, 'index']);
             Route::get('{id}', [LanguageController::class, 'show'])->where('id', '[0-9]+');
@@ -650,6 +664,7 @@ Route::group([
         // Currency routes
         Route::group([
             'prefix' => 'currency',
+            'middleware' => ['module:currencies'],
         ], function () {
             Route::get('', [CurrencyController::class, 'index']);
             Route::get('{id}', [CurrencyController::class, 'show'])->where('id', '[0-9]+');
@@ -660,6 +675,7 @@ Route::group([
         // Country routes
         Route::group([
             'prefix' => 'country',
+            'middleware' => ['module:countries'],
         ], function () {
             Route::get('', [CountryController::class, 'index']);
             Route::get('{id}', [CountryController::class, 'show'])->where('id', '[0-9]+');
@@ -670,6 +686,7 @@ Route::group([
         // Service routes
         Route::group([
             'prefix' => 'service',
+            'middleware' => ['module:services'],
         ], function () {
             Route::get('', [ServiceController::class, 'index']);
             Route::get('{id}', [ServiceController::class, 'show'])->where('id', '[0-9]+');
@@ -680,6 +697,7 @@ Route::group([
         // Service booking settings routes
         Route::group([
             'prefix' => 'service-booking-setting',
+            'middleware' => ['module:service_booking_settings'],
         ], function () {
             Route::get('', [ServiceBookingSettingController::class, 'index']);
             Route::get('{serviceId}', [ServiceBookingSettingController::class, 'show'])->where('serviceId', '[0-9]+');
@@ -690,6 +708,7 @@ Route::group([
         // Service booking routes
         Route::group([
             'prefix' => 'service-booking',
+            'middleware' => ['module:services'],
         ], function () {
             Route::get('', [ServiceBookingController::class, 'index']);
             Route::get('slots', [ServiceBookingController::class, 'slots']);
@@ -701,6 +720,7 @@ Route::group([
         // Novelties routes
         Route::group([
             'prefix' => 'novelty',
+            'middleware' => ['module:novelties'],
         ], function () {
             Route::get('', [NoveltyController::class, 'index']);
             Route::get('{id}', [NoveltyController::class, 'show'])->where('id', '[0-9]+');
@@ -711,6 +731,7 @@ Route::group([
         // Demands routes
         Route::group([
             'prefix' => 'demand',
+            'middleware' => ['module:demands'],
         ], function () {
             Route::get('', [DemandController::class, 'index']);
             Route::get('{id}', [DemandController::class, 'show'])->where('id', '[0-9]+');
@@ -720,6 +741,7 @@ Route::group([
 
         Route::group([
             'prefix' => 'post',
+            'middleware' => ['module:posts'],
         ], function () {
             Route::group([
                 'prefix' => 'category',
@@ -742,6 +764,7 @@ Route::group([
         // Page routes
         Route::group([
             'prefix' => 'page',
+            'middleware' => ['module:pages'],
         ], function () {
             Route::get('', [PageController::class, 'index']);
             Route::get('{id}', [PageController::class, 'show'])->where('id', '[0-9]+');
@@ -755,6 +778,7 @@ Route::group([
         // Block routes
         Route::group([
             'prefix' => 'block',
+            'middleware' => ['module:blocks'],
         ], function () {
             Route::get('schemas', [BlockController::class, 'schemas']);
             Route::post('reorder', [BlockController::class, 'reorder']);
@@ -767,6 +791,7 @@ Route::group([
         // Photo Gallery routes
         Route::group([
             'prefix' => 'photo-gallery',
+            'middleware' => ['module:photo_galleries'],
         ], function () {
             Route::get('', [PhotoGalleryController::class, 'index']);
             Route::get('{id}', [PhotoGalleryController::class, 'show'])->where('id', '[0-9]+');
@@ -777,6 +802,7 @@ Route::group([
         // Filemanager routes
         Route::group([
             'prefix' => 'filemanager',
+            'middleware' => ['module:filemanagers'],
         ], function () {
             Route::get('', [AdminFilemanagerController::class, 'index']);
             Route::get('{id}', [AdminFilemanagerController::class, 'show'])->where('id', '[0-9]+');
@@ -787,6 +813,7 @@ Route::group([
         // Client routes
         Route::group([
             'prefix' => 'client',
+            'middleware' => ['module:clients'],
         ], function () {
             Route::get('', [ClientController::class, 'index']);
             Route::get('{id}', [ClientController::class, 'show'])->where('id', '[0-9]+');
@@ -797,6 +824,7 @@ Route::group([
         // Invoice routes
         Route::group([
             'prefix' => 'invoice',
+            'middleware' => ['module:invoices'],
         ], function () {
             Route::get('', [InvoiceController::class, 'index']);
             Route::get('{id}', [InvoiceController::class, 'show'])->where('id', '[0-9]+');
@@ -808,6 +836,7 @@ Route::group([
         // Projects routes
         Route::group([
             'prefix' => 'project',
+            'middleware' => ['module:projects'],
         ], function () {
             // Project status routes
             Route::group([
@@ -887,6 +916,7 @@ Route::group([
         // Global task routes
         Route::group([
             'prefix' => 'task',
+            'middleware' => ['module:project_tasks'],
         ], function () {
             Route::get('', [TaskController::class, 'index']);
             Route::get('{id}', [TaskController::class, 'show'])->where('id', '[0-9]+');
@@ -898,6 +928,7 @@ Route::group([
         // Global task board routes
         Route::group([
             'prefix' => 'task-board',
+            'middleware' => ['module:project_tasks'],
         ], function () {
             Route::get('', [TaskBoardController::class, 'index']);
             Route::post('{id?}', [TaskBoardController::class, 'store']);
@@ -907,6 +938,7 @@ Route::group([
         // Global time tracking routes
         Route::group([
             'prefix' => 'time-entry',
+            'middleware' => ['module:project_time_entries'],
         ], function () {
             Route::get('', [TimeEntryController::class, 'index']);
             Route::post('{id?}', [TimeEntryController::class, 'store']);
@@ -920,6 +952,7 @@ Route::group([
         // Customer routes
         Route::group([
             'prefix' => 'customer',
+            'middleware' => ['module:customers'],
         ], function () {
             // Customer groups
             Route::group([
@@ -940,6 +973,7 @@ Route::group([
         // Voucher routes
         Route::group([
             'prefix' => 'voucher',
+            'middleware' => ['module:vouchers'],
         ], function () {
             Route::get('', [VoucherController::class, 'index']);
             Route::get('{id}', [VoucherController::class, 'show'])->where('id', '[0-9]+');
@@ -950,6 +984,7 @@ Route::group([
         // Employee routes
         Route::group([
             'prefix' => 'employee',
+            'middleware' => ['module:employees'],
         ], function () {
             // Divisions
             Route::group([
@@ -972,6 +1007,7 @@ Route::group([
             // Contracts (nested under employee)
             Route::group([
                 'prefix' => '{employeeId}/contract',
+                'middleware' => ['module:employee_contracts'],
             ], function () {
                 Route::get('', [EmployeeContractController::class, 'index']);
                 Route::get('{id}', [EmployeeContractController::class, 'show'])->where('id', '[0-9]+');
@@ -984,6 +1020,7 @@ Route::group([
         // Shift routes
         Route::group([
             'prefix' => 'shift',
+            'middleware' => ['module:shifts'],
         ], function () {
             // Shift templates
             Route::group([
@@ -1004,12 +1041,13 @@ Route::group([
         // Dashboard and statistics routes
         Route::get('dashboard/widget', [DashboardWidgetController::class, 'index']);
         Route::post('dashboard/widget', [DashboardWidgetController::class, 'store']);
-        Route::get('dashboard/contact', [DashboardContactController::class, 'index']);
+        Route::get('dashboard/contact', [DashboardContactController::class, 'index'])->middleware('module:contacts');
         Route::get('statistics', [StatisticsController::class, 'index']);
 
         // Contract routes
         Route::group([
             'prefix' => 'contract',
+            'middleware' => ['module:employee_contracts'],
         ], function () {
             Route::get('', [ContractController::class, 'index']);
             Route::get('{id}', [ContractController::class, 'show'])->where('id', '[0-9]+');
@@ -1021,6 +1059,7 @@ Route::group([
         // Price offer routes
         Route::group([
             'prefix' => 'price-offer',
+            'middleware' => ['module:price_offers'],
         ], function () {
             Route::get('', [PriceOfferController::class, 'index']);
             Route::get('{id}', [PriceOfferController::class, 'show'])->where('id', '[0-9]+');
@@ -1038,6 +1077,7 @@ Route::group([
         ], function () {
             Route::group([
                 'prefix' => 'email',
+                'middleware' => ['module:emails'],
             ], function () {
                 Route::get('', [EmailController::class, 'index']);
                 Route::get('{id}', [EmailController::class, 'show'])->where('id', '[0-9]+');
@@ -1047,6 +1087,7 @@ Route::group([
         // Service routes
         Route::group([
             'prefix' => 'setting',
+            'middleware' => ['module:settings'],
         ], function () {
             Route::get('', [SettingController::class, 'index']);
             Route::get('{id}', [SettingController::class, 'show'])->where('id', '[0-9]+');
@@ -1057,6 +1098,7 @@ Route::group([
         // Review routes
         Route::group([
             'prefix' => 'review',
+            'middleware' => ['module:reviews'],
         ], function () {
             Route::get('', [ReviewController::class, 'index']);
             Route::get('{id}', [ReviewController::class, 'show'])->where('id', '[0-9]+');
@@ -1067,6 +1109,7 @@ Route::group([
         // Logo routes
         Route::group([
             'prefix' => 'logo',
+            'middleware' => ['module:logos'],
         ], function () {
             Route::get('', [LogoController::class, 'index']);
             Route::get('{id}', [LogoController::class, 'show'])->where('id', '[0-9]+');
@@ -1077,6 +1120,7 @@ Route::group([
         // Newsletter routes
         Route::group([
             'prefix' => 'newsletter',
+            'middleware' => ['module:newsletters'],
         ], function () {
             Route::get('', [NewsletterController::class, 'index']);
             Route::get('{id}', [NewsletterController::class, 'destroy'])->where('id', '[0-9]+');
@@ -1085,6 +1129,7 @@ Route::group([
         // Faq routes
         Route::group([
             'prefix' => 'faq',
+            'middleware' => ['module:faqs'],
         ], function () {
             Route::group([
                 'prefix' => 'category',
@@ -1103,6 +1148,7 @@ Route::group([
         // Event routes
         Route::group([
             'prefix' => 'event',
+            'middleware' => ['module:events'],
         ], function () {
             Route::group([
                 'prefix' => 'category',
@@ -1131,6 +1177,7 @@ Route::group([
         // Accommodation routes
         Route::group([
             'prefix' => 'building',
+            'middleware' => ['module:buildings'],
         ], function () {
             Route::get('', [BuildingController::class, 'index']);
             Route::get('{id}', [BuildingController::class, 'show'])->where('id', '[0-9]+');
@@ -1140,6 +1187,7 @@ Route::group([
 
         Route::group([
             'prefix' => 'amenity',
+            'middleware' => ['module:amenities'],
         ], function () {
             Route::get('', [AmenityController::class, 'index']);
             Route::get('{id}', [AmenityController::class, 'show'])->where('id', '[0-9]+');
@@ -1149,6 +1197,7 @@ Route::group([
 
         Route::group([
             'prefix' => 'season',
+            'middleware' => ['module:seasons'],
         ], function () {
             Route::get('', [SeasonController::class, 'index']);
             Route::get('{id}', [SeasonController::class, 'show'])->where('id', '[0-9]+');
@@ -1158,9 +1207,11 @@ Route::group([
 
         Route::group([
             'prefix' => 'apartment',
+            'middleware' => ['module:apartments'],
         ], function () {
             Route::group([
                 'prefix' => 'type',
+                'middleware' => ['module:apartment_types'],
             ], function () {
                 Route::get('', [ApartmentTypeController::class, 'index']);
                 Route::get('{id}', [ApartmentTypeController::class, 'show'])->where('id', '[0-9]+');
@@ -1170,6 +1221,7 @@ Route::group([
 
             Route::group([
                 'prefix' => 'block',
+                'middleware' => ['module:apartments'],
             ], function () {
                 Route::get('', [ApartmentBlockController::class, 'index']);
                 Route::get('{id}', [ApartmentBlockController::class, 'show'])->where('id', '[0-9]+');
@@ -1179,6 +1231,7 @@ Route::group([
 
             Route::group([
                 'prefix' => 'reservation',
+                'middleware' => ['module:apartment_reservations'],
             ], function () {
                 Route::get('', [ApartmentReservationController::class, 'index']);
                 Route::get('{id}', [ApartmentReservationController::class, 'show'])->where('id', '[0-9]+');
@@ -1195,6 +1248,7 @@ Route::group([
         // League routes
         Route::group([
             'prefix' => 'league',
+            'middleware' => ['module:leagues'],
         ], function () {
             Route::group([
                 'prefix' => 'board',
@@ -1222,6 +1276,7 @@ Route::group([
             ] as $prefix => $controller) {
                 Route::group([
                     'prefix' => $prefix,
+                    'middleware' => ['module:'.$prefix.'s'], // books / audios / seminars
                 ], function () use ($controller) {
                     Route::get('', [$controller, 'index']);
                     Route::get('{id}', [$controller, 'show'])->where('id', '[0-9]+');
@@ -1234,9 +1289,11 @@ Route::group([
         // Disc golf routes
         Route::group([
             'prefix' => 'discgolf',
+            'middleware' => ['module:games'],
         ], function () {
             Route::group([
                 'prefix' => 'course',
+                'middleware' => ['module:courses'],
             ], function () {
                 Route::post('reorder', [CourseController::class, 'reorder']);
                 Route::get('', [CourseController::class, 'index']);
@@ -1247,6 +1304,7 @@ Route::group([
 
             Route::group([
                 'prefix' => 'player',
+                'middleware' => ['module:players'],
             ], function () {
                 Route::post('reorder', [PlayerController::class, 'reorder']);
                 Route::get('', [PlayerController::class, 'index']);
@@ -1282,6 +1340,7 @@ Route::group([
         // Career routes
         Route::group([
             'prefix' => 'career',
+            'middleware' => ['module:careers'],
         ], function () {
             Route::group([
                 'prefix' => 'application',
@@ -1301,6 +1360,7 @@ Route::group([
         // Quiz routes
         Route::group([
             'prefix' => 'quiz',
+            'middleware' => ['module:quizzes'],
         ], function () {
             Route::get('', [QuizController::class, 'index']);
             Route::get('{id}', [QuizController::class, 'show'])->where('id', '[0-9]+');
@@ -1311,6 +1371,7 @@ Route::group([
         // Biographies routes
         Route::group([
             'prefix' => 'biography',
+            'middleware' => ['module:biographies'],
         ], function () {
             Route::get('', [BiographyController::class, 'index']);
             Route::get('{id}', [BiographyController::class, 'show'])->where('id', '[0-9]+');
@@ -1323,6 +1384,7 @@ Route::group([
         // Sites routes
         Route::group([
             'prefix' => 'site',
+            'middleware' => ['module:sites'],
         ], function () {
             Route::get('', [SiteController::class, 'index']);
             Route::get('{id}', [SiteController::class, 'show'])->where('id', '[0-9]+');
@@ -1333,6 +1395,7 @@ Route::group([
         // Changelog routes
         Route::group([
             'prefix' => 'changelog',
+            'middleware' => ['module:changelogs'],
         ], function () {
             Route::get('', [ChangelogController::class, 'index']);
             Route::get('{id}', [ChangelogController::class, 'show'])->where('id', '[0-9]+');
@@ -1347,6 +1410,7 @@ Route::group([
             // Allergen routes
             Route::group([
                 'prefix' => 'allergen',
+                'middleware' => ['module:allergens'],
             ], function () {
                 Route::get('', [AllergenController::class, 'index']);
                 Route::get('{id}', [AllergenController::class, 'show'])->where('id', '[0-9]+');
@@ -1357,6 +1421,7 @@ Route::group([
             // Foodstuff routes
             Route::group([
                 'prefix' => 'foodstuff',
+                'middleware' => ['module:foodstuffs'],
             ], function () {
                 Route::group([
                     'prefix' => 'category',
@@ -1376,6 +1441,7 @@ Route::group([
             // Calorie calculator — saved measurements
             Route::group([
                 'prefix' => 'calorie-measurement',
+                'middleware' => ['module:calorie_measurements'],
             ], function () {
                 Route::get('', [CalorieMeasurementController::class, 'index']);
                 Route::get('{id}', [CalorieMeasurementController::class, 'show'])->where('id', '[0-9]+');
@@ -1386,6 +1452,7 @@ Route::group([
             // Meal routes
             Route::group([
                 'prefix' => 'meal',
+                'middleware' => ['module:meals'],
             ], function () {
                 Route::group([
                     'prefix' => 'category',
@@ -1405,6 +1472,7 @@ Route::group([
             // Recipe routes
             Route::group([
                 'prefix' => 'recipe',
+                'middleware' => ['module:recipes'],
             ], function () {
                 Route::group([
                     'prefix' => 'category',
@@ -1424,6 +1492,7 @@ Route::group([
             // Menu section routes
             Route::group([
                 'prefix' => 'menu-section',
+                'middleware' => ['module:menus'],
             ], function () {
                 Route::get('', [MenuSectionController::class, 'index']);
                 Route::get('{id}', [MenuSectionController::class, 'show'])->where('id', '[0-9]+');
@@ -1434,6 +1503,7 @@ Route::group([
             // Menu routes
             Route::group([
                 'prefix' => 'menu',
+                'middleware' => ['module:menus'],
             ], function () {
                 Route::get('', [MenuController::class, 'index']);
                 Route::get('{id}', [MenuController::class, 'show'])->where('id', '[0-9]+');
@@ -1445,6 +1515,7 @@ Route::group([
             // Restaurant table routes
             Route::group([
                 'prefix' => 'table',
+                'middleware' => ['module:restaurant_tables'],
             ], function () {
                 Route::get('', [RestaurantTableController::class, 'index']);
                 Route::get('{id}', [RestaurantTableController::class, 'show'])->where('id', '[0-9]+');
@@ -1456,6 +1527,7 @@ Route::group([
             // Reservation routes
             Route::group([
                 'prefix' => 'reservation',
+                'middleware' => ['module:reservations'],
             ], function () {
                 Route::get('day', [ReservationController::class, 'day']);
                 Route::get('suggest', [ReservationController::class, 'suggest']);

@@ -903,3 +903,32 @@ export const menuSections: MenuSectionDef[] = [
     ],
   },
 ];
+
+export interface RouteAccessRule {
+  link: string;
+  slug?: string;
+  onlyUserId?: number;
+}
+
+// URL prefix → slug modulu (podpoložka bez vlastního slugu dědí slug rodiče).
+// Seřazeno od nejdelšího linku, aby vyhrála nejpřesnější shoda.
+const routeAccessRules: RouteAccessRule[] = menuSections
+  .flatMap((section) =>
+    section.menu.flatMap((item) => [
+      ...(item.link ? [{ link: item.link, slug: item.slug, onlyUserId: item.onlyUserId }] : []),
+      ...(item.submenu ?? []).map((sub) => ({
+        link: sub.link,
+        slug: sub.slug ?? item.slug,
+        onlyUserId: item.onlyUserId,
+      })),
+    ]),
+  )
+  .filter((rule) => rule.link && rule.link !== '/')
+  .sort((a, b) => b.link.length - a.link.length);
+
+export function findRouteRule(path: string): RouteAccessRule | undefined {
+  const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  return routeAccessRules.find(
+    (rule) => normalized === rule.link || normalized.startsWith(rule.link + '/'),
+  );
+}

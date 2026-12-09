@@ -111,12 +111,17 @@ watchEffect(() => {
   });
 });
 
-const { canView, moduleBelongsToSite } = usePermissions(selectedSiteHash);
+const { canAccessModule, canAccessPath } = usePermissions(selectedSiteHash);
 
 function isMenuItemVisible(item: any): boolean {
-  if (item.onlyUserId && user?.value?.id !== item.onlyUserId) return false;
-  return !item.slug || (moduleBelongsToSite(item.slug) && canView(item.slug));
+  return canAccessModule(item.slug, item.onlyUserId);
 }
+
+// Po přepnutí stránky (nebo načtení identity) může aktuální modul přestat být povolený.
+watch([selectedSiteHash, () => user?.value], () => {
+  if (!import.meta.client || !user?.value || !selectedSiteHash.value) return;
+  if (!canAccessPath(route.path)) navigateTo('/');
+});
 
 // Podpoložky s vlastním slugem filtrujeme zvlášť; rodič bez viditelných podpoložek zmizí.
 function filterMenuItem(item: any): any | null {
@@ -233,12 +238,17 @@ onMounted(() => {
   checkIdentity();
   getQuickAccess();
 
-  activityStore.fetchActivities();
+  // Číselníky modulů načítáme jen s přístupem k modulu (backend jinak vrátí 403).
+  if (['activities', 'users_has_activities', 'contacts'].some((slug) => canAccessModule(slug))) {
+    activityStore.fetchActivities();
+  }
   languageStore.fetchLanguages();
   countryStore.fetchCountries();
   currencyStore.fetchCurrencies();
   taxRateStore.fetchTaxRates();
-  cashflowCategoryStore.fetchCategories();
+  if (canAccessModule('cashflows')) {
+    cashflowCategoryStore.fetchCategories();
+  }
 
   identityTimer = setInterval(checkIdentity, 60000);
 });
