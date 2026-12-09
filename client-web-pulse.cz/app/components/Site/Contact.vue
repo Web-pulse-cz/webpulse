@@ -19,6 +19,15 @@ const sending = ref(false);
 const inputClass =
   'rounded-xl border-[1.5px] border-[#D9D5CA] px-3.5 py-[13px] text-[15px] font-normal outline-none transition-colors focus:border-brand';
 
+// Konverze pro Google Ads (událost „odeslání poptávky“). Formulář po odeslání
+// zůstává na stránce, takže stačí událost poslat – žádné přesměrování se nečeká.
+function trackLeadConversion() {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === 'function') {
+    w.gtag('event', 'conversion_event_submit_lead_form');
+  }
+}
+
 const onSubmit = async () => {
   if (sending.value) return;
   sending.value = true;
@@ -33,6 +42,7 @@ const onSubmit = async () => {
       locale.value,
     );
     sent.value = true;
+    trackLeadConversion();
   } catch (error) {
     toast.error({
       title: 'Chyba',
