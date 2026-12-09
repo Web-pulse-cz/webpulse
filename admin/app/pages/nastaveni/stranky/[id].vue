@@ -52,6 +52,7 @@ const settings = {
     'meals',
     'recipes',
     'menus',
+    'calorie_measurements',
     'restaurant_tables',
     'reservations',
     'apartments',
@@ -394,6 +395,8 @@ const getSettingTitle = computed(() => (key: string) => {
       return 'Stoly';
     case 'reservations':
       return 'Rezervace';
+    case 'calorie_measurements':
+      return 'Kalorická kalkulačka';
     case 'apartments':
       return 'Apartmány';
     case 'apartment_types':
@@ -416,8 +419,10 @@ const getSettingTitle = computed(() => (key: string) => {
       return 'Hráči';
     case 'games':
       return 'Hry / Disc golf';
+    case 'service_booking_settings':
+      return 'Nastavení rezervací';
     default:
-      return key.replace('_', ' ').toUpperCase();
+      return key.replace(/_/g, ' ').toUpperCase();
   }
 });
 
@@ -451,6 +456,7 @@ const moduleGroups = [
       'meals',
       'recipes',
       'menus',
+      'calorie_measurements',
       'restaurant_tables',
       'reservations',
     ],

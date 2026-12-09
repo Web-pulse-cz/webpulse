@@ -66,6 +66,7 @@ const moduleGroups = ref([
       { slug: 'meals', name: 'Jídla' },
       { slug: 'recipes', name: 'Recepty' },
       { slug: 'menus', name: 'Menu' },
+      { slug: 'calorie_measurements', name: 'Kalorická kalkulačka' },
       { slug: 'restaurant_tables', name: 'Stoly' },
       { slug: 'reservations', name: 'Rezervace' },
     ],
