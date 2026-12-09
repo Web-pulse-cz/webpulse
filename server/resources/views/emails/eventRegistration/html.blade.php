@@ -5,9 +5,9 @@
 
 @section('body')
     <p style="font-size: 15px; line-height: 1.7; color: #334155; margin: 0 0 16px; font-weight: 400;">
-        D&ecaron;kujeme za p&rcaron;ihl&aacute;&scaron;en&iacute; na akci
+        Děkujeme za přihlášení na akci
         <strong style="color: #0f172a;">{{ $eventRegistration->event->name }}</strong>.
-        N&iacute;&zcaron;e zas&iacute;l&aacute;me detaily.
+        Níže zasíláme detaily.
     </p>
 
     {{-- Event info card --}}
@@ -18,7 +18,7 @@
         </p>
         <p style="font-size: 13px; color: #64748b; margin: 0 0 4px;">
             {{ \Illuminate\Support\Carbon::parse($eventRegistration->event->start_date)->format('d. m. Y H:i') }}
-            &ndash;
+            –
             {{ \Illuminate\Support\Carbon::parse($eventRegistration->event->end_date)->format('d. m. Y H:i') }}
         </p>
         @if($eventRegistration->event->place)
@@ -33,7 +33,7 @@
         <table style="width: 100%; border-collapse: collapse;">
             <tbody>
             <tr>
-                <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; width: 40%; border-bottom: 1px solid #f1f5f9;">Jm&eacute;no</td>
+                <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; width: 40%; border-bottom: 1px solid #f1f5f9;">Jméno</td>
                 <td style="padding: 12px 16px; font-size: 14px; color: #334155; border-bottom: 1px solid #f1f5f9;">{{ $eventRegistration->firstname }} {{ $eventRegistration->lastname }}</td>
             </tr>
             <tr>
@@ -46,13 +46,13 @@
             </tr>
             @if($eventRegistration->note)
                 <tr>
-                    <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #f1f5f9;">Pozn&aacute;mka</td>
+                    <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc; border-bottom: 1px solid #f1f5f9;">Poznámka</td>
                     <td style="padding: 12px 16px; font-size: 14px; color: #334155; border-bottom: 1px solid #f1f5f9;">{{ $eventRegistration->note }}</td>
                 </tr>
             @endif
             <tr>
                 <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #64748b; background-color: #f8fafc;">Cena</td>
-                <td style="padding: 12px 16px; font-size: 14px; color: #0f172a; font-weight: 700;">{{ $eventRegistration->event->price }},- K&ccaron;</td>
+                <td style="padding: 12px 16px; font-size: 14px; color: #0f172a; font-weight: 700;">{{ $eventRegistration->event->price }},- Kč</td>
             </tr>
             </tbody>
         </table>

@@ -44,7 +44,7 @@
 
             {{-- Greeting --}}
             <p style="font-size: 15px; line-height: 1.7; color: #334155; margin: 0 0 16px; font-weight: 500;">
-                @yield('greeting', 'Dobr&yacute; den,')
+                @yield('greeting', 'Dobrý den,')
             </p>
 
             {{-- Body --}}
@@ -70,7 +70,7 @@
         {{-- Footer --}}
         <div style="background-color: #f8fafc; text-align: center; padding: 20px 40px; border-top: 1px solid #f1f5f9;">
             <p style="font-size: 12px; color: #94a3b8; margin: 0; font-weight: 500;">
-                &copy; {{ date('Y') }} Web-pulse &middot; V&scaron;echna pr&aacute;va vyhrazena.
+                © {{ date('Y') }} Web-pulse · Všechna práva vyhrazena.
             </p>
         </div>
     </div>
