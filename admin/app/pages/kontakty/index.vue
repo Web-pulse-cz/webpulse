@@ -13,7 +13,6 @@ const lists = ref([]);
 
 const loading = ref(false);
 const lookupsLoading = ref(false);
-const quickSaving = ref(false);
 const error = ref(false);
 
 const breadcrumbs = ref([
@@ -37,8 +36,8 @@ const tableQuery = useListQuery(
   { searchString },
 );
 
-const showQuickEditDialog = ref(false);
-const quickEditDialogItem = ref(null);
+const showDetailDialog = ref(false);
+const detailDialogContactId = ref<number | null>(null);
 
 const items = ref([]);
 
@@ -175,43 +174,9 @@ async function deleteItem(id: number) {
     });
 }
 
-async function saveItem(item) {
-  const client = useSanctumClient();
-  quickSaving.value = true;
-
-  await client<{ id: number }>('/api/admin/contact/' + item.id, {
-    method: 'POST',
-    body: JSON.stringify(item),
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-  })
-    .then(() => {
-      $toast.show({
-        summary: 'Hotovo',
-        detail: 'Kontakt byl úspěšně uložen.',
-        severity: 'success',
-      });
-      showQuickEditDialog.value = false;
-      loadItems();
-    })
-    .catch(() => {
-      $toast.show({
-        summary: 'Chyba',
-        detail:
-          'Nepodařilo se uložit kontakt. Zkontrolujte, že máte vyplněna všechna pole správně a zkuste to znovu.',
-        severity: 'error',
-      });
-    })
-    .finally(() => {
-      quickSaving.value = false;
-    });
-}
-
-function showEditDialog(item) {
-  quickEditDialogItem.value = item;
-  showQuickEditDialog.value = true;
+function showEditDialog(item: { id: number }) {
+  detailDialogContactId.value = item.id;
+  showDetailDialog.value = true;
 }
 
 function updateSort(column: string) {
@@ -383,10 +348,10 @@ definePageMeta({
       @update-per-page="updatePerPage"
       @open-dialog="showEditDialog"
     />
-    <ContactQuickEditDialog
-      v-model:show="showQuickEditDialog"
-      v-model:item="quickEditDialogItem"
-      @save-item="saveItem"
+    <ContactDetailDialog
+      v-model:show="showDetailDialog"
+      :contact-id="detailDialogContactId"
+      @saved="loadItems"
     />
   </div>
 </template>

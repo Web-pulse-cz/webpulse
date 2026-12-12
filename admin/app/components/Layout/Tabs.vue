@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronDownIcon } from '@heroicons/vue/16/solid';
+import { NuxtLink } from '#components';
 
 interface Tab {
   name: string;
@@ -11,6 +12,12 @@ interface Tab {
 
 const props = defineProps<{
   tabs: Tab[];
+  // Lokální režim (např. v dialogu): nemění URL, jen emituje `select`
+  local?: boolean;
+}>();
+
+const emit = defineEmits<{
+  select: [link: string];
 }>();
 
 const router = useRouter();
@@ -21,7 +28,9 @@ const currentLink = computed(
 
 function onSelect(event: Event) {
   const link = (event.target as HTMLSelectElement).value;
-  if (link) router.push(link);
+  if (!link) return;
+  if (props.local) emit('select', link);
+  else router.push(link);
 }
 
 function optionLabel(tab: Tab): string {
@@ -52,10 +61,12 @@ function optionLabel(tab: Tab): string {
         class="scrollbar-hide flex gap-6 overflow-x-auto border-b border-slate-200"
         aria-label="Záložky"
       >
-        <NuxtLink
+        <component
+          :is="local ? 'button' : NuxtLink"
           v-for="(tab, index) in tabs"
           :key="index"
-          :to="tab.link"
+          :to="local ? undefined : tab.link"
+          :type="local ? 'button' : undefined"
           :class="[
             tab.current
               ? 'border-primary-600 font-semibold text-slate-900'
@@ -63,6 +74,7 @@ function optionLabel(tab: Tab): string {
             '-mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 py-2.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
           ]"
           :aria-current="tab.current ? 'page' : undefined"
+          @click="local && emit('select', tab.link)"
         >
           {{ tab.name }}
           <span
@@ -72,7 +84,7 @@ function optionLabel(tab: Tab): string {
           >
             {{ tab.errors }}
           </span>
-        </NuxtLink>
+        </component>
       </nav>
     </div>
   </div>

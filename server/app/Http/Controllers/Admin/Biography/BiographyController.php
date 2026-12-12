@@ -124,8 +124,8 @@ class BiographyController extends Controller
             App::abort(400);
         }
 
-        $biography = Biography::find($id)
-            ->where('user_id', $request->user()->id);
+        $biography = Biography::where('user_id', $request->user()->id)
+            ->find($id);
 
         if (! $biography) {
             App::abort(404);
