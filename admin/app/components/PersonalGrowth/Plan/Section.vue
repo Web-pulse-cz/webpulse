@@ -76,6 +76,14 @@ const progress = computed(() => {
       </span>
     </div>
 
+    <PersonalGrowthPlanRoadmap
+      class="mb-8"
+      :checkpoints="section.checkpoints"
+      :date-from="dateFrom"
+      :date-to="dateTo"
+      :id-prefix="`plan-${section.category}`"
+    />
+
     <div class="grid grid-cols-1 gap-8 xl:grid-cols-2">
       <div class="space-y-6">
         <div>
@@ -110,6 +118,7 @@ const progress = computed(() => {
           v-model="section.checkpoints"
           :date-from="dateFrom"
           :date-to="dateTo"
+          :id-prefix="`plan-${section.category}`"
         />
       </div>
     </div>

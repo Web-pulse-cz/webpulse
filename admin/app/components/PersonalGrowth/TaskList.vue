@@ -62,7 +62,7 @@ function formatDone(value?: string | null) {
     <ul
       v-if="tasks.length"
       role="list"
-      class="divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200"
+      class="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white"
     >
       <li
         v-for="(task, index) in tasks"

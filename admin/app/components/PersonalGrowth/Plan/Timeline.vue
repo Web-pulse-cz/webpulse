@@ -16,6 +16,7 @@ const checkpoints = defineModel<PlanCheckpoint[]>({ default: () => [] });
 const props = defineProps<{
   dateFrom: string;
   dateTo: string;
+  idPrefix: string;
 }>();
 
 const today = todayIso();
@@ -151,7 +152,11 @@ const relativeClass: Record<Status, string> = {
           <span class="bg-amber-200 h-px flex-1" aria-hidden="true" />
         </li>
 
-        <li v-else class="group relative flex items-start gap-3 rounded-lg py-1.5 pr-1">
+        <li
+          v-else
+          :id="`${idPrefix}-cp-${row.index}`"
+          class="group relative flex items-start gap-3 rounded-lg py-1.5 pr-1 transition-colors"
+        >
           <button
             type="button"
             :class="[

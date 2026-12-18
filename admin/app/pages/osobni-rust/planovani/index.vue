@@ -484,7 +484,7 @@ definePageMeta({
     </div>
 
     <!-- Prázdný stav -->
-    <LayoutContainer v-else-if="!item" class="!mt-0">
+    <LayoutContainer v-else-if="!item">
       <div class="mx-auto flex max-w-md flex-col items-center py-10 text-center">
         <div class="bg-slate-900 text-white flex size-12 items-center justify-center rounded-xl">
           <CalendarDaysIcon class="size-6" aria-hidden="true" />
@@ -505,7 +505,7 @@ definePageMeta({
 
     <template v-else>
       <!-- Přehled plánu -->
-      <LayoutContainer v-if="overview" class="!mt-0" :class="{ 'opacity-60': loadingPlan }">
+      <LayoutContainer v-if="overview" :class="{ 'opacity-60': loadingPlan }">
         <div class="flex flex-col gap-6 lg:flex-row lg:items-center">
           <div class="min-w-0 flex-1">
             <h2 class="truncate font-display text-xl font-semibold text-slate-900">
