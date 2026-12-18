@@ -12,12 +12,14 @@ class PersonalGrowthTask extends Model
     protected $fillable = [
         'title',
         'is_done',
+        'is_important',
         'done_at',
         'position',
     ];
 
     protected $casts = [
         'is_done' => 'boolean',
+        'is_important' => 'boolean',
         'done_at' => 'datetime',
         'position' => 'integer',
     ];

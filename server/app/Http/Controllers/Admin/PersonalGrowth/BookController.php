@@ -65,6 +65,7 @@ class BookController extends PersonalGrowthController
             'tasks.*.id' => 'nullable|integer',
             'tasks.*.title' => 'nullable|string|max:500',
             'tasks.*.is_done' => 'boolean',
+            'tasks.*.is_important' => 'boolean',
         ]);
 
         if ($validator->fails()) {

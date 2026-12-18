@@ -13,6 +13,7 @@ class PersonalGrowthTaskResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'is_done' => $this->is_done,
+            'is_important' => (bool) $this->is_important,
             'done_at' => $this->done_at,
             'position' => $this->position,
         ];

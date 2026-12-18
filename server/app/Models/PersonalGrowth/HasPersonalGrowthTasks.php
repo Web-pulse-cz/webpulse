@@ -19,7 +19,7 @@ trait HasPersonalGrowthTasks
     /**
      * Sync úkolů z formuláře: existující (id) aktualizuje, nové vytvoří, chybějící smaže.
      *
-     * @param  array<int, array{id?: int|null, title?: string, is_done?: bool}>  $tasks
+     * @param  array<int, array{id?: int|null, title?: string, is_done?: bool, is_important?: bool}>  $tasks
      */
     public function syncTasks(array $tasks): void
     {
@@ -43,6 +43,7 @@ trait HasPersonalGrowthTasks
                 $task->done_at = $isDone ? now() : null;
             }
             $task->is_done = $isDone;
+            $task->is_important = (bool) ($data['is_important'] ?? false);
             $task->save();
 
             $keepIds[] = $task->id;

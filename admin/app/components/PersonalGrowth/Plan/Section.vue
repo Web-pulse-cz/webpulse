@@ -110,10 +110,6 @@ const progress = computed(() => {
       </div>
 
       <div>
-        <div class="mb-2 flex items-center gap-2">
-          <FlagIcon class="size-4 text-slate-400" aria-hidden="true" />
-          <span class="label-caps text-slate-500">Checkpointy</span>
-        </div>
         <PersonalGrowthPlanTimeline
           v-model="section.checkpoints"
           :date-from="dateFrom"

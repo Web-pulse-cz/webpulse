@@ -56,6 +56,7 @@ class PlanController extends PersonalGrowthController
             'sections.*.tasks.*.id' => 'nullable|integer',
             'sections.*.tasks.*.title' => 'nullable|string|max:500',
             'sections.*.tasks.*.is_done' => 'boolean',
+            'sections.*.tasks.*.is_important' => 'boolean',
             'sections.*.checkpoints' => 'nullable|array',
             'sections.*.checkpoints.*.id' => 'nullable|integer',
             'sections.*.checkpoints.*.date' => 'required|date|after_or_equal:date_from|before_or_equal:date_to',
@@ -166,6 +167,7 @@ class PlanController extends PersonalGrowthController
                 $target->syncTasks($sourceSection->tasks->map(fn ($task) => [
                     'title' => $task->title,
                     'is_done' => false,
+                    'is_important' => $task->is_important,
                 ])->all());
 
                 $target->syncCheckpoints($sourceSection->checkpoints->map(function ($checkpoint) use ($shiftDays, $from, $to) {

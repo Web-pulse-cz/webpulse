@@ -102,7 +102,6 @@ function focusRow(index: number) {
   const row = document.getElementById(`${props.idPrefix}-cp-${index}`);
   if (!row) return;
   row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  row.querySelector('textarea')?.focus({ preventScroll: true });
   row.classList.add('ring-2', 'ring-primary-300', 'bg-primary-50');
   window.setTimeout(
     () => row.classList.remove('ring-2', 'ring-primary-300', 'bg-primary-50'),
