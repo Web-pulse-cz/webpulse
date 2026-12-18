@@ -147,3 +147,21 @@ export function pluralDays(count: number): string {
   if (abs >= 2 && abs <= 4) return `${count} dny`;
   return `${count} dní`;
 }
+
+/** Checkpoint, kterému zbývá nejvýš tolik dní, se zvýrazní jako „blíží se“. */
+export const PLAN_SOON_DAYS = 30;
+/** …a nejvýš tolik dní jako „hoří“ (výraznější, pulzuje). */
+export const PLAN_URGENT_DAYS = 7;
+
+export type CheckpointStatus = 'done' | 'overdue' | 'today' | 'urgent' | 'soon' | 'upcoming';
+
+export function checkpointStatus(checkpoint: PlanCheckpoint, today = todayIso()): CheckpointStatus {
+  if (checkpoint.is_done) return 'done';
+  if (!checkpoint.date) return 'upcoming';
+  const left = daysBetween(today, checkpoint.date);
+  if (left < 0) return 'overdue';
+  if (left === 0) return 'today';
+  if (left <= PLAN_URGENT_DAYS) return 'urgent';
+  if (left <= PLAN_SOON_DAYS) return 'soon';
+  return 'upcoming';
+}

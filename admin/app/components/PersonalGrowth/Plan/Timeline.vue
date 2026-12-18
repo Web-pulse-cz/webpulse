@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue';
 import { CheckIcon, FlagIcon, PlusIcon, TrashIcon } from '@heroicons/vue/24/outline';
 import {
+  checkpointStatus,
+  type CheckpointStatus,
   daysBetween,
   formatPlanDate,
   pluralDays,
@@ -24,13 +26,10 @@ const today = todayIso();
 const draft = ref({ date: '', title: '' });
 const draftError = ref('');
 
-type Status = 'done' | 'overdue' | 'today' | 'upcoming';
+type Status = CheckpointStatus;
 
 function statusOf(checkpoint: PlanCheckpoint): Status {
-  if (checkpoint.is_done) return 'done';
-  if (checkpoint.date < today) return 'overdue';
-  if (checkpoint.date === today) return 'today';
-  return 'upcoming';
+  return checkpointStatus(checkpoint, today);
 }
 
 function isOutOfRange(checkpoint: PlanCheckpoint): boolean {
@@ -110,15 +109,27 @@ function add() {
 const dotClass: Record<Status, string> = {
   done: 'border-emerald-500 bg-emerald-500 text-white',
   overdue: 'border-red-400 bg-white hover:border-red-500',
-  today: 'border-amber-400 bg-white hover:border-amber-500',
+  today: 'border-amber-400 bg-amber-50 hover:border-amber-500',
+  urgent: 'border-orange-500 bg-orange-50 hover:border-orange-600',
+  soon: 'border-orange-400 bg-white hover:border-orange-500',
   upcoming: 'border-slate-300 bg-white hover:border-emerald-400',
 };
 
 const relativeClass: Record<Status, string> = {
   done: 'text-emerald-600',
   overdue: 'text-red-600',
-  today: 'text-amber-600',
+  today:
+    'rounded-full bg-amber-50 px-2 font-semibold text-amber-700 ring-1 ring-inset ring-amber-200',
+  urgent:
+    'rounded-full bg-orange-50 px-2 font-semibold text-orange-700 ring-1 ring-inset ring-orange-200',
+  soon: 'rounded-full bg-orange-50 px-2 text-orange-700 ring-1 ring-inset ring-orange-200',
   upcoming: 'text-slate-400',
+};
+
+/** Řádek checkpointu, který hoří (dnes / do týdne), dostane jemné podbarvení. */
+const rowClass: Partial<Record<Status, string>> = {
+  today: 'bg-amber-50/60',
+  urgent: 'bg-orange-50/60',
 };
 </script>
 
@@ -155,7 +166,10 @@ const relativeClass: Record<Status, string> = {
         <li
           v-else
           :id="`${idPrefix}-cp-${row.index}`"
-          class="group relative flex items-start gap-3 rounded-lg py-1.5 pr-1 transition-colors"
+          :class="[
+            rowClass[statusOf(row.checkpoint)] ?? '',
+            'group relative -mx-2 flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors',
+          ]"
         >
           <button
             type="button"

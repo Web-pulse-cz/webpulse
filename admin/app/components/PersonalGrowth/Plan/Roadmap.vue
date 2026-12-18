@@ -3,6 +3,9 @@ import { computed, ref } from 'vue';
 import { MapPinIcon } from '@heroicons/vue/24/solid';
 import { CheckIcon } from '@heroicons/vue/24/outline';
 import {
+  checkpointStatus,
+  PLAN_SOON_DAYS,
+  type CheckpointStatus,
   daysBetween,
   formatPlanDate,
   pluralDays,
@@ -33,13 +36,15 @@ function percent(date: string): number {
   return Math.min(100, Math.max(0, value));
 }
 
-type Status = 'done' | 'overdue' | 'today' | 'upcoming';
+type Status = CheckpointStatus;
 
 function statusOf(checkpoint: PlanCheckpoint): Status {
-  if (checkpoint.is_done) return 'done';
-  if (checkpoint.date < today) return 'overdue';
-  if (checkpoint.date === today) return 'today';
-  return 'upcoming';
+  return checkpointStatus(checkpoint, today);
+}
+
+/** Blížící se / dnešní checkpoint se zvýrazní (větší vlaječka, pulzující uzel). */
+function isHighlighted(status: Status): boolean {
+  return status === 'today' || status === 'urgent' || status === 'soon';
 }
 
 const items = computed(() => {
@@ -105,30 +110,51 @@ function focusRow(index: number) {
   );
 }
 
-const colors: Record<Status, { flag: string; stem: string; node: string; text: string }> = {
+const colors: Record<
+  Status,
+  { flag: string; stem: string; node: string; text: string; halo: string }
+> = {
   done: {
     flag: 'text-emerald-500',
     stem: 'bg-emerald-500',
     node: 'border-emerald-500 bg-emerald-500 text-white',
     text: 'text-emerald-600',
+    halo: '',
   },
   overdue: {
     flag: 'text-red-500',
     stem: 'bg-red-400',
     node: 'border-red-500 bg-white',
     text: 'text-red-600',
+    halo: '',
   },
   today: {
     flag: 'text-amber-400',
     stem: 'bg-amber-400',
-    node: 'border-amber-400 bg-white',
+    node: 'border-amber-400 bg-amber-50',
     text: 'text-amber-600',
+    halo: 'bg-amber-400/40',
+  },
+  urgent: {
+    flag: 'text-orange-500',
+    stem: 'bg-orange-400',
+    node: 'border-orange-500 bg-orange-50',
+    text: 'text-orange-600',
+    halo: 'bg-orange-400/40',
+  },
+  soon: {
+    flag: 'text-orange-400',
+    stem: 'bg-orange-300',
+    node: 'border-orange-400 bg-white',
+    text: 'text-orange-600',
+    halo: '',
   },
   upcoming: {
     flag: 'text-primary-500',
     stem: 'bg-slate-400',
     node: 'border-slate-400 bg-white',
     text: 'text-slate-500',
+    halo: '',
   },
 };
 </script>
@@ -232,12 +258,23 @@ const colors: Record<Status, { flag: string; stem: string; node: string; text: s
               viewBox="0 0 26 18"
               :class="[
                 colors[item.status].flag,
-                'absolute left-0 top-0 h-[18px] w-[26px] origin-left drop-shadow-sm transition-transform group-hover:scale-110 group-focus-visible:scale-110',
+                isHighlighted(item.status) ? 'scale-125' : '',
+                'absolute left-0 top-0 h-[18px] w-[26px] origin-left drop-shadow-sm transition-transform group-hover:scale-125 group-focus-visible:scale-125',
               ]"
               aria-hidden="true"
             >
               <path d="M0 0 L26 9 L0 18 Z" fill="currentColor" />
             </svg>
+            <!-- pulzující kruh u checkpointu, který hoří -->
+            <span
+              v-if="colors[item.status].halo"
+              :class="[
+                colors[item.status].halo,
+                'pointer-events-none absolute -left-[11px] size-[22px] animate-ping rounded-full',
+              ]"
+              :style="{ top: `${STEM[item.level]! - 11}px` }"
+              aria-hidden="true"
+            />
             <!-- uzel na lince -->
             <span
               :class="[
@@ -252,6 +289,9 @@ const colors: Record<Status, { flag: string; stem: string; node: string; text: s
             <span
               :class="[
                 colors[item.status].text,
+                isHighlighted(item.status)
+                  ? 'bg-orange-50 ring-orange-200 rounded-full px-1.5 ring-1 ring-inset'
+                  : '',
                 'absolute -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold tabular-nums',
               ]"
               :style="{ top: `${STEM[item.level]! + 16 + item.level * 13}px` }"
@@ -293,6 +333,9 @@ const colors: Record<Status, { flag: string; stem: string; node: string; text: s
       <span class="ml-auto hidden items-center gap-3 text-xs text-slate-500 md:flex">
         <span class="flex items-center gap-1">
           <span class="size-2 rounded-full bg-emerald-500" /> Splněno
+        </span>
+        <span class="flex items-center gap-1">
+          <span class="size-2 rounded-full bg-orange-500" /> Blíží se (do {{ PLAN_SOON_DAYS }} dní)
         </span>
         <span class="flex items-center gap-1">
           <span class="size-2 rounded-full bg-primary-500" /> Čeká
