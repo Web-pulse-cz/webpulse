@@ -74,6 +74,7 @@ use App\Http\Controllers\Admin\Novelty\NoveltyController;
 use App\Http\Controllers\Admin\Page\PageController;
 use App\Http\Controllers\Admin\PersonalGrowth\AudioController;
 use App\Http\Controllers\Admin\PersonalGrowth\BookController;
+use App\Http\Controllers\Admin\PersonalGrowth\PlanController;
 use App\Http\Controllers\Admin\PersonalGrowth\SeminarController;
 use App\Http\Controllers\Admin\PhotoGallery\PhotoGalleryController;
 use App\Http\Controllers\Admin\PriceOffer\PriceOfferController;
@@ -1284,6 +1285,18 @@ Route::group([
                     Route::delete('{id}', [$controller, 'destroy'])->where('id', '[0-9]+');
                 });
             }
+
+            Route::group([
+                'prefix' => 'plan',
+                'middleware' => ['module:plans'],
+            ], function () {
+                Route::get('', [PlanController::class, 'index']);
+                Route::get('{id}', [PlanController::class, 'show'])->where('id', '[0-9]+');
+                Route::post('{id}/select', [PlanController::class, 'select'])->where('id', '[0-9]+');
+                Route::post('{id}/duplicate', [PlanController::class, 'duplicate'])->where('id', '[0-9]+');
+                Route::post('{id?}', [PlanController::class, 'store'])->where('id', '[0-9]+');
+                Route::delete('{id}', [PlanController::class, 'destroy'])->where('id', '[0-9]+');
+            });
         });
 
         // Disc golf routes

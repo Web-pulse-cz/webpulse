@@ -655,6 +655,12 @@ export const menuSections: MenuSectionDef[] = [
             current: false,
             slug: 'seminars',
           },
+          {
+            name: 'Plánování',
+            link: '/osobni-rust/planovani',
+            current: false,
+            slug: 'plans',
+          },
         ],
       },
     ],

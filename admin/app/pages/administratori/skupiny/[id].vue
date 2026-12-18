@@ -112,6 +112,7 @@ const moduleGroups = ref([
       { slug: 'books', name: 'Knihy' },
       { slug: 'audios', name: 'Audia' },
       { slug: 'seminars', name: 'Semináře' },
+      { slug: 'plans', name: 'Plánování' },
     ],
   },
   {

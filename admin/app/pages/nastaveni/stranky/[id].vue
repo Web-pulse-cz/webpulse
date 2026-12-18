@@ -89,6 +89,7 @@ const settings = {
     'books',
     'audios',
     'seminars',
+    'plans',
     'clients',
     'biographies',
     'projects',
@@ -335,6 +336,8 @@ const getSettingTitle = computed(() => (key: string) => {
       return 'Audia';
     case 'seminars':
       return 'Semináře';
+    case 'plans':
+      return 'Plánování';
     case 'clients':
       return 'Klienti';
     case 'customers':
@@ -493,6 +496,7 @@ const moduleGroups = [
       'books',
       'audios',
       'seminars',
+      'plans',
     ],
   },
   {
